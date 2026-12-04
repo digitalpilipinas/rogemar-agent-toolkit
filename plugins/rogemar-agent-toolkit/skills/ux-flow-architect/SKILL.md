@@ -23,7 +23,15 @@ and use the existing task owner and evidence record.
 3. Remove unnecessary steps before adding new UI.
 4. Design states for first use, returning use, offline/slow network, empty, failed, queued, completed, and destructive actions.
 5. Keep navigation predictable and reversible. Avoid dead ends and hidden dependencies.
-6. When implementing, follow existing framework, routing, and component patterns.
+6. For subscription gates and paywalls, check price expectation before the
+   price row: the hero and benefits state outcomes for the user, with
+   quotas as supporting detail; plan order and the default selection are
+   deliberate; every trial or offer claim in the app comes from the store's
+   current offer, with honest no-trial and unknown fallbacks; and the copy
+   reads like an established product, not a placeholder. While waiting on
+   work the user cares about, show labelled progress rather than a bare
+   spinner, but never as a substitute for a good result.
+7. When implementing, follow existing framework, routing, and component patterns.
 
 ## Priorities
 

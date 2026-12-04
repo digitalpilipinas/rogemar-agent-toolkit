@@ -3,6 +3,10 @@
 All notable changes to the toolkit are documented here. Versions follow
 Semantic Versioning.
 
+## Unreleased
+
+- Design distinctiveness gates. `design-brief` asks for a one-sentence category concept (not an adjective) and two or three named competitors, and compares three directions when the direction is open. `visual-qa` adds a distinctiveness pass for first screens, onboarding and paywalls: squint test against competitors, logo-swap test, signature move, template tells and sparse-data states, each reported as pass, fail or unverified. `ux-flow-architect` checks price expectation before the price row: outcome-led hero and benefits, deliberate plan order, every trial claim taken from the store with no-trial and unknown fallbacks, and labelled progress while waiting.
+
 ## 1.4.0 — Lessons as rules, regression evals (2026-11-02)
 
 - Encode lessons on the first finding: `encode-lessons-in-structure` now also applies when review, a test or a user finds a defect that a small lint rule, type, file-name convention or build check could have caught. Add the rule with the fix when the project's existing tools support it, and show it failing on the original defect. Integrated Workflow's remediation step asks that question for each fixed defect.

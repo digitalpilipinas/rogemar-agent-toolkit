@@ -5737,7 +5737,7 @@
     },
     "design-brief": {
       "file_count": 4,
-      "sha256": "dcc1f6d8c5b48f2f075f308b29aa77cb13bef3371335d3d043fdf6798b556743"
+      "sha256": "f1fdcc733cd3496908d5d4f86db50f4e42b579bb8aefe8bff0384547a735c665"
     },
     "design-system-steward": {
       "file_count": 5,
@@ -6149,7 +6149,7 @@
     },
     "ux-flow-architect": {
       "file_count": 4,
-      "sha256": "2a670b5f4300fea85a4f1259af7a44caac4f6a58299e1da4eeef9448efd70abb"
+      "sha256": "5b23b967966fa6f5fb0008d96ee0e7ae43ad897b5b21d74bde36171f3001ce30"
     },
     "vector-asset-pipeline": {
       "file_count": 4,
@@ -6161,7 +6161,7 @@
     },
     "visual-qa": {
       "file_count": 2,
-      "sha256": "5586d54c903bfbbe563e49d882818f6fed8b186729ba3b7c3cc6ed802e7f1125"
+      "sha256": "7495ca33868e256aecb18d4e5a158bf347d8b8280ada09dc45fa1aa15b5d5875"
     },
     "workflow-orchestrator": {
       "file_count": 29,
