@@ -1,6 +1,6 @@
 ---
 name: visual-qa
-description: Use for visual QA of web or mobile interfaces, screenshot review, small-screen checks, safe areas, responsive layouts, dark and light theme validation, export/share-card framing, typography readability, spacing, touch targets, visual hierarchy, and product-specific polish.
+description: Use for visual QA of web or mobile interfaces, screenshot review, small-screen checks, safe areas, responsive layouts, dark and light theme validation, export/share-card framing, typography readability, spacing, touch targets, visual hierarchy, first-impression distinctiveness against competitors (squint and logo-swap tests), and product-specific polish.
 ---
 
 # Visual QA
@@ -12,6 +12,29 @@ description: Use for visual QA of web or mobile interfaces, screenshot review, s
 3. Check safe areas, clipping, scroll behavior, touch targets, icon clarity, loading/empty/error states, and dark/light theme contrast.
 4. For generated/exported images or share cards, verify aspect ratio, crop, text wrapping, theme treatment, and output quality.
 5. Compare against the product's intended feel, audience, and domain.
+6. For a first screen, onboarding, paywall or launch review, run a
+   distinctiveness pass (below).
+
+## Distinctiveness Pass
+
+First impressions form within a fraction of a second, and visual appeal
+shapes perceived usability and trust. Check:
+
+- **Squint test:** view the first screen blurred or at thumbnail size beside
+  two or three real competitors. Report whether it reads as its own product.
+- **Logo swap:** imagine a competitor's name on the screen. If nothing feels
+  wrong, the concept has not reached the screen.
+- **Signature move:** name the one visual element or interaction a user would
+  describe to a friend, or report that there is none.
+- **Template tells:** default font and icon set used without a choice, the
+  same card repeated for every section, a grid of number tiles, glow or
+  gradient text, badge labels everywhere, vague headline copy, and
+  leftover template chrome such as an unused upgrade block.
+- **Sparse data:** the same screens with no data and with one item.
+
+Report each check as pass, fail or unverified, with the screenshot or the
+competitor source used. Banning "generic" tends to produce another template;
+recommend a specific change tied to the product's concept instead.
 
 ## Review Heuristics
 
