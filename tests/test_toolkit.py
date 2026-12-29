@@ -3,6 +3,8 @@ from __future__ import annotations
 import importlib.util
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -11,6 +13,7 @@ import zipfile
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -36,10 +39,43 @@ class ToolkitTests(unittest.TestCase):
             result = toolkit.main(list(arguments) + options)
         return result, stdout.getvalue(), stderr.getvalue()
 
+    def test_no_retired_goal_integration(self) -> None:
+        retired = re.compile(rb"goal[ _-]?(?:buddy|prep|scout|judge|worker)", re.I)
+        for root, dirs, files in os.walk(REPOSITORY_ROOT):
+            folder = Path(root).relative_to(REPOSITORY_ROOT)
+            dirs[:] = [d for d in dirs if d not in {".git", "__pycache__", "node_modules", "dist", ".toolkit-test"}
+                       and folder / d != Path("docs/evidence")]
+            for name in files:
+                path = folder / name
+                source = REPOSITORY_ROOT / path
+                if path != Path("CHANGELOG.md") and not source.is_symlink():
+                    self.assertIsNone(retired.search(source.read_bytes()), str(path))
+
     def test_verify_clean_bundle(self) -> None:
         result, output, errors = self.run_cli("verify")
         self.assertEqual(result, 0, errors)
         self.assertIn(f"{SKILL_COUNT} vendored skills", output)
+
+    def test_verify_skill_byte_limit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(toolkit, "SKILLS_ROOT", Path(tmp)), \
+                patch.object(toolkit, "structural_errors", return_value=[]):
+            for name in ("integrated-workflow", "workflow-orchestrator", "create-plan",
+                         "project-readiness", "new-forge", "forge-helper"):
+                entry = Path(tmp) / name / "SKILL.md"
+                entry.parent.mkdir()
+                entry.write_bytes("é".encode() * 12_000)
+            status, _, errors = self.run_cli("verify")
+            self.assertEqual((status, errors), (0, ""))
+            (Path(tmp) / "forge-helper/SKILL.md").write_bytes(b"x" * 24_001)
+            status, _, errors = self.run_cli("verify")
+            self.assertEqual(status, 0)
+            self.assertIn("WARNING: forge-helper/SKILL.md is 24001 bytes", errors)
+            for entry in Path(tmp).glob("*/SKILL.md"):
+                entry.write_bytes(("é" * 12_000 + "x").encode())
+            status, _, errors = self.run_cli("verify")
+            self.assertEqual(status, 1)
+            self.assertEqual(errors.count("ERROR:"), 5)
+            self.assertIn("WARNING: forge-helper/SKILL.md is 24001 bytes", errors)
 
     def test_readme_inventory_is_current(self) -> None:
         result = subprocess.run(
@@ -85,10 +121,10 @@ class ToolkitTests(unittest.TestCase):
                 "install", "--target", "project", "--project-root", str(project)
             )
             self.assertEqual(result, 0, errors)
-            self.assertIn("Installed 7 managed skills", output)
+            self.assertIn("Installed 14 managed skills", output)
             state_path = project / ".agents" / "rogemar-agent-toolkit.lock.json"
             state = json.loads(state_path.read_text(encoding="utf-8"))
-            self.assertEqual(len(state["skills"]), 7)
+            self.assertEqual(len(state["skills"]), 14)
             self.assertTrue(
                 (project / ".agents" / "skills" / "create-plan" / "SKILL.md").is_file()
             )

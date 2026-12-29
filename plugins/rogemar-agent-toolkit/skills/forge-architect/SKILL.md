@@ -1,6 +1,6 @@
 ---
 name: forge-architect
-description: "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for $forge-architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape."
+description: "Sketch types, signatures, and deep module boundaries before code, then stay in the loop while implementation fills in. Use for $forge-architect, 'architect this', 'design this', designing or deepening a module's interface and seams, or non-trivial work where jumping to code would lock in the wrong shape."
 license: MIT
 ---
 # Architect
@@ -15,7 +15,7 @@ Design before implementing. Sketch types, function signatures, class shapes, and
 
 ## Start
 
-Reuse the active plan and task IDs. Track relevant design phases there rather than opening a competing board or restarting accepted work. A short design question needs only the phases that can change its outcome.
+Reuse the active plan and task IDs. Track relevant design phases there rather than opening a competing board or restarting accepted work. A short design question needs only the phases that can change its outcome. For deep-module vocabulary only, read [`references/module-design.md`](references/module-design.md) and skip Phases A-C.
 
 1. Ground
 2. Sketch
@@ -46,6 +46,8 @@ Screen every candidate against [`references/design-red-flags.md`](references/des
 
 Compare viable candidates on interface depth. Prefer the design that hides more complexity behind a smaller, simpler public surface. A rich interface can keep call chains short by concentrating capability instead of scattering it across layers.
 
+For deep-module vocabulary, seam placement, deepening a cluster, or comparing alternative interfaces, read [`references/module-design.md`](references/module-design.md) (with [`references/DEEPENING.md`](references/DEEPENING.md) and [`references/DESIGN-IT-TWICE.md`](references/DESIGN-IT-TWICE.md), MIT notice in `upstream-notices/mattpocock-LICENSE`).
+
 Arena returns one synthesized design package. The synthesis decision populates the rationale's "Synthesis decision" section.
 
 ## Phase C: Agree (opt-in)
@@ -54,7 +56,7 @@ Proceed to implementation only when the current request already authorizes it an
 
 Opt in to a checkpoint when the invoker explicitly asks: "$forge-architect with checkpoint," "stop and show me before implementing," or similar. Then surface the synthesized design and pause for sign-off.
 
-With explicit commit authority, the synthesis can be recorded as its own commit. That's the "scaffold first" mode of the **foundational-thinking** principle skill; subsequent commits read as filling in bodies against a stable contract. Keep intermediate experiments isolated; preserve published and persisted compatibility contracts until a validated migration permits changing them. For adversarial pressure on the design before implementing, ask the orchestrator to select **forge-interrogate** skill on the synthesized sketch.
+With explicit commit authority, the synthesis can be recorded as its own commit. That's the "scaffold first" mode of the [foundational-thinking](../engineering-playbooks/references/principles/foundational-thinking.md) principle; subsequent commits read as filling in bodies against a stable contract. Keep intermediate experiments isolated; preserve published and persisted compatibility contracts until a validated migration permits changing them. For adversarial pressure on the design before implementing, ask the orchestrator to select **forge-interrogate** skill on the synthesized sketch.
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
 
@@ -66,7 +68,7 @@ Deviations from the sketch are signal worth surfacing, not friction to absorb si
 
 ## Phase E: Scrap when the architecture is wrong
 
-If implementation keeps producing friction the sketch can't absorb, throw the sketch out. Don't bolt fixes onto a wrong design, per the **redesign-from-first-principles** and **fix-root-causes** principle skills.
+If implementation keeps producing friction the sketch can't absorb, throw the sketch out. Don't bolt fixes onto a wrong design, per the **redesign-from-first-principles** and [fix-root-causes](../engineering-playbooks/references/principles/fix-root-causes.md) principles.
 
 The signal is a *pattern*, not single instances. Tells:
 
@@ -83,7 +85,7 @@ When you scrap:
 
 1. Re-ask the orchestrator to select **forge-how** skill over what's been built. The implementation lessons enter the new design as inputs, not vibes.
 2. Redesign as if the new constraints had been day-one assumptions, per redesign-from-first-principles.
-3. Subtract before adding, per the **subtract-before-you-add** principle skill. The new sketch should be smaller than the old one before it grows.
+3. Subtract before adding, per the [subtract-before-you-add](../engineering-playbooks/references/principles/subtract-before-you-add.md) principle. The new sketch should be smaller than the old one before it grows.
 4. Return to Phase B and re-run arena.
 
 ## Outputs

@@ -109,7 +109,7 @@ Conditional extensions stay with their owners:
 | Broken-variant regression evidence | `code-review-tests`, mutation evidence |
 | Consequential state/concurrency invariant | `code-review-tests`, optional bounded formal verification |
 | Repeated failures across completed outcomes | `engineering-playbooks`, bounded completed-work review |
-| Catch-up or decision handoff | Existing orchestrator handoff contract, complete pending decisions |
+| Catch-up or decision handoff | Use `forge-ketchup` if installed. Otherwise follow the orchestrator handoff contract. Include all pending decisions. |
 
 These routes do not activate a whole skill family, grant external actions or
 replace explicit-only upstream commands with automatic execution.

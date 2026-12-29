@@ -35,7 +35,7 @@ class ModeTests(unittest.TestCase):
         finally:
             r.ROUTING_CATALOG = original
 
-    def test_all_225_roles(self):
+    def test_all_roles_in_each_mode(self):
         for mode in r.MODE_PROFILES:
             for role in r.ROLES:
                 q = self.request(mode, role)
@@ -74,11 +74,8 @@ class ModeTests(unittest.TestCase):
         q = self.request('default'); q['parent'] = {'model': 'gpt-6-luna', 'effort': 'ultra'}
         self.assertEqual(r.resolve(q)['status'], 'blocked')
 
-    def test_scoped_ui_and_scout_qualifications(self):
+    def test_scoped_ui_qualifications(self):
         for mode in r.ROUTING_CATALOG['parent_targets']:
-            x = r.resolve(self.request(mode, 'goal-scout'))
-            self.assertEqual(x['dispatch_agent_type'], 'default')
-            self.assertFalse(x['native_contract_required'])
             x = r.resolve(self.request(mode, 'ui-designer'))
             self.assertTrue(x['implementation']); self.assertTrue(x['task_fit_required'])
             self.assertEqual(x['role_contract']['assignment'], 'bounded-implementation')
@@ -130,17 +127,10 @@ class ModeTests(unittest.TestCase):
                 ex['validation'] = copy.deepcopy(good); ex['validation'][1].update(change)
                 self.assertEqual(r.resolve(q)['status'], 'blocked')
 
-    def test_native_and_ordinary_goal_contracts(self):
-        for role, agent in [('goal-scout', 'default'), ('goal-judge', 'verification_reviewer')]:
-            q = self.request('default', role); x = r.resolve(q)
-            self.assertEqual(x['dispatch_agent_type'], agent); self.assertEqual(x['expected_from_config'], q['parent'])
-            q['goalbuddy_required'] = True; self.assertEqual(r.resolve(q)['status'], 'blocked')
-        for role, pin in [('goal-scout', 'low'), ('goal-judge', 'high')]:
-            q = self.request('lean', role); q.update(goalbuddy_required=True, role_config={'effort': pin})
-            x = r.resolve(q); self.assertEqual(x['status'], 'ready'); self.assertEqual(x['expected_from_config']['effort'], pin)
-        for mode, role, pin in [('economy', 'goal-judge', 'high'), ('default', 'goal-scout', 'low')]:
-            q = self.request(mode, role); q.update(goalbuddy_required=True, role_config={'effort': pin})
-            self.assertEqual(r.resolve(q)['status'], 'blocked')
+    def test_retired_roles_are_unknown(self):
+        for kind in ('scout', 'judge', 'worker'):
+            with self.assertRaisesRegex(ValueError, 'unknown role'):
+                r.resolve(self.request(role='goal-' + kind))
 
     def test_aliases_and_explicit_no_mode(self):
         for a, c in [('supreme', 'peak'), ('optimize', 'balanced'), ('budget', 'lean'), ('sprint', 'economy')]: self.assertEqual(r.normalize_mode(a), c)
@@ -168,8 +158,24 @@ class ModeTests(unittest.TestCase):
             self.assertEqual(p.read_bytes(), before); link = Path(tmp)/'link'; link.symlink_to(p)
             with self.assertRaises(ValueError): r.set_mode(link, 'peak')
 
-    def test_unavailable_explicit_limits_and_role_pins(self):
-        q = self.request(); q['catalog'] = []; self.assertEqual(r.resolve(q)['status'], 'blocked')
+    def test_unavailable_worker_can_fall_back_only_to_permitted_inheritance(self):
+        q = self.request()
+        with self.qualified_fixture('feature', executable=True) as profile:
+            q['candidates'] = [dict(model=profile['model'], effort=profile['effort'], reason='bounded feature')]
+            self.assertEqual(r.resolve(q)['status'], 'ready')
+            q['catalog'] = [row for row in q['catalog'] if row['model'] != profile['model']]
+            self.assertEqual(r.resolve(q)['status'], 'blocked')
+
+        q['candidates'] = [{'model': 'inherit-parent', 'reason': 'requested worker model unavailable'}]
+        fallback = r.resolve(q)
+        self.assertEqual(fallback['status'], 'ready')
+        self.assertEqual(fallback['requested'], {})
+        self.assertEqual(fallback['expected_from_config'], q['parent'])
+        self.assertIsNone(fallback['observed_effective'])
+        self.assertEqual(r.resolve({**q, 'limits': {'effort': 'low'}})['status'], 'blocked')
+        self.assertEqual(r.resolve({**q, 'catalog': []})['status'], 'blocked')
+
+    def test_explicit_limits_and_role_pins(self):
         q = self.request('balanced', 'architect-runners'); q.update(candidates=[{**q['parent'], 'reason': 'judgment'}], limits={'effort': 'medium'})
         self.assertEqual(r.resolve(q)['status'], 'blocked')
         q = self.request(); q['role_config'] = {'model': 'gpt-6-astra', 'effort': 'xhigh'}; self.assertEqual(r.resolve(q)['status'], 'blocked')
@@ -230,11 +236,11 @@ class ModeTests(unittest.TestCase):
         finally:
             r.ROUTING_CATALOG['qualified_profiles']['feature'] = original
 
-    def test_native_pin_is_not_lower_family_or_coding_qualification(self):
-        q = self.request('balanced', 'goal-scout'); q.update(goalbuddy_required=True, role_config={'effort': 'low'}, candidates=[dict(model='gpt-6-luna', effort='low', reason='cheaper')])
+    def test_pin_does_not_qualify_an_alternate_profile(self):
+        q = self.request('balanced', 'how-explorer')
+        q.update(role_config={'effort': 'low'},
+                 candidates=[dict(model=q['parent']['model'], effort='low', reason='observed pin')])
         self.assertEqual(r.resolve(q)['status'], 'blocked')
-        q.pop('candidates'); self.assertEqual(r.resolve(q)['status'], 'ready')
-        q['implementation'] = True; self.assertEqual(r.resolve(q)['status'], 'blocked')
 
     def test_review_support_and_decision_separation(self):
         for mode in r.ROUTING_CATALOG['parent_targets']:
@@ -260,7 +266,7 @@ class ModeTests(unittest.TestCase):
 
     def test_arrangements_preserve_actual_function_without_blanket_profile(self):
         for mode, mapping in r.role_map().items():
-            self.assertEqual(len(mapping), 45)
+            self.assertEqual(len(mapping), 43)
             for wrapper in ('swarm-workers', 'arena-runners'):
                 self.assertEqual(mapping[wrapper], {'assignment_role_required': True})
                 q = self.request(mode, wrapper); self.assertEqual(r.resolve(q)['status'], 'assignment-required')
@@ -287,12 +293,6 @@ class ModeTests(unittest.TestCase):
         q = self.request(None, 'acceptance-auditor')
         q['parent'] = {'model': 'gpt-6-astra', 'effort': 'xhigh'}
         q['candidates'] = [{'model': 'gpt-6-luna', 'effort': 'medium', 'reason': 'cheap'}]
-        self.assertEqual(r.resolve(q)['status'], 'blocked')
-        q['role'] = 'goal-scout'
-        q.update(goalbuddy_required=True, role_config={'effort': 'low'})
-        q['candidates'] = [{'model': 'gpt-6-astra', 'effort': 'low', 'reason': 'native observed pin'}]
-        self.assertEqual(r.resolve(q)['quality_status'], 'native-contract')
-        q['candidates'][0]['model'] = 'gpt-6-luna'
         self.assertEqual(r.resolve(q)['status'], 'blocked')
 
     def test_unresolved_arrangement_cli_fails(self):

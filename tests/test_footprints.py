@@ -80,12 +80,13 @@ class FootprintTests(unittest.TestCase):
                     with self.subTest(skill=name, tag=tag):
                         self.assertIn(tag, tags)
 
-    def test_argent_routes_use_the_upstream_e2e_names(self):
-        skills = self.index['skills']
-        self.assertIn('argent-create-e2e', skills)
-        self.assertIn('argent-qa-e2e', skills)
-        self.assertNotIn('argent-create-flow', skills)
-        self.assertNotIn('argent-qa-flows', skills)
+    def test_argent_routes_and_recorded_files(self):
+        self.assertEqual({name for name in self.index['skills'] if name.startswith('argent-')},
+                         {'argent-create-e2e', 'argent-lens', 'argent-metro-debugger',
+                          'argent-profiler', 'argent-targets', 'argent-ui-testing'})
+        paths = {f['path']: f['tracking'] for f in self.index['footprints'] if f['owner'] == 'argent'}
+        self.assertEqual(paths, {'.argent/': 'either', '.argent/e2e/': 'either',
+                                 '.argent/recordings/': 'ignored'})
 
     def test_appllama_is_tracked_for_drift(self):
         imported = json.loads((ROOT / 'catalog/imported-sources.json').read_text())

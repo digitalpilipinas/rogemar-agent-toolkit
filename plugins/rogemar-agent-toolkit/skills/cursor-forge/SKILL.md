@@ -53,8 +53,10 @@ Forge, and Claude Forge. They adapt the pinned PStack skills and follow
 upstream Task model list.
 
 Route every worker hint through the existing `workflow-orchestrator` and
-primary `cursor-forge-setup` role and profile contract. Use
-`universal-plan-model-router` only when that adapter or a relevant mapping is
+primary `cursor-forge-setup` role and profile contract. If the requested model
+is unavailable or refused, follow the
+[helper fallback](../workflow-orchestrator/references/forge-mode-status.md#helper-fallback).
+Use `universal-plan-model-router` only when that adapter or a relevant mapping is
 unavailable, never to bypass rejected settings or limits. Do not run PStack's
 independent dispatch sequence alongside ours. If a method cannot be reconciled
 with the active permission and evidence contract, use the corresponding

@@ -1,9 +1,11 @@
 ---
 name: forge-swarm
-description: "Fan out N parallel workers, drain them, and return one report. Use for $forge-swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
+description: "Check that the host and owner allow helpers first; not for one-agent hosts. Fan out N parallel workers, drain them, and return one report. Use for $forge-swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
 license: MIT
 ---
 # Swarm
+
+Check that the host and owner allow helpers before starting; not for one-agent hosts. If helpers are unavailable or forbidden, do not swarm; run the needed checks sequentially and disclose single-agent coverage.
 
 ## Forge execution contract
 
@@ -16,6 +18,8 @@ For a selected broad audit, migration or repeated-check workflow, apply
 It defines independent package review, finding challenges, coverage gaps and
 cumulative stopping budgets. Do not add this review pattern to unrelated races
 or small tasks, and do not replace existing delivery review gates.
+
+For standing lanes across agents and sessions under one lead, use run-agent-lanes when installed.
 
 1. **Frame.** State the done predicate, deliverable, independent slices, and worker budget. For a race declare first-pass, rank-all, or best-of before dispatch. A requested total number is a coverage target, not permission to exceed concurrency.
 2. **Request assignments.** Give `workflow-orchestrator` each slice, role hint `swarm-workers`, scope, acceptance, non-goals, stop condition, and verification. Resolve `swarm-workers` through the router under the active mode; use parent defaults and ceilings only when no mode is selected. Explicit user and host limits always apply. Read-only workers may share a checkout. Writers need isolated worktrees or sequential ownership. Do not assume cloud agents, background flags, or remote branches exist as tool parameters.

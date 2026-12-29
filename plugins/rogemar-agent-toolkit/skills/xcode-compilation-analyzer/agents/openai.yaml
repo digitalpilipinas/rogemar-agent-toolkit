@@ -1,0 +1,6 @@
+interface:
+  display_name: "Xcode Compilation Analyzer"
+  short_description: "Analyze Swift compile and type-checking hotspots"
+  default_prompt: "Use $xcode-compilation-analyzer to analyze Swift compile hotspots and type-checking time for this Xcode build."
+policy:
+  allow_implicit_invocation: false

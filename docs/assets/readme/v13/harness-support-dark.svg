@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
 <title id="t">Harness support</title>
-<desc id="d">Six assistants and what each receives. Cursor and Devin native plugins list only compatible skills; the Claude plugin carries the whole folder. Codex uses a selected marketplace archive. Factory and Gemini load the whole plugin folder and cannot filter, so use a selected archive or the managed installer.</desc>
+<desc id="d">Six assistants and what each receives. Cursor and Devin native plugins list only compatible skills; the Claude plugin carries the whole folder. Codex uses a selected marketplace archive. Factory and Gemini load the whole plugin folder and cannot filter, so use a selected archive or the managed installer. Antigravity CLI uses agy-forge.</desc>
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#22D3EE" stroke-opacity="0.07" stroke-width="1"/></pattern>
 <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
@@ -23,7 +23,7 @@
 <circle cx="1280" cy="616" r="3.5" fill="none" stroke="#22D3EE" stroke-opacity="0.38" stroke-width="1.4"/>
 </g>
 <text x="50" y="58" font-size="26" font-weight="700" fill="#EAF0FA" text-anchor="start">Same skills, packaged per assistant</text>
-<text x="50" y="88" font-size="15" font-weight="400" fill="#B4C0DA" text-anchor="start">Every route carries the seven core skills, including project-readiness. Each assistant gets its own Forge entry.</text>
+<text x="50" y="88" font-size="15" font-weight="400" fill="#B4C0DA" text-anchor="start">Every route carries the fourteen core skills, including project-readiness. Each assistant gets its own Forge entry.</text>
 <rect x="50" y="118" width="360" height="222" rx="14" fill="#111A33" stroke="#22D3EE" stroke-width="1.6"/>
 <rect x="64" y="118" width="38" height="3" rx="1.5" fill="#22D3EE"/>
 <text x="70" y="160" font-size="24" font-weight="700" fill="#67E8F9" text-anchor="start">Claude</text>
@@ -78,6 +78,6 @@
 <text x="890" y="518" font-size="15" font-weight="400" fill="#B4C0DA" text-anchor="start">Selected archive or managed install</text>
 <rect x="890" y="538" width="194" height="32" rx="16" fill="#172350" stroke="#8B5CF6" stroke-width="1.4"/>
 <text x="987.0" y="559" font-size="14" font-weight="700" fill="#C4B5FD" text-anchor="middle">Cannot filter skills</text>
-<text x="640" y="640" font-size="15" font-weight="400" fill="#B4C0DA" text-anchor="middle">Claude, Factory and Gemini plugins carry the whole folder; the managed installer filters.</text>
+<text x="640" y="640" font-size="15" font-weight="400" fill="#B4C0DA" text-anchor="middle">Antigravity CLI uses agy-forge. Claude, Factory and Gemini plugins carry the whole folder; the installer filters.</text>
 <text x="640" y="664" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="middle">Install, discovery and a completed workflow are separate checks; verify each in a fresh session.</text>
 </svg>

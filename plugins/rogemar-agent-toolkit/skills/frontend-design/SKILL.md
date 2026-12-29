@@ -1,15 +1,21 @@
 ---
 name: frontend-design
-description: Build or redesign working web interfaces with a clear visual direction, usable interaction states and responsive craft. Use for artifact or UI implementation after the task and design direction are understood; use the existing product system where one exists.
+description: Web only. Use the host's own design skill when it has one. Build or redesign working web interfaces with a clear visual direction, usable interaction states, and responsive craft. Use for web artifact or UI implementation after the task and design direction are understood; use the existing product system where one exists.
 license: Apache-2.0 AND MIT
 ---
 
 # Frontend Design
 
+Web only. Use the host's own design skill when it has one.
+
 Adapted from Anthropic's frontend-design through OpenDesign, with optional
 Taste methods. See [provenance.md](references/provenance.md) for licenses and
 changes. This skill owns visual implementation in the receiving codebase;
 the existing coordinator owns sequencing, delegation and delivery authority.
+
+When product-design is active, it owns the design record and the
+drawn-versus-built check; approval stays with the existing decision maker.
+Start here at its web build step without restarting the brief.
 
 1. Read the brief, audience, primary job, existing design contract and actual
    framework/components. For a redesign, inspect the current result before

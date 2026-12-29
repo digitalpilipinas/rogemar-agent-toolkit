@@ -16,8 +16,8 @@ configuration. Own Cursor-specific profile configuration and resolution;
 `workflow-orchestrator` alone dispatches workers. The user invokes Cursor Forge
 once; it uses this primary route without requiring a separate setup invocation.
 Read [routing-contract.md](references/routing-contract.md) before configuration
-or dispatch. Read `references/roles.json` for all 45 role IDs, groups and skill
-hints. These are assignments, not 45 permanent agents or installed tool claims.
+or dispatch. Read `references/roles.json` for all role IDs, groups and skill
+hints. These are assignments, not permanent agents or installed tool claims.
 
 Use Peak, Balanced, Lean and Sprint with explicit Cursor-native per-role model
 profiles. Discover the exact IDs and accepted settings from the active Cursor
@@ -37,6 +37,9 @@ For ordinary execution, read the saved configuration and qualify the selected
 role against actual task fit, catalogue, native pins and explicit owner limits.
 Return exact native profile arguments to the orchestrator. Do not run the
 universal router alongside a healthy configured Cursor route.
+If the requested model is unavailable or refused, follow the
+[helper fallback](../workflow-orchestrator/references/forge-mode-status.md#helper-fallback)
+without changing saved mappings.
 
 If this adapter or the relevant mapping is absent, use
 `universal-plan-model-router` as a disclosed fallback while preserving mode,

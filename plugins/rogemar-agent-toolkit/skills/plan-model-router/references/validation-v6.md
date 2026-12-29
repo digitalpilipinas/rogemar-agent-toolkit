@@ -36,7 +36,7 @@ The published Standard token rates currently make GPT-6 Sol cheaper than GPT-5.6
 
 ## Qualification and installed decisions
 
-Decision statuses: historically-verified: 29, newly-verified: 97, provisional: 34, task-dependent: 10, unavailable: 12, user-selected-profile: 43.
+The retained ledger covers 215 decisions. It lists 29 historically verified, 90 newly verified, 33 provisional, 10 task-dependent, 12 unavailable and 41 user-selected profiles.
 
 | Proposed consultant | Mode | Profile | Outcome |
 | --- | --- | --- | --- |
@@ -51,17 +51,17 @@ Decision statuses: historically-verified: 29, newly-verified: 97, provisional: 3
 
 Exact historical consultant records remain separately identified in the ledger; records contradicted by relevant new defects are retired from active dispatch. No old Terra or GPT-5.6 Luna record was renamed into a new-model exception.
 
-The initial candidate ranking used observed worker credit proxies after quality/policy filtering. Already-planned passing representative pairs were then compared within the same packet. A failed candidate pair retains a disclosed parent fallback; it does not trigger repeated attempts until an answer passes. Every selected profile, alternative, rationale and source assignment is in [the decision ledger](role-evidence.json).
+The initial candidate ranking used observed worker credit proxies after quality/policy filtering. Already-planned passing representative pairs were then compared within the same packet. A failed candidate pair retains a disclosed parent fallback; it does not trigger repeated attempts until an answer passes. [The decision ledger](role-evidence.json) lists the retained profiles, alternatives, reasons and source assignments.
 
 SQLite implementation checks cover authorization, whitespace rejection, owner-scoped concurrent retries, persistence/reopening and stable IDs. Working UI checks cover a single form at 320px and 1280px, keyboard, accessible state semantics and save/recovery. Source tracing checks entry points, helper lines, facts and unknowns. Monitoring/consolidation uses a frozen completed-review snapshot and does not gain validation or publication authority. These contracts remain separate.
 
 Two routine workers issued `pwd` despite their packet prohibiting execution; their tool usage and protocol failures are retained. This is one event per affected batch, not a new tool invocation for every focus. Grader identifier/coverage collection errors are retained separately; no candidate answer is repaired to make it pass. Packet-specific word limits and checker assumptions are explicitly adjudicated.
 
-Parent fallback is a routing decision, not resolution of a demonstrated quality defect. Required independent reviews and native GoalBuddy receipts cannot be replaced by a parent fallback or an ordinary Forge reviewer.
+Parent fallback is a routing decision, not resolution of a demonstrated quality defect. A parent fallback cannot replace a required independent review.
 
 ## Comparative limitations and provenance
 
-The new CLI wrappers contained roughly 23–24k input context; older desktop runs commonly contained 80–100k. Native recommended-plugin lists and the local date changed during the cohort; audit-only normalization confirmed the remaining wrapper was stable. Actual prompts were not rewritten. Cache and context differ, so dated comparisons are observational. Forty common ordinary cases exclude historical Scout/Judge native-pin mismatches; the full original 42-case totals are retained separately.
+The new CLI wrappers contained roughly 23–24k input context; older desktop runs commonly contained 80–100k. Native recommended-plugin lists and the local date changed during the cohort; audit-only normalization confirmed the remaining wrapper was stable. Actual prompts were not rewritten. Cache and context differ, so dated comparisons are observational. Forty common ordinary cases exclude two historical pin mismatches; the full original 42-case totals are retained separately.
 
 Cached input is already included in input totals. Response rounds, assignment turns, tool calls and agent counts remain different measures. Whole representative-batch costs are never divided into fictional per-role costs. The three main roles do not add fictitious workers. Tests verify policy and scoped outcomes, not parent coordination or actual parent switching. The updated role mixtures are routing decisions, not newly measured end-to-end mode totals; do not sum overlapping qualification-batch costs into a fictional mode cost.
 
@@ -69,7 +69,7 @@ Original packets, output answers, native records, two assessments, adjudications
 
 Pricing sources retrieved for this cohort: [OpenAI API pricing](https://developers.openai.com/api/docs/pricing), [Codex pricing and usage](https://help.openai.com/en/articles/11481834), and [ChatGPT credit usage](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-freegopluspro-sora). Published Standard equivalents are estimates; account and service-tier effects are disclosed separately.
 
-[Role mapping](role-mapping.md) · [225-decision ledger](role-evidence.json) · [Paired evidence and benchmark summary](https://github.com/digitalpilipinas/rogemar-agent-toolkit/blob/main/docs/evidence/plan-model-router/validation-v6.json)
+[Role mapping](role-mapping.md) · [215-decision ledger](role-evidence.json) · [Paired evidence and benchmark summary](https://github.com/digitalpilipinas/rogemar-agent-toolkit/blob/main/docs/evidence/plan-model-router/validation-v6.json)
 
 ## Observed usage and overhead
 

@@ -62,7 +62,7 @@ median and range; three runs show direction, not statistical significance.
 ## Acceptance
 
 - Results are recorded here with transcripts kept as evidence outside the repository.
-- One real EVERSO slice runs on 1.3.0 as a pilot, with its receipt and findings.
+- One real pilot project slice runs on 1.3.0 as a pilot, with its receipt and findings.
 - Release notes state the measured rates and their limits; nothing is claimed that
   was not measured. If Claude still skips methods more than other harnesses, the
   owner decides whether the hooks become the recommended Claude default.

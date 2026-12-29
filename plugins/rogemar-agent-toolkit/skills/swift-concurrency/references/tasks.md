@@ -442,7 +442,7 @@ Task.detached(priority: .background) {
 .userInitiated  // User-triggered work (same as .high)
 .medium         // Default for detached tasks
 .utility        // Longer-running, non-urgent
-.low            // Similar to .background
+.low            // Same raw value as .utility (not .background)
 .background     // Lowest priority
 ```
 
@@ -546,7 +546,7 @@ func search(_ query: String) async {
 |---------|-----------|-----------|
 | Task count | Fixed at compile-time | Dynamic at runtime |
 | Syntax | Lightweight | More verbose |
-| Cancellation | Automatic on scope exit | Manual via `cancelAll()` |
+| Cancellation | Outstanding, unawaited tasks are implicitly cancelled and awaited on scope exit | Normal return waits for children without cancelling; an error escaping a `withThrowingTaskGroup` body or `cancelAll()` requests child cancellation |
 | Use when | 2-5 known parallel tasks | Loop-based parallel work |
 
 ```swift

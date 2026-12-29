@@ -6,25 +6,17 @@ license: MIT
 ---
 # Make Operations Idempotent
 
-## Forge execution contract
-
 Read [the shared Forge runtime](../workflow-orchestrator/references/forge-runtime.md) before dispatch or a runtime action. This skill supplies the method. The active Forge entry selects the profile router.
 
+Every state-mutating operation must converge to the correct state however many times it runs and wherever it starts from.
 
-
-Design operations so they converge to the correct state regardless of how many times they run or where they start from. Every state-mutating operation should answer: "What happens if this runs twice? What happens if the previous run crashed halfway?"
-
-**Why:** Commands, lifecycle operations, and processing loops run where crashes, restarts, and retries are normal. If partial state changes the next run's outcome, every restart becomes a debugging session.
-
-**The pattern:**
 - Convergent startup: scan for existing state, clean stale artifacts, adopt live sessions
 - Content-based cleanup: compare by content equivalence, not creation order
-- Self-healing locks: use PID-based stale lock detection
+- Self-healing locks: treat a lock or crash artifact as stale only when its owner is gone (for example, its PID no longer runs)
 - Idempotent scheduling: failed work respawns cleanly, fresh input regenerated after each cycle
 
-**The test:**
-1. What happens if this runs twice in a row?
-2. What happens if the previous run crashed at every possible point?
-3. Does re-execution converge to the same end state?
+Derive each step from the current state and the goal, not from what the last run did.
 
-If any answer is "it depends on what state was left behind," the operation needs a reconciliation step.
+Test it: what happens if this runs twice in a row, or the previous run crashed at any possible point? Does re-execution converge to the same end state? If any answer is "it depends on what state was left behind," the operation needs a reconciliation step.
+
+Full text: [principle](../engineering-playbooks/references/principles/make-operations-idempotent.md).

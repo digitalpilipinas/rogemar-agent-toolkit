@@ -21,21 +21,19 @@ Read or update the [durable task handoff](durable-handoffs.md) at task transitio
 and before a harness switch. Reconcile source and cloud availability before resume;
 keep planned and completed tasks discoverable through the same index.
 
-With GoalBuddy, follow its execution contract and `state.yaml`: only the PM selects
-the next active task or completes the goal. Goal Prep prepares the board and stops.
-Without a board, resume the first incomplete dependency-ready approved increment.
+Resume the first incomplete approved increment whose dependencies are ready.
 Do not invent a new board, replan or restart completed work.
 
-For long runs, follow the shared [context guidance](../../workflow-orchestrator/references/context-efficiency.md)
-and [GoalBuddy handoff](../../workflow-orchestrator/references/stage-routing.md#goalbuddy-context-handoff)
-when applicable. Carry changes since the last accepted receipt alongside still-valid
+For long runs, follow the shared [context guidance](../../workflow-orchestrator/references/context-efficiency.md).
+Carry changes since the last accepted receipt alongside still-valid
 constraints, source identity, dependency evidence and next action. Refresh changed
 or uncertain state. Preserve original logs and decisive diagnostics, and consume
 already-delivered results once. This changes no review gate or final coverage audit.
 
 Resolve compact controls from the owner or approved plan. Invocation for approved
 implementation defaults to `BRANCH + PR + MERGE AUTHORIZED`; record the route once
-and continue without per-step permission requests:
+and continue without per-step permission requests. A delivery line that still lists
+more than one option chooses none: ask which one before starting.
 
 - `LOCAL ONLY`: no commits, pushes, PR creation, remote review comments or merge.
   Local review remains allowed and required for substantive local-only acceptance,
@@ -167,21 +165,31 @@ Never report `requested`, `running`, thread resolution or a provider launch as a
 
 ### Hosted CI unavailable
 
-Hosted CI confirms; the local gate decides. When hosted CI cannot run (quota,
-billing lock, outage), the slice continues on local evidence when all of these hold:
+Read the job annotation first, or check the provider's status if no job exists.
+Zero steps alone do not explain why. Never mark an unstarted job `passed`.
+A check that ran and failed stays `failed`.
 
-1. The project's single CI entrypoint ran, not an improvised subset, on the exact
-   candidate commit from a clean worktree with frozen lockfiles.
-2. A script wrote the receipt: commit, command, exit codes, toolchain and OS.
-   Agent narration is not evidence.
-3. The change touches none of: database migrations or access rules,
-   authentication, a backend stack the local gate does not run, or a release, tag
-   or store build. Those wait for a hosted or self-hosted run.
-4. Hosted CI is recorded as `unavailable:<reason>` at its boundary, never `passed`.
+Keep a required hosted gate `blocked:<reason>` until the owner accepts eligible
+local evidence. Without a CI entrypoint there is no local fallback and the gate
+stays blocked. Required reviews, approvals and branch protections still apply.
 
-When hosted CI returns, run it on the main branch head before the next merge, and
-fix forward or revert a failure there. A project without a CI entrypoint has no
-local-gate route; record hosted CI as `blocked` instead.
+Allow local evidence only when a confirmed quota limit, billing restriction or
+outage prevented startup and no steps ran. Investigate unknown causes and fix
+other startup errors. Database migrations, access rules, authentication, backend
+stacks outside local coverage, releases, tags and store builds must wait for a
+passing hosted or self-hosted run.
+
+1. Run the project's single CI entrypoint on the exact candidate commit in a
+   clean worktree with frozen lockfiles. All required checks must pass.
+   Never substitute a subset or a shorter stage than the hosted job runs.
+2. Require a script-generated receipt with base and head SHAs, command, OS,
+   tool versions, missing tools, step and overall exit codes, counts and
+   skipped checks or tests by name. Agent narration is not evidence.
+3. Record the owner's acceptance alongside `unavailable:<reason>` for hosted
+   CI. Keep the local result separate.
+
+When hosted CI returns, run it on the main branch head before the next merge.
+Fix any failure or revert the change within existing authority.
 
 ### Candidate identity and evidence reuse
 
@@ -403,8 +411,7 @@ truthfully, with provider identities kept separate.
 
 Advance the next safe approved task after receipts; do not stop merely because a
 sprint ended when the slice/programme remains authorized and incomplete. At the
-final boundary, the main agent/PM audits the original outcome against the actual
-integrated changes, required evidence and delivery state. Apply GoalBuddy's Judge/PM
-contract where present without manufacturing another mandatory agent elsewhere.
+final boundary, the main agent audits the original outcome against the actual
+integrated changes, required evidence and delivery state.
 Stop for missing authority, material scope drift, unsafe repository state,
 unavailable required prerequisites or failures whose safe resolution changes scope.

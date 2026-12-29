@@ -15,6 +15,7 @@ A useful test detects a meaningful defect in the behavior or contract it protect
 - Exercise the real subject and compare with an independently chosen expectation. Do not derive the expected answer by calling the same implementation twice.
 - When practical, temporarily introduce the plausible defect or run the test against the pre-fix version and verify that it fails for the intended reason. Restore the mutation before completing work.
 - Prefer observable outputs, persisted state or external effects over incidental helper calls. If the interaction itself is the contract, check the meaningful payload, ordering or denied side effect.
+- Check the test with two imagined edits: break the behavior and it must fail; change only the internals and it must still pass.
 - Preserve legitimate negative, security, schema and static-contract tests. Absence can be the required behavior, and a compile-time or configuration invariant can prevent a real defect. An assertion name cannot tell you whether the test is valuable.
 - Rewrite or remove a test only after identifying its contract, callers and replacement coverage. A test that still passes when a function returns nothing may be a valid denial-path test; use a relevant mutation rather than a universal undefined-return rule.
 

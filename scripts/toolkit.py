@@ -551,6 +551,21 @@ def command_lock(_args: argparse.Namespace) -> int:
 
 def command_verify(_args: argparse.Namespace) -> int:
     errors = structural_errors(check_lock=True)
+    limit = 24_000
+    required = {"integrated-workflow", "workflow-orchestrator", "create-plan", "project-readiness"}
+    required |= set(json.loads(CATALOG_PATH.read_text(encoding="utf-8"))["packs"]["core"]["skills"])
+    for path in sorted(SKILLS_ROOT.glob("*/SKILL.md")):
+        if not path.is_file():
+            continue
+        size = path.stat().st_size
+        if size <= limit:
+            continue
+        name = path.parent.name
+        message = f"{name}/SKILL.md is {size} bytes (limit {limit})"
+        if name in required or name.endswith("-forge"):
+            errors.append(message)
+        else:
+            print(f"WARNING: {message}", file=sys.stderr)
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)

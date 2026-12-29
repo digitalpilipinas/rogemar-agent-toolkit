@@ -3,9 +3,9 @@
   "sources": [
     {
       "repository": "twostraws/SwiftUI-Agent-Skill",
-      "commit": "be297ff80dddec529af1f9b1f1f114aab6c9d11c",
-      "sha256": "6f3aaff263775b98005cc7927f632313ab5aa4d38bd7eafc80c667884bdc9bac",
-      "bytes": 24703
+      "commit": "f2920b63995263f57b3e198674e89a602efba6d2",
+      "sha256": "0dd707c7929f50d26a41212038bde4ad3fa95bd36875297dd56e67d7dc961299",
+      "bytes": 37830
     },
     {
       "repository": "twostraws/Swift-Concurrency-Agent-Skill",
@@ -27,15 +27,15 @@
     },
     {
       "repository": "AvdLee/SwiftUI-Agent-Skill",
-      "commit": "9897311e3e42cc77e87603226e74bea711092fbd",
-      "sha256": "ce1ab6f5d4fb4575b6e8f847930ebb35cf2962278563235ed5715443c105b015",
-      "bytes": 574179
+      "commit": "5d05fea14f6a570b347ff20326a874ed8e4e5c0b",
+      "sha256": "46a78c95785b2b37095464f68b499977ed4131fbae170279117fe1e18cd6c791",
+      "bytes": 581317
     },
     {
       "repository": "AvdLee/Swift-Concurrency-Agent-Skill",
-      "commit": "d5770817d2622e1585b1f7eaebc791a9cb0959c8",
-      "sha256": "6b6aea2a2adaf4198dfde554a00a98f03c503141c1dd5576619c7ffaf7eb8bd9",
-      "bytes": 579399
+      "commit": "73194a07a3f1ae43bcd0a2c985a9c49c0a8d371f",
+      "sha256": "d06419c669497017a7a07a852c9704e056de9aa8624505edf0c500853482ddc1",
+      "bytes": 580680
     },
     {
       "repository": "AvdLee/Xcode-Build-Optimization-Agent-Skill",
@@ -63,22 +63,26 @@
     },
     {
       "repository": "cathrynlavery/diagram-design",
-      "commit": "7a2e22170ee838e859d8142ba825d83f8b6375e6"
+      "commit": "917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb"
     },
     {
       "repository": "Appllama/appllama-skills",
       "commit": "dd5caaec3d5d50ad7fc0324da238119c6b7c3707"
+    },
+    {
+      "repository": "DannyMac180/skills",
+      "commit": "c664d65d44b9a222ff0e928cd814f8627957166e"
     }
   ],
   "skills": [
     {
       "name": "swiftui-pro",
       "repository": "twostraws/SwiftUI-Agent-Skill",
-      "commit": "be297ff80dddec529af1f9b1f1f114aab6c9d11c",
+      "commit": "f2920b63995263f57b3e198674e89a602efba6d2",
       "source": "swiftui-pro",
       "files": {
         "SKILL.md": {
-          "sha256": "8b58a171afc1dcf9c42d85414af2dc506c8c92bf2c77527adb4d52b884f4d715",
+          "sha256": "fc62139e262bd364cbbcab9b9f97557cd3fd6d2d4f73c4fab039d562fc324643",
           "executable": false
         },
         "agents/openai.yaml": {
@@ -94,53 +98,58 @@
           "executable": false
         },
         "references/accessibility.md": {
-          "sha256": "708d09a35c950fd4c118bbb3cfcab13bb146e7d02084615307bbabc19e00a0e3",
+          "sha256": "46f865d3e5cf63f4394e8d55628e06897bf9eec7409d69331931225eac69a198",
           "executable": false
         },
         "references/api.md": {
-          "sha256": "12fa73d65a19c9d08224f925801db8eec914b1cedf5b2f86a38cdda04a66377a",
+          "sha256": "a12fb9dcc02093b560dd82e2882556d7cd2d6652edc0006eb24ebc14bc669448",
           "executable": false
         },
         "references/data.md": {
-          "sha256": "5cc50484c525f748839e12174c065f7ea5fdd4380ce04b6885a906ecd6e6a318",
+          "sha256": "291a81fb0fc1befebcafe576d9e35cc8d47bb4d63baef50f6f2292300be797dd",
           "executable": false
         },
         "references/design.md": {
-          "sha256": "03e35d46865cc6807255f3c8481cdbac7b3b0f61924185af84c1913d6c983c69",
+          "sha256": "8f2d05504e4d51dc2a0d91d2b0a580457cd98d0145826e4c0bc35dc67f006793",
           "executable": false
         },
         "references/hygiene.md": {
-          "sha256": "91d96f45f3ffa02f5553c288415f3c3d5f317cab7d8d9c6c60240ea6c44a2b01",
+          "sha256": "18c945717a842912180c218c10e7e76b496c11a87a77c1be65a504c70850877c",
+          "executable": false
+        },
+        "references/localization.md": {
+          "sha256": "54f1d15bd8f726409a72622964005d2732148da614dc022bf7729f68ab246571",
           "executable": false
         },
         "references/navigation.md": {
-          "sha256": "a3adb302455993aff85bbb6b5845ed2fcffa137c8b2ded99c937f3e4b7fcd77b",
+          "sha256": "24b95bbaa01970ff0a6625a7a201d81191ab1746dbe317bd7583d1f3f7ce53a3",
+          "executable": false
+        },
+        "references/performance-plus.md": {
+          "sha256": "b7c77ac07548f9f8b6440daab607b0fa22796fc498ca644e3fa9890ee7912068",
           "executable": false
         },
         "references/performance.md": {
-          "sha256": "1b503e3807e216d6b34b45f18bfba89214cea2fa1b88dd7ae8f482ebf0f03616",
+          "sha256": "82ee00cc74109dd7e6296dc872d410742a8584ad6d0bc4ae902fad0220392e38",
+          "executable": false
+        },
+        "references/resizability.md": {
+          "sha256": "2e1a88a675fe2eaf326fb1a50fafae4123725e6b4278c311c875335651a60226",
           "executable": false
         },
         "references/swift.md": {
-          "sha256": "8c31c5f5f99b3fa9586f0260cd1a4b1688dc7bda5e8de2891eb3f9d6a791125a",
+          "sha256": "fda431d8d1cc58bddc38a2075d5818b3d41df9b69886e8b1f6e0370ba1f9f773",
           "executable": false
         },
         "references/views.md": {
-          "sha256": "79a166f6507e86744c0f73cfb583100f61a5da37e313ef4586b3b31136a73627",
+          "sha256": "e9c7ce9ef17e23b713a2565ee9d7f5db11e036adbae1a6b9c14d21d8b3dddce7",
           "executable": false
         }
       },
       "notices": [
         "LICENSE"
       ],
-      "excluded_wrappers": [
-        ".claude-plugin",
-        ".claude-plugin/plugin.json",
-        "skills",
-        "skills/swiftui-pro",
-        "skills/swiftui-pro/SKILL.md",
-        "skills/swiftui-pro/references"
-      ]
+      "excluded_wrappers": []
     },
     {
       "name": "swift-concurrency-pro",
@@ -331,11 +340,11 @@
     {
       "name": "swiftui-expert-skill",
       "repository": "AvdLee/SwiftUI-Agent-Skill",
-      "commit": "9897311e3e42cc77e87603226e74bea711092fbd",
+      "commit": "5d05fea14f6a570b347ff20326a874ed8e4e5c0b",
       "source": "skills/swiftui-expert-skill",
       "files": {
         "SKILL.md": {
-          "sha256": "3b794f9cb46efb016eafcad2fcedce7127c74d60c50a949619e0bcd2bc38351f",
+          "sha256": "c17ae55afd427b19b80b8129bbbabb56d203ca432f74170f7852b5f3613a288e",
           "executable": false
         },
         "agents/openai.yaml": {
@@ -383,7 +392,7 @@
           "executable": false
         },
         "references/environment-patterns.md": {
-          "sha256": "0425978dc6aceb1c009ff35ebd789caca6aae1315b39f3aacbd748f5b4a5a2e6",
+          "sha256": "7831c785cd76979075c42efc1ddc2b7a5e4e49c77cd80a7d6887562cd38bf6a5",
           "executable": false
         },
         "references/focus-patterns.md": {
@@ -399,7 +408,7 @@
           "executable": false
         },
         "references/latest-apis.md": {
-          "sha256": "19ba6a56dd5bf7f13c7c3032756a75a5ec04a56ca956a48c2ed4e6af530026b2",
+          "sha256": "efc6fc0b133dc0c6c762a65d0c02845d8e6acdb127264978dda7f289db53c802",
           "executable": false
         },
         "references/layout-best-practices.md": {
@@ -415,7 +424,7 @@
           "executable": false
         },
         "references/localization.md": {
-          "sha256": "f6adcf85da40bd011e9aa585cd45cca96223f2d8f9ec4f55b5bda87c2538d574",
+          "sha256": "55f5831a3c319fa77997ff164c97051fcc2208f5e9321d1cecb11a0b8473fe5b",
           "executable": false
         },
         "references/macos-scenes.md": {
@@ -443,11 +452,11 @@
           "executable": false
         },
         "references/scroll-patterns.md": {
-          "sha256": "82bc253cccc9f4ff11fe7af49259246dfaf8ad4d06960c90dfdeacaa97ab5bd6",
+          "sha256": "a85f576ef2bce2d9128b92d8aad7c72348ebeb70bb3acf0184359414d156b850",
           "executable": false
         },
         "references/sheet-navigation-patterns.md": {
-          "sha256": "48349b929e54bf2bbc7213cc20af8bb56d2bfa5de452b58a3ea9056dbb2d8ef6",
+          "sha256": "7e9961efcc068bfda48b44d9fdcb1e0edb4f6cf37b76f3cba03720dc551481e2",
           "executable": false
         },
         "references/soft-deprecation.md": {
@@ -455,7 +464,7 @@
           "executable": false
         },
         "references/state-management.md": {
-          "sha256": "49a0e00334f94176d5c5a4835061238fdbc9c67dd8dce73b847718eab8a1c5a2",
+          "sha256": "48e51e8adedb0183c72c156a19aea5503014ebc159da4bb9a4a1359336048b33",
           "executable": false
         },
         "references/styled-text-editing.md": {
@@ -467,19 +476,19 @@
           "executable": false
         },
         "references/toolbar-patterns.md": {
-          "sha256": "e57a64be79177888325ece20a4f7cf74d0b2d8d7793b7a2cf8f20ed347bfb1a1",
+          "sha256": "ff1e8c364c4447848b45e8c599a596c96022f4b9b76b8d833a0fa265636a8972",
           "executable": false
         },
         "references/trace-analysis.md": {
-          "sha256": "7b0aba8e633a079bad03597c51657fc9b744035ea064fe4198b55e41e5ec4bc1",
+          "sha256": "014a2038250cb8bdbea02195a0367a9d1ac645a3c78f2c1dadc8644433048c9f",
           "executable": false
         },
         "references/trace-recording.md": {
-          "sha256": "8035631402352b8682ef64155ee7462365de5eea0dd2de7dbcda61bfaa8541a9",
+          "sha256": "26fa85302340800af67cb89902c1c95920f387f8d0fafd08cc97ecc19f43fbfc",
           "executable": false
         },
         "references/view-structure.md": {
-          "sha256": "bf5716d78c7fc460b849d55aa8347716ec7ab8049b95900b10d5d888da10248b",
+          "sha256": "9e38aebe65bb9576ee6d2a41613943f7f790783c3fd795d23850e2158035df1d",
           "executable": false
         },
         "references/webkit-integration.md": {
@@ -487,7 +496,7 @@
           "executable": false
         },
         "scripts/analyze_trace.py": {
-          "sha256": "f40d49cfd4b5afcea717560787c34dcef1574f831a55a7d846303910df539636",
+          "sha256": "28b18e2084d22ed43405de44798941c07443f5cd7b828e243a073546814b8519",
           "executable": false
         },
         "scripts/instruments_parser/__init__.py": {
@@ -527,7 +536,7 @@
           "executable": false
         },
         "scripts/instruments_parser/xctrace.py": {
-          "sha256": "b680bddb80d7f63ff97b7ba69b1c9ddda57d4080d601e9a1a47f09e81c2870ce",
+          "sha256": "aea84c39cb9edc4e28ed3e57a974bd2d88097e0bc8985f46231ab569595441fb",
           "executable": false
         },
         "scripts/instruments_parser/xml_utils.py": {
@@ -547,11 +556,11 @@
     {
       "name": "swift-concurrency",
       "repository": "AvdLee/Swift-Concurrency-Agent-Skill",
-      "commit": "d5770817d2622e1585b1f7eaebc791a9cb0959c8",
+      "commit": "73194a07a3f1ae43bcd0a2c985a9c49c0a8d371f",
       "source": "skills/swift-concurrency",
       "files": {
         "SKILL.md": {
-          "sha256": "8c667b2ff988251c7c291abe046b77d7b8fcfbe3b5ed36961e25e224b1ead491",
+          "sha256": "57f1cacdd09e1b7e78a1277ffaa3bfac1cf5229990b8af51dbc75c4ef78268c9",
           "executable": false
         },
         "agents/openai.yaml": {
@@ -603,23 +612,23 @@
           "executable": false
         },
         "references/migration.md": {
-          "sha256": "9115da8228d3a19426869627c28b7ed444f8d783723039293cceb46a1fc1c570",
+          "sha256": "34904e110a8c51ff89a21594f57b81a81d2cfa75698c614435d8972f04bb3458",
           "executable": false
         },
         "references/observation.md": {
-          "sha256": "940c085d43e2e067848d7caf95731fb1335c3f16f83ebe43b06549021a29f1b1",
+          "sha256": "5f08a877b7e29220acbbbec4cecdea5e3a0daa55b4fcdc390d0d46547ac33d8b",
           "executable": false
         },
         "references/performance.md": {
-          "sha256": "dfd74c1c592ce42c520b54a309ba2b50e228608efa055fd6b597067e9ad71668",
+          "sha256": "350da803fed24e587565cb32b13a766be783bfa99201e7c4e8bb64905b75b97e",
           "executable": false
         },
         "references/sendable.md": {
-          "sha256": "af8e026b3c205d3c3acb58bf9a59e456f063f564845f38020a91cac511a08ca8",
+          "sha256": "c6aaef1a073558310c5ca3a67887c8d92c390792421fe2f0513291db5fe03b0c",
           "executable": false
         },
         "references/tasks.md": {
-          "sha256": "0401a762683454149d5ca532684901f4fb5597a6821acacc8d49d037db9a37e9",
+          "sha256": "5ff51dbc635af5422475eaed2cd2cb2f12c8e329365f80fe53c0f54de3a22836",
           "executable": false
         },
         "references/testing.md": {
@@ -627,7 +636,7 @@
           "executable": false
         },
         "references/threading.md": {
-          "sha256": "0a4e44bd27fdf852cf5f8f5aa64cfe15ba229fb7c885b3f69ed2afdbfac8752a",
+          "sha256": "89cb917d8add79a4b5d1ce82876a2bc86c8da1dfd0277b4923606f8451f0149f",
           "executable": false
         }
       },
@@ -845,6 +854,14 @@
       "repository": "mattpocock/skills",
       "commit": "24fe0ef7737efae15c87225755e9f6f5965e4888",
       "source": "skills/engineering/codebase-design",
+      "local_destination": "plugins/rogemar-agent-toolkit/skills/forge-architect/references/",
+      "local_files": {
+        "DEEPENING.md": "plugins/rogemar-agent-toolkit/skills/forge-architect/references/DEEPENING.md",
+        "DESIGN-IT-TWICE.md": "plugins/rogemar-agent-toolkit/skills/forge-architect/references/DESIGN-IT-TWICE.md",
+        "SKILL.md": "plugins/rogemar-agent-toolkit/skills/forge-architect/references/module-design.md",
+        "agents/openai.yaml": "plugins/rogemar-agent-toolkit/skills/codebase-design/agents/openai.yaml"
+      },
+      "note": "Skill body, DEEPENING.md, and DESIGN-IT-TWICE.md moved to plugins/rogemar-agent-toolkit/skills/forge-architect/references/ (module-design.md, DEEPENING.md, DESIGN-IT-TWICE.md); codebase-design remains as an explicit-only pointer.",
       "files": {
         "DEEPENING.md": {
           "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
@@ -955,7 +972,7 @@
     },
     {
       "repository": "cathrynlavery/diagram-design",
-      "commit": "7a2e22170ee838e859d8142ba825d83f8b6375e6",
+      "commit": "917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb",
       "methods": [
         "semantic diagram selection",
         "source-fidelity ledger",
@@ -1056,6 +1073,23 @@
         "plugins/rogemar-agent-toolkit/skills/motion-animation-engineer/LICENSE.appllama.txt",
         "plugins/rogemar-agent-toolkit/skills/reference-design-contract/LICENSE.appllama.txt",
         "plugins/rogemar-agent-toolkit/skills/ux-flow-architect/LICENSE.appllama.txt"
+      ]
+    },
+    {
+      "repository": "DannyMac180/skills",
+      "commit": "c664d65d44b9a222ff0e928cd814f8627957166e",
+      "methods": [
+        "empirical research"
+      ],
+      "paths": [
+        "empirical-research/SKILL.md"
+      ],
+      "owners": [
+        "empirical-research"
+      ],
+      "changes": "Reads criteria from this toolkit's design-principles and project-goals records; escalation goes through ask-the-owner; added non-goals and a shorter example.",
+      "notices": [
+        "plugins/rogemar-agent-toolkit/skills/empirical-research/upstream-notices/LICENSE"
       ]
     }
   ]

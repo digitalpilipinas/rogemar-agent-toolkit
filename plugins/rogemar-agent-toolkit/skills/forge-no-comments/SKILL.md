@@ -1,6 +1,7 @@
 ---
 name: forge-no-comments
-description: Review code comments and suppressions for noise, obsolete explanations, and opportunities to encode constraints. Use for comment cleanup or a focused review; preserve unresolved safety and compatibility requirements.
+description: Explicit invocation only. Review code comments and suppressions for noise, obsolete explanations, and opportunities to encode constraints. Use only when explicitly asked for comment cleanup or a focused comment review; preserve unresolved safety and compatibility requirements.
+disable-model-invocation: true
 license: MIT
 ---
 # Review comments and encode constraints

@@ -103,7 +103,7 @@ Prepare concrete artifacts before a required owner decision; continue unrelated
 authorized work while a material prerequisite is pending.
 
 For programmes, `integrated-workflow` owns execution and review gates.
-The approved plan and active GoalBuddy state remain authoritative. Forge's
+The approved plan remains authoritative. Forge's
 store records units, evidence, locks, and inbox pointers within the assigned
 package; it cannot activate an unapproved task, override a board, or declare a
 programme complete. The PR watcher is evidence input, not merge authority.

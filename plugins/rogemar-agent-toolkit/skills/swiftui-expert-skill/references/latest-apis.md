@@ -26,9 +26,13 @@ These replacements have minimal API shape changes. Most are near-direct swaps; a
 - **`navigationTitle(_:)`** instead of `navigationBarTitle(_:)`
 - **`toolbar { ToolbarItem(...) }`** instead of `navigationBarItems(...)` (structural change)
 - **`ignoresSafeArea(_:edges:)`** instead of `edgesIgnoringSafeArea(_:)`
-- **`preferredColorScheme(_:)`** instead of `colorScheme(_:)`
+- **`.environment(\.colorScheme, ...)`** instead of `colorScheme(_:)` for one view and its descendants (use `preferredColorScheme(_:)` only for whole-screen or sheet intent)
 - **`foregroundStyle(_:)`** instead of `foregroundColor(_:)` (e.g., `.foregroundStyle(.primary)`)
 - **`clipShape(.rect(cornerRadius:))`** instead of `cornerRadius()`
+- **`background(alignment:content:)`** instead of `background(_:alignment:)`
+- **`overlay(alignment:content:)`** instead of `overlay(_:alignment:)`
+- **`mask(alignment:_:)`** instead of `mask(_:)`
+- **`frame(width:height:alignment:)`** or `frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)` instead of parameterless `frame()` (available since iOS 13+)
 - **`textInputAutocapitalization(_:)`** instead of `autocapitalization(_:)` (note: `.never` replaces `.none`)
 - **`animation(_:value:)`** instead of `animation(_:)` (adds required `value:` parameter; back-deploys to iOS 13+)
 - **`dismiss` or `isPresented` environment values** instead of `PresentationMode` / `presentationMode`
@@ -73,10 +77,11 @@ Section(footer: Text("Changes apply immediately.")) {
 
 ### Presentation
 
-- **Always use `.confirmationDialog(_:isPresented:actions:message:)`** instead of `actionSheet(...)`.
-- **Always use `.alert(_:isPresented:actions:message:)`** instead of `alert(isPresented:content:)`.
+- **Use `.confirmationDialog(_:isPresented:actions:message:)`** instead of `actionSheet(...)` (or `.confirmationDialog(_:item:actions:message:)` with Xcode 27+ when presenting a single optional value).
+- **Use `.alert(_:isPresented:actions:message:)`** instead of `alert(isPresented:content:)`.
+- **Replace deprecated `alert(item:content:)`** with `.alert(_:item:actions:message:)` when building with Xcode 27+ for single-value presentation (compiled into the app, supports iOS 15+, no `Identifiable` requirement). Use `.alert(_:isPresented:presenting:actions:message:)` on earlier toolchains or when presentation state is independent of the optional value.
 
-Both take a title `String`, `isPresented: Binding<Bool>`, an `actions` builder with `Button` items (supporting `role: .destructive` / `.cancel`), and an optional `message` builder:
+The `isPresented` forms take a title `String`, `isPresented: Binding<Bool>`, an `actions` builder with `Button` items (supporting `role: .destructive` / `.cancel`), and an optional `message` builder:
 
 ```swift
 .alert("Delete Item?", isPresented: $showAlert) {
@@ -114,6 +119,33 @@ extension EnvironmentValues {
 }
 ```
 
+### Previews
+
+**Always use the `#Preview` macro instead of `PreviewProvider`.** The plain macro back-deploys. Layout traits such as `.sizeThatFitsLayout` and `.fixedLayout(width:height:)` require iOS 17+. Choose the device in the Xcode canvas instead of `previewDevice(_:)`.
+
+```swift
+// Modern
+#Preview {
+    CircleImage()
+}
+
+// Modern (iOS 17+)
+#Preview(traits: .sizeThatFitsLayout) {
+    CircleImage()
+}
+
+// Deprecated
+struct CircleImage_Previews: PreviewProvider {
+    static var previews: some View {
+        CircleImage()
+            .previewLayout(.sizeThatFits)
+            .previewDevice("iPhone 16")
+    }
+}
+```
+
+`@Previewable` for dynamic properties inside `#Preview` requires iOS 17+ (Xcode 16+). See the iOS 17 section below.
+
 ### Styling
 
 **Always use `Button` instead of `onTapGesture()` unless you need tap location or count.**
@@ -132,7 +164,7 @@ Image("photo")
 
 ### Navigation
 
-**Use `NavigationStack` (or `NavigationSplitView`) instead of `NavigationView`.** Value-based `NavigationLink(value:)` with `.navigationDestination(for:)` replaces destination-based links.
+**Use `NavigationStack` (or `NavigationSplitView`) instead of `NavigationView`.** Value-based `NavigationLink(value:)` with `.navigationDestination(for:)` replaces destination-based links. Replace `navigationViewStyle(_:)` the same way: drop the style modifier when you leave `NavigationView`.
 
 ```swift
 NavigationStack {
@@ -210,6 +242,22 @@ Use the conditional overload when feedback should fire only for specific transit
 - **`MagnifyGesture`** instead of `MagnificationGesture` (access magnitude via `value.magnification`)
 - **`RotateGesture`** instead of `RotationGesture` (access angle via `value.rotation`)
 
+### Focus
+
+**Use `focusable(_:)` instead of `focusable(_:onFocusChange:)`.** It is available on macOS 12+, tvOS 15+, watchOS 8+, and iOS 17+. Because the replacement does not take a focus-change closure, migrate meaningful `onFocusChange` callbacks to `@FocusState` and `.focused(_:)` (or `.focused(_:equals:)`) instead of dropping the behavior.
+
+### Previews
+
+**Use `@Previewable` for dynamic properties in previews (iOS 17+, Xcode 16+).**
+
+```swift
+// Modern (iOS 17+, Xcode 16+)
+#Preview {
+    @Previewable @State var isOn = false
+    Toggle("Setting", isOn: $isOn)
+}
+```
+
 ### Layout
 
 **Consider `containerRelativeFrame()` or `visualEffect()` as alternatives to `GeometryReader` for sizing and position-based effects.** `GeometryReader` is not deprecated and remains necessary for many measurement-based layouts.
@@ -234,6 +282,17 @@ Resolve a color in the current environment before accessing Core Graphics:
 ```swift
 let cgColor = color.resolve(in: environment).cgColor
 ```
+
+### Title Display Mode
+
+**Prefer `toolbarTitleDisplayMode(_:)` over `navigationBarTitleDisplayMode(_:)`.** `ToolbarTitleDisplayMode` covers every `NavigationBarItem.TitleDisplayMode` case (`.automatic`, `.inline`, `.large`), adds `.inlineLarge`, and the modifier is also available on macOS 14+ and tvOS 17+, where `navigationBarTitleDisplayMode(_:)` is unavailable. `navigationBarTitleDisplayMode(_:)` is not deprecated as of the SDK 27 toolchain, so treat existing usages as informational and keep it only for deployment targets below iOS 17.
+
+```swift
+.navigationTitle("Inbox")
+.toolbarTitleDisplayMode(.inlineLarge)
+```
+
+Case availability differs by platform: `.large` is unavailable on macOS and tvOS, and `.inlineLarge` is available on iOS, macOS, and visionOS but not on tvOS or watchOS.
 
 ---
 
@@ -268,18 +327,6 @@ On iOS 18.4+ / macOS 15.4+, use the typed customization accessors:
 - `customization[section: id].resetTabOrder()`
 
 On iOS 27+, `defaultTabBarPlacement(_:)` chooses a sidebar or tab bar on platforms where a `.sidebarAdaptable` `TabView` cannot morph (such as iPhone), and `@Environment(\.isTabViewSidebarAvailable)` reports whether a tab sidebar is available inside the tab content. See [`sheet-navigation-patterns.md`](sheet-navigation-patterns.md#tab-bar-and-sidebar-ios-27).
-
-### Previews
-
-**Use `@Previewable` for dynamic properties in previews.**
-
-```swift
-// Modern (iOS 18+)
-#Preview {
-    @Previewable @State var isOn = false
-    Toggle("Setting", isOn: $isOn)
-}
-```
 
 ---
 
@@ -452,6 +499,10 @@ WebView(page)
 
 > Source: "Meet WebKit for SwiftUI" (WWDC25, session 231)
 
+### Image Playground
+
+**Use `imagePlaygroundOptions(_:)` instead of `imagePlaygroundPersonalizationPolicy(_:)`.** Pass personalization through `ImagePlaygroundOptions.Personalization`. The replacement is iOS, iPadOS, Mac Catalyst, macOS, and visionOS 26.4+.
+
 ### Drag and Drop
 
 **Use `dragContainer` for multi-item drag operations.** Combine with `DragConfiguration` for custom drag behavior and `onDragSessionUpdated` to observe events.
@@ -496,7 +547,7 @@ On iOS 27+, use `toolbarVisibility(_:for: .statusBar)` instead of `statusBarHidd
 
 ### Additional SDK 27 soft-deprecated families
 
-Use `Menu` / `MenuStyle` instead of `MenuButton`, `MenuButtonStyle`, and the legacy menu-button styles (`PullDownMenuButtonStyle`, `BorderlessPullDownMenuButtonStyle`, `BorderlessButtonMenuButtonStyle`, `DefaultMenuButtonStyle`, `BorderedButtonMenuStyle`, and `BorderlessButtonMenuStyle`). Use `.menuStyle(.menu)` or `.menuStyle(.button)` with a button style instead of `PopUpButtonPickerStyle`.
+Use `Menu` / `MenuStyle` instead of `MenuButton`, `MenuButtonStyle`, and the legacy menu-button styles (`PullDownMenuButtonStyle`, `BorderlessPullDownMenuButtonStyle`, `BorderlessButtonMenuButtonStyle`, `DefaultMenuButtonStyle`, `BorderedButtonMenuStyle`, and `BorderlessButtonMenuStyle`). Use `.pickerStyle(.menu)` instead of `PopUpButtonPickerStyle`.
 
 Other lookup entries from the SDK include:
 
@@ -506,7 +557,10 @@ Other lookup entries from the SDK include:
 - `Picker(selection:label:content:)` → `Picker(selection:content:label:)`
 - `Color(_:)` platform and `CGColor` initializers → `Color(uiColor:)`, `Color(nsColor:)`, and `Color(cgColor:)`; `Color.cgColor` → `resolve(in:).cgColor`
 - `onLongPressGesture` overloads with `pressing:` → `onLongPressGesture(minimumDuration:maximumDuration:perform:onPressingChanged:)` or its shorter counterpart
-- `Font.system(_:design:)` and legacy `Font.system(size:weight:design:)` forms → `system(_:weight:design:)` and the current size/weight/design overloads
+- `Font.system(_:design:)` and legacy `Font.system(size:weight:design:)` forms → `system(_:design:weight:)` and the current size/weight/design overloads
+- `Slider` initializers with `onEditingChanged:` before `label:` → `Slider(value:in:label:onEditingChanged:)` and its `step:` and `minimumValueLabel:maximumValueLabel:` counterparts
+- `Stepper` initializers with `onEditingChanged:` before `label:` → `Stepper(value:step:label:onEditingChanged:)`, `Stepper(value:in:step:label:onEditingChanged:)`, and `Stepper(label:onIncrement:onDecrement:onEditingChanged:)`
+- `SecureField` initializers with `onCommit:` → `SecureField(_:text:)` plus `onSubmit(of:_:)`
 - `Section.collapsible(_:)` → a standard `Section` initializer (collapsibility is no longer enabled by that modifier)
 - string-type paste/drop APIs (`PasteButton`, `onPasteCommand`, `onInsert`, and `DropInfo.hasItemsConforming`) → UTType-based APIs
 
@@ -536,11 +590,19 @@ These APIs are from the beta iOS 27.1 SDK. Gate runtime use with `#available(iOS
 | `navigationBarHidden(_:)` | `toolbarVisibility(.hidden, for: .navigationBar)` | iOS 18+; retain old API in earlier fallback |
 | `statusBar(hidden:)` / `statusBarHidden(_:)` | `toolbarVisibility(_:for: .statusBar)` | iOS 27+; retain old API in earlier fallback |
 | `edgesIgnoringSafeArea(_:)` | `ignoresSafeArea(_:edges:)` | iOS 15+ |
-| `colorScheme(_:)` | `preferredColorScheme(_:)` | iOS 15+ |
+| `colorScheme(_:)` | `.environment(\.colorScheme, ...)` (view and descendants) or `preferredColorScheme(_:)` (whole screen/sheet) | iOS 15+ |
 | `foregroundColor(_:)` | `foregroundStyle(_:)` | iOS 15+ |
 | `cornerRadius(_:)` | `clipShape(.rect(cornerRadius:))` | iOS 15+ |
+| `background(_:alignment:)` | `background(alignment:content:)` | iOS 15+ |
+| `overlay(_:alignment:)` | `overlay(alignment:content:)` | iOS 15+ |
+| `mask(_:)` | `mask(alignment:_:)` | iOS 15+ |
+| `frame()` (no arguments) | `frame(width:height:alignment:)` or the min/ideal/max overload | iOS 13+ |
 | `actionSheet(...)` | `confirmationDialog(...)` | iOS 15+ |
 | `alert(isPresented:content:)` | `alert(_:isPresented:actions:message:)` | iOS 15+ |
+| `alert(item:content:)` | `alert(_:item:actions:message:)` (Xcode 27+, single optional value) or `alert(_:isPresented:presenting:actions:message:)` (earlier toolchains or independent presentation state) | iOS 15+ |
+| `PreviewProvider` | `#Preview` | Back-deploys (Xcode 15+) |
+| `previewLayout(_:)` | `#Preview` traits such as `.sizeThatFitsLayout` or `.fixedLayout(width:height:)` | iOS 17+ |
+| `previewDevice(_:)` | Device picker in the Xcode preview canvas | Xcode 15+ |
 | `autocapitalization(_:)` | `textInputAutocapitalization(_:)` | iOS 15+ |
 | `accessibility(label:)` etc. | `accessibilityLabel()` etc. | iOS 15+ |
 | `TextField` `onCommit`/`onEditingChanged` | `onSubmit` + `focused` | iOS 15+ |
@@ -550,6 +612,7 @@ These APIs are from the beta iOS 27.1 SDK. Gate runtime use with `#available(iOS
 | `Section(header:footer:content:)` | `Section(content:header:footer:)` | Future-deprecated |
 | Manual `EnvironmentKey` | `@Entry` macro | Back-deploys (Xcode 16+) |
 | `NavigationView` | `NavigationStack` / `NavigationSplitView` | iOS 16+ |
+| `navigationViewStyle(_:)` | `NavigationStack` / `NavigationSplitView` | iOS 16+ |
 | `accentColor(_:)` | `tint(_:)` | iOS 16+ |
 | `disableAutocorrection(_:)` | `autocorrectionDisabled(_:)` | iOS 16+ |
 | `UIPasteboard.general` | `PasteButton` | iOS 16+ |
@@ -558,7 +621,9 @@ These APIs are from the beta iOS 27.1 SDK. Gate runtime use with `#available(iOS
 | `MagnificationGesture` | `MagnifyGesture` | iOS 17+ |
 | `RotationGesture` | `RotateGesture` | iOS 17+ |
 | `coordinateSpace(name:)` | `coordinateSpace(.named(...))` | iOS 17+ |
+| `navigationBarTitleDisplayMode(_:)` | `toolbarTitleDisplayMode(_:)` | iOS 17+ / macOS 14+; old API not deprecated |
 | `ObservableObject` | `@Observable` | iOS 17+ |
+| `focusable(_:onFocusChange:)` | `focusable(_:)` (plus `@FocusState` and `.focused` for focus-change callbacks) | macOS 12+ / tvOS 15+ / watchOS 8+ / iOS 17+ |
 | `tabItem(_:)` | `Tab` API | iOS 18+ |
 | Manual 1:1 `animatableData` synthesis | `@Animatable` macro; keep manual logic for clamping/normalization | iOS 26+ |
 | `presentationBackground(_:)` on sheets | Default Liquid Glass sheet material | iOS 26+ |
@@ -581,3 +646,4 @@ These APIs are from the beta iOS 27.1 SDK. Gate runtime use with `#available(iOS
 | `ToolbarItem(..., showsByDefault:)` | `defaultCustomization(_:options:)` with `.hidden` | SDK 27 soft-deprecated |
 | `TabViewCustomization` legacy section/sidebar subscripts | Typed `section`/`tab` subscript properties | iOS 18.4+ / macOS 15.4+ |
 | Location/`isTargeted` `dropDestination` overload | `dropDestination(for:isEnabled:action:)` with `DropSession` | iOS/macOS/visionOS 26+ |
+| `imagePlaygroundPersonalizationPolicy(_:)` | `imagePlaygroundOptions(_:)` with `ImagePlaygroundOptions.Personalization` | iOS 26.4+ |

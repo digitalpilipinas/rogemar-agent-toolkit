@@ -30,13 +30,16 @@ def worktrees(repo):
 
 
 def target_ref(repo, explicit=None):
-    if explicit:
+    if explicit is not None:
+        if not explicit:
+            return None
         candidate = explicit
     else:
         remotes = git(repo, "remote").stdout.decode().splitlines()
-        if len(remotes) != 1:
+        if len(remotes) != 1 and "origin" not in remotes:
             return None
-        ref = git(repo, "symbolic-ref", "--quiet", "refs/remotes/" + remotes[0] + "/HEAD", check=False)
+        remote = remotes[0] if len(remotes) == 1 else "origin"
+        ref = git(repo, "symbolic-ref", "--quiet", f"refs/remotes/{remote}/HEAD", check=False)
         if ref.returncode:
             return None
         candidate = ref.stdout.decode().strip()
@@ -79,7 +82,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", nargs="?", default=".")
     parser.add_argument("--repo", dest="repo_option")
-    parser.add_argument("--target", help="Explicit branch/ref; otherwise use an unambiguous remote HEAD")
+    parser.add_argument("--target", "-b", "--base", help="Explicit branch/ref, defaults to the sole remote HEAD or origin/HEAD")
     args = parser.parse_args()
     try:
         print(json.dumps(audit(Path(args.repo_option or args.repo).resolve(), args.target), indent=2))

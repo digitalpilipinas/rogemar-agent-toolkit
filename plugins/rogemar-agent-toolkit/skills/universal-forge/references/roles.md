@@ -8,17 +8,14 @@ Main-owned roles are parent responsibilities; helpers never take final authority
 | Group | Role IDs |
 | --- | --- |
 | coordination | `parent-coordinator`, `workflow-coordinator`, `integration-owner`, `findings-consolidator`, `why-synthesizer`, `reflect-synthesizer` |
-| engineering | `feature`, `refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `hardest-tasks`, `how-explorer`, `how-explainer`, `why-investigators`, `reflect-tooling`, `swarm-workers`, `bug-triager`, `goal-scout` |
+| engineering | `feature`, `refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `hardest-tasks`, `how-explorer`, `how-explainer`, `why-investigators`, `reflect-tooling`, `swarm-workers`, `bug-triager` |
 | design | `judgment-and-prose`, `reflect-divergent`, `arena-runners`, `architect-runners`, `ux-flow-designer`, `ui-designer`, `design-system-reviewer`, `interaction-designer`, `accessibility-reviewer` |
 | verification | `validation-runner`, `visual-reviewer`, `browser-qa`, `simulator-qa`, `emulator-qa`, `physical-device-qa`, `qa-runner` |
-| review | `how-critics`, `reflect-judgment`, `arena-cross-judge-pool`, `interrogate-reviewers`, `correctness-reviewer`, `scope-reviewer`, `acceptance-auditor`, `goal-judge` |
+| review | `how-critics`, `reflect-judgment`, `arena-cross-judge-pool`, `interrogate-reviewers`, `correctness-reviewer`, `scope-reviewer`, `acceptance-auditor` |
 | operations-learning | `status-monitor`, `learning-curator` |
 
 - parent-coordinator, workflow-coordinator and integration-owner remain main-owned.
   Findings consolidators provide evidence; main retains final reconciliation.
-- Goal Scout/Judge reuse GoalBuddy contracts only where those native roles are
-  installed and usable. Preserve independence and fixed settings. Otherwise use
-  ordinary investigation/review terminology; never relabel it as GoalBuddy proof.
 - Design roles select applicable UX, UI, design-system, motion and accessibility
   skills. Permissions come from the bounded assignment, not the role label.
 - Browser, simulator, emulator, physical-device and visual evidence remain

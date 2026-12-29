@@ -7,31 +7,28 @@ stay in that project's own records.
 
 ## Policy (one rule for every project)
 
-Hosted CI confirms; the local gate decides.
+A required hosted gate stays blocked until the owner accepts eligible local
+evidence. Required reviews, approvals and branch protections still apply.
+Follow the [full fallback and receipt rules](../../plugins/rogemar-agent-toolkit/skills/integrated-workflow/references/execution-loop.md#hosted-ci-unavailable).
 
-1. Every project has one CI entrypoint (`scripts/ci`, `make ci`, or the
-   project's equivalent) that runs every gate. Hosted CI, any runner vendor,
-   and local agents all call that same command.
-2. Merge evidence is the entrypoint passing on the exact candidate SHA, from
-   a clean worktree with frozen lockfiles. The receipt records the SHA,
-   command, exit code, toolchain versions, OS and log path, written by the
-   script rather than narrated by the agent.
-3. When hosted CI is unavailable (quota, billing, outage), the slice
-   continues on that local evidence. Hosted CI is recorded as
-   `unavailable_by_quota` (or the actual reason), never as passed.
-4. Excluded from local-only merge: database migrations and access rules,
-   authentication, backend stacks the local gate does not run (for example a
-   Supabase job), and release, tag or store builds. These wait for a clean
+1. Hosted CI, other runners and local agents use the same project entrypoint
+   to run every required check.
+2. Only a confirmed quota limit, billing restriction or outage that prevented
+   all steps from starting qualifies. Investigate unknown causes. A check
+   that ran and failed stays failed.
+3. Database migrations, access rules, authentication, backend stacks outside
+   local coverage, releases, tags and store builds must wait for a passing
    hosted or self-hosted run.
-5. Backfill: when hosted CI returns, run it on the main branch head. A
-   failure there is fixed forward or reverted before new work merges.
+4. For eligible changes, run the full entrypoint on the exact candidate commit
+   in a clean worktree with frozen lockfiles. Without an entrypoint, a passing
+   run and a complete script-generated receipt, the gate stays blocked.
+   Record the owner's acceptance separately from the local result and keep
+   hosted CI marked `unavailable:<reason>`.
+5. When hosted CI returns, run it on the main branch head before the next
+   merge. Fix any failure or revert the change within existing authority.
 6. Hosted CI runs on PRs marked ready, pushes to main, tags, and a nightly
    schedule. Draft PRs do not run it. Non-hermetic checks (live advisory
    databases, network-dependent audits) run nightly, not per PR.
-
-This is the original continuous-integration practice: a private build
-before integrating, with the server as confirmation. Rails 8.1 ships the same
-shape as `bin/ci` plus an optional signoff commit status from the local run.
 
 ## Toolkit repository: `validate.yml`
 
@@ -60,10 +57,9 @@ splitting it across jobs stays the next option if PR time matters.
 
 ## Toolkit guidance
 
-1. `integrated-workflow/references/execution-loop.md`: add the policy rules
-   2-5 under the gate contract. `capability-fallbacks.md` already says what
-   to record; this adds that the slice continues, the exclusions, and the
-   backfill.
+1. Integrated Workflow's execution loop defines eligibility, the required
+   receipt and the owner's decision. The toolkit's current `scripts/ci.py`
+   receipt alone lacks required details such as named skips and both SHAs.
 2. `project-readiness`: the plan reports the single CI entrypoint, or
    recommends one when a project has none. As applied, this is an
    observation like the review route, not a needs-owner item, so existing

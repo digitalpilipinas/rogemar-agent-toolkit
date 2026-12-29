@@ -50,12 +50,12 @@ Swift creates only as many threads as CPU cores. Tasks share these threads effic
 4. **Resumption**: Task resumes on any available thread (not necessarily the same one)
 
 ```swift
-func example() async {
-    print("Started on: \(Thread.current)")
+func example() async throws {
+    // Runs on the caller's actor or the cooperative pool, depending on isolation settings
     
     try await Task.sleep(for: .seconds(1))
     
-    print("Resumed on: \(Thread.current)") // Likely different thread
+    // Resumed on a likely different thread (don't read Thread.current to check: unavailable in Swift 6 async contexts)
 }
 ```
 
@@ -239,11 +239,11 @@ Note that `Task { @concurrent in ... }` changes the closure's isolation, so any 
 
 ### Default: Background threads
 
-Tasks run on cooperative thread pool (background threads):
+Tasks run on the cooperative thread pool (background threads) when created from a nonisolated context:
 
 ```swift
 Task {
-    print(Thread.current) // Background thread
+    // Runs on the cooperative thread pool (background thread) when created from a nonisolated context
 }
 ```
 
@@ -255,7 +255,7 @@ Use `@MainActor` for main thread:
 @MainActor
 func updateUI() {
     Task {
-        print(Thread.current) // Main thread
+        // Inherits @MainActor: runs on the main thread
     }
 }
 ```
@@ -264,16 +264,19 @@ func updateUI() {
 
 ```swift
 @MainActor
-func updateUI() {
-    print("Main thread: \(Thread.current)")
+func updateUI() async {
+    // Main actor
     
-    await backgroundTask() // Switches to background
+    await backgroundTask() // Hops off the main actor because backgroundTask is @concurrent
     
-    print("Back on main: \(Thread.current)") // Returns to main
+    // Back on main: returns to the main actor after the await
 }
 
+@concurrent
 func backgroundTask() async {
-    print("Background: \(Thread.current)")
+    // Runs on the cooperative thread pool (off the main actor).
+    // With Swift 6.2+ NonisolatedNonsendingByDefault, an ordinary nonisolated
+    // async helper inherits the caller's actor unless marked @concurrent.
 }
 ```
 
@@ -288,7 +291,7 @@ func backgroundTask() async {
 ```swift
 class NotSendable {
     func performAsync() async {
-        print(Thread.current)
+        // Which thread this runs on depends on the caller's isolation
     }
 }
 
@@ -303,7 +306,7 @@ func caller() async {
 
 ### Enabling new behavior
 
-In Xcode 16+:
+In Swift 6.2+ (Xcode 26+):
 
 ```swift
 // Build setting or swift-settings
@@ -317,7 +320,7 @@ Force function to switch away from caller's isolation:
 ```swift
 @concurrent
 func performAsync() async {
-    print(Thread.current) // Always background
+    // Always runs on the cooperative pool (background)
 }
 ```
 

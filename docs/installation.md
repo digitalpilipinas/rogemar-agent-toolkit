@@ -6,9 +6,11 @@ reviewed toolkit checkout using Git and Python 3.9 or later.
 
 ## Choose packs
 
-A fresh install starts with seven core skills: `workflow-orchestrator`, `create-plan`,
+A fresh install starts with fourteen core skills: `workflow-orchestrator`, `create-plan`,
 `first-time-right-delivery`, `bug-triage`, `code-review-and-quality`,
-`code-review-tests` and `project-readiness`. Add only the packs useful for the project.
+`code-review-tests`, `project-readiness`, `ask-the-owner`,
+`decision-follow-through`, `forge-ketchup`, `forge-reframe`,
+`design-principles`, `project-goals` and `empirical-research`. Add only the packs useful for the project.
 
 | Pack | What it adds |
 | --- | --- |
@@ -20,6 +22,9 @@ A fresh install starts with seven core skills: `workflow-orchestrator`, `create-
 | `security`, `data` | Relevant security, privacy, database and data-contract methods. |
 | `opendesign` | The OpenDesign application adapter and its native workflow guidance. |
 | `opendesign-library` | An optional separately imported resource library. |
+
+`integrated-workflow` and the Forge entries need the `engineering` pack. With
+only the core, plan with `create-plan` and follow the approved plan directly.
 
 The [generated inventory](../README.md#complete-skill-inventory) retains the full
 membership and external dependency lists. Packs may share skills; the installer
@@ -140,7 +145,7 @@ each environment; a new manifest does not require replacing an existing managed
 installation.
 
 For a selected native bundle, run the existing packager with the receiving
-harness. Core remains the seven-skill default. For example:
+harness. Core remains the fourteen-skill default. For example:
 
 ```sh
 python3 scripts/toolkit.py package --harness claude --pack engineering --output dist/claude
@@ -183,8 +188,8 @@ See the [native compatibility table and official format references](compatibilit
 
 Devin supports both native Git plugins and `.agents/skills`. Use one of these
 routes in each receiving environment; installing the same toolkit through both
-creates duplicate discovery. Both routes use Universal Forge and the existing
-portable model router. There is no separate `devin` installer harness.
+creates duplicate discovery. Both routes use `devin-forge`, with the portable
+model router as its fallback. There is no separate `devin` installer harness.
 
 | Route | Toolkit skills | Third-party skill files |
 | --- | --- | --- |
@@ -211,7 +216,7 @@ It excludes native Codex, Cursor and Claude entries. No repository maintenance
 The existing portable and Codex manifests retain their own behavior.
 
 Invoke toolkit skills with their plugin namespace, for example
-`/rogemar-agent-toolkit:create-plan`, `/rogemar-agent-toolkit:universal-forge`,
+`/rogemar-agent-toolkit:create-plan`, `/rogemar-agent-toolkit:devin-forge`,
 and `/rogemar-agent-toolkit:integrated-workflow`.
 
 The Git plugin does **not** run the Python installer. From a reviewed toolkit
@@ -533,7 +538,7 @@ Native command wrappers are not included in a standalone skill installation.
 Native plugin and standalone skill updates are separate from toolkit updates.
 Use the installed upstream version's update command, inspect its actual source,
 and test required operations. The integration was reviewed against revision
-`7a2e22170ee838e859d8142ba825d83f8b6375e6` (2.6.74); that observation does not pin
+`917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb` (2.6.292); that observation does not pin
 an independently updated plugin forever. Do not install another copy when the
 same capability is already supplied by a working plugin.
 

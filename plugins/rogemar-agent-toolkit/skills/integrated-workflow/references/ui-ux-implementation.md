@@ -10,6 +10,7 @@ useful skill set and any justified workers. No extra coordinator or agent panel.
 
 | Need | Applicable installed methods |
 | --- | --- |
+| Visible UI design, change, drawing or drawn-versus-built check | product-design when installed; it owns its steps and design record |
 | Ambiguous direction | design-brief; reference-design-contract for reusable reference decisions |
 | Journey, navigation or recovery states | ux-flow-architect |
 | Tokens, components and product consistency | design-system-steward |
@@ -36,6 +37,10 @@ behavior. Select platform targets and APIs from the project; cloud environments
 without device tooling retain the existing blocked/deferred evidence boundary.
 
 ## Implementation sequence
+
+When product-design applies to the change, run its steps and reuse their evidence
+where they overlap steps 1-5 below. Still do every check below that they did not
+cover, then step 6 and [Handoff](#handoff-to-independent-code-review).
 
 1. Before modifying an existing interface, inspect its current rendering and
    affected flow where possible. Capture a useful baseline for the exact route,

@@ -1,6 +1,7 @@
 ---
 name: xcode-project-analyzer
-description: Audit Xcode project configuration, build settings, scheme behavior, and script phases to find build-time improvements with explicit approval gates. Use when a developer wants project-level build analysis, slow incremental builds, guidance on target dependencies, build settings review, run script phase analysis, parallelization improvements, or module-map and DEFINES_MODULE configuration.
+description: Explicit-only specialist entered via xcode-build-orchestrator (or direct request). Audit Xcode project configuration, build settings, scheme behavior, and script phases to find build-time improvements with explicit approval gates.
+disable-model-invocation: true
 ---
 
 ## Toolkit integration
@@ -16,7 +17,7 @@ claims each require their own observed evidence. Missing prerequisites remain bl
 
 # Xcode Project Analyzer
 
-Use this skill for project- and target-level build inefficiencies that are unlikely to be solved by source edits alone.
+Explicit-only specialist entered via [`xcode-build-orchestrator`](../xcode-build-orchestrator/SKILL.md) (or direct request). Use this skill for project- and target-level build inefficiencies that are unlikely to be solved by source edits alone.
 
 ## Core Rules
 

@@ -1,10 +1,12 @@
 ---
 name: opendesign
-description: Use OpenDesign's full application workflows for importing, creating, exporting, sharing, deploying, refining, or extending design artifacts. Discover the native runtime and its dependencies before using its project, run, scenario, media, or connector tools.
+description: Needs the OpenDesign app running. Use OpenDesign's full application workflows for importing, creating, exporting, sharing, deploying, refining, or extending design artifacts. Discover the native runtime and its dependencies before using its project, run, scenario, media, or connector tools.
 license: Apache-2.0
 ---
 
 # OpenDesign
+
+Needs the OpenDesign app running.
 
 The receiving harness owns the task and its authorization. Its existing
 workflow coordinator selects capabilities; this skill supplies the OpenDesign

@@ -163,16 +163,6 @@
       "note": "Full skill body reviewed for applicability, ownership, fallback and required evidence; resource depth and native runtime qualification remain separate."
     },
     {
-      "skill": "deliver-approved-programme",
-      "path": "plugins/rogemar-agent-toolkit/skills/deliver-approved-programme/SKILL.md",
-      "git_blob": "c31ffc15d0b9816e4607dc5d5376744fba972cff",
-      "body_review": "complete",
-      "disposition": "aligned-source-and-route",
-      "resource_review": "Affected resources inspected selectively; unchanged optional integrations not comprehensively audited or executed",
-      "runtime_qualification": "Local helper/packaging tests where relevant; native harness trials not run",
-      "note": "Full skill body reviewed for applicability, ownership, fallback and required evidence; resource depth and native runtime qualification remain separate."
-    },
-    {
       "skill": "deploy-checklist",
       "path": "plugins/rogemar-agent-toolkit/skills/deploy-checklist/SKILL.md",
       "git_blob": "641a7e48de2ed49fc22105ebcd21e968f5423826",

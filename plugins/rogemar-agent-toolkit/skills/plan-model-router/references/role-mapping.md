@@ -1,6 +1,6 @@
 # Forge role mapping
 
-The router owns the model catalogue and these assignments. [The historical 225 decisions](role-evidence.json) record each playbook purpose, actual responsibility, prior selection, candidate, fallback, qualification, failures and measured usage. [The comparison](validation-v6.md) separates historical results, the new benchmark and scoped qualification.
+The router owns the model catalogue and these assignments. [The 215 retained decisions](role-evidence.json) record each playbook purpose, actual responsibility, prior selection, candidate, fallback, qualification, failures and measured usage. [The comparison](validation-v6.md) separates historical results, the new benchmark and scoped qualification.
 
 Default is the exact user-selected available profile. Normal workers obey the mode pool and both reasoning/model ceilings, tightened by an accepted actual parent. Consequential judgment retains the actual parent's exact model generation; a lower reasoning setting still requires paired evidence. Main-owned responsibilities do not create extra agents. Swarm/Arena resolve each participant's actual function.
 
@@ -10,7 +10,7 @@ Affected roles use their mode’s parent profile provisionally; existing qualifi
 Luna, GPT-5.6 Sol and Astra routes remain. GPT-6 Sol is retained only for historical
 evidence and exact explicit choices when available.
 
-`*` means a provisional parent assignment, not an optimized winner. Other entries have narrow fixture evidence, not full-playbook mastery. Native GoalBuddy Scout/Low and Judge/High keep their separate contracts, tools and receipts. Ordinary Forge trials cannot satisfy a mandatory native gate.
+`*` means a provisional parent assignment, not an optimized winner. Other entries have narrow fixture evidence, not full-playbook mastery.
 
 | Role | Default | Peak | Balanced | Lean | Economy |
 | --- | --- | --- | --- | --- | --- |
@@ -32,7 +32,6 @@ evidence and exact explicit choices when available.
 | `reflect-tooling` | Exact user choice | gpt-6-luna/low | gpt-6-luna/low | gpt-6-luna/low | gpt-6-luna/low |
 | `swarm-workers` | Actual task role | Actual task role | Actual task role | Actual task role | Actual task role |
 | `bug-triager` | Exact user choice | gpt-6-astra/xhigh * | gpt-6.1-sol/xhigh * | gpt-5.6-sol/xhigh * | gpt-6-luna/medium * |
-| `goal-scout` | Exact user choice | gpt-6-luna/xhigh | gpt-6-luna/xhigh | gpt-6-luna/xhigh | gpt-6-luna/medium * |
 | `judgment-and-prose` | Exact user choice | gpt-6-astra/xhigh | gpt-6.1-sol/xhigh * | gpt-5.6-sol/xhigh | gpt-6-luna/medium * |
 | `reflect-divergent` | Exact user choice | gpt-6-luna/low | gpt-6-luna/low | gpt-6-luna/low | gpt-6-luna/low |
 | `arena-runners` | Actual task role | Actual task role | Actual task role | Actual task role | Actual task role |
@@ -56,7 +55,6 @@ evidence and exact explicit choices when available.
 | `correctness-reviewer` | Exact user choice | gpt-6-astra/xhigh * | gpt-6.1-sol/xhigh * | gpt-5.6-sol/high | gpt-6-luna/medium * |
 | `scope-reviewer` | Exact user choice | gpt-6-astra/xhigh | gpt-6.1-sol/xhigh * | gpt-5.6-sol/low | gpt-6-luna/medium * |
 | `acceptance-auditor` | Exact user choice | gpt-6-astra/medium | gpt-6.1-sol/xhigh * | gpt-5.6-sol/low | gpt-6-luna/low |
-| `goal-judge` | Exact user choice | gpt-6-astra/xhigh | gpt-6.1-sol/xhigh * | gpt-5.6-sol/high | gpt-6-luna/medium |
 | `status-monitor` | Exact user choice | gpt-6-luna/low | gpt-6-luna/low | gpt-6-luna/low | gpt-6-luna/low |
 | `learning-curator` | Exact user choice | gpt-6-luna/low | gpt-6-luna/low | gpt-6-luna/low | gpt-6-luna/low |
 

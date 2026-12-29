@@ -304,12 +304,7 @@ def package_section(catalog: dict[str, Any]) -> list[str]:
     for package in sorted(catalog.get("external_packages", []), key=lambda item: str(item.get("id"))):
         package_id = str(package.get("id"))
         base, _, source_id = package_id.partition("@")
-        if source_id == "goalbuddy":
-            upstream = upstreams.get("goalbuddy", {})
-            author = str(upstream.get("author", "tolibear"))
-            source = link("GoalBuddy repository", str(upstream.get("repository")))
-            latest = str(upstream.get("install_latest", "npx goalbuddy@latest"))
-        elif source_id == "openai-curated" or source_id.startswith("openai-"):
+        if source_id == "openai-curated" or source_id.startswith("openai-"):
             upstream = upstreams.get("openai-plugins", {})
             author = "OpenAI runtime"
             source = link("OpenAI Plugins", str(upstream.get("repository")))

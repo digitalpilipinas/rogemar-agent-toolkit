@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { type CliRuntime, main, parseArgs } from "./cli.ts";
 import { fakeReader, passingCheck } from "./fakes.test-helper.ts";
+import { parseFastCheck } from "./github.ts";
 import { renderJson, renderPretty } from "./render.ts";
 import type { GitHubReader, WatcherVerdict } from "./types.ts";
 import { parsePrNumber } from "./types.ts";
@@ -190,6 +191,17 @@ describe("main", () => {
       mode: "queued-stack",
     });
     expect(harness.stdout[0]).not.toContain('"kind":"QUEUE"');
+  });
+
+  it("stops for owner approval without waiting on a blocked rollup", async () => {
+    const gate = parseFastCheck({ name: "Code Review Gate", state: "ACTION_REQUIRED", bucket: "fail" });
+    const harness = testRuntime(fakeReader({
+      facts: { mergeStateStatus: "BLOCKED" },
+      rollupPages: [{ checks: [gate], endCursor: null }],
+      commitRollups: [{ oid: "head", state: "FAILURE" }],
+    }));
+    expect(await main(["--pr", "1", "--pretty"], harness.runtime)).toBe(6);
+    expect(harness.stdout.join("")).toContain("Code Review Gate requires owner approval");
   });
 
   it("returns exit 4 for a hidden GitHub-side CI refusal", async () => {

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title id="t">Decides on your behalf</title>
+<desc id="d">Your design principles and project goals feed empirical research, which tests an idea against them and answers adopt, adapt, reject, or asks you once. New rules it proposes are added to the principles and goals only after you approve them.</desc>
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#475569" stroke-opacity="0.09" stroke-width="1"/></pattern>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0891B2"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<marker id="ah-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0891B2"/></marker>
+<marker id="ah-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#7C3AED"/></marker>
+
+</defs>
+<rect width="1200" height="480" fill="#F8FAFC"/>
+<g aria-hidden="true">
+<rect width="1200" height="480" fill="url(#grid)"/>
+<path d="M0,420 L40,420 L70,450 L150,450 L180,480" fill="none" stroke="#0891B2" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="180" cy="480" r="3.5" fill="none" stroke="#0891B2" stroke-opacity="0.45" stroke-width="1.4"/>
+<path d="M0,370 L24,370 L44,390 L44,420" fill="none" stroke="#7C3AED" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="44" cy="420" r="3.5" fill="none" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.4"/>
+<path d="M1200,50 L1140,50 L1110,80 L1110,130 L1080,160" fill="none" stroke="#7C3AED" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="1080" cy="160" r="3.5" fill="none" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.4"/>
+<path d="M1200,100 L1170,100 L1150,120" fill="none" stroke="#0891B2" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="1150" cy="120" r="3.5" fill="none" stroke="#0891B2" stroke-opacity="0.45" stroke-width="1.4"/>
+<path d="M1000,480 L1000,456 L1030,426 L1110,426 L1140,396 L1200,396" fill="none" stroke="#0891B2" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="1200" cy="396" r="3.5" fill="none" stroke="#0891B2" stroke-opacity="0.45" stroke-width="1.4"/>
+</g>
+<text x="60" y="52" font-size="14" font-weight="700" fill="#0E7490" text-anchor="start" letter-spacing="1.5" stroke="#F8FAFC" stroke-width="8" stroke-linejoin="round" paint-order="stroke">1  YOUR RULES</text>
+<text x="435" y="52" font-size="14" font-weight="700" fill="#0E7490" text-anchor="start" letter-spacing="1.5" stroke="#F8FAFC" stroke-width="8" stroke-linejoin="round" paint-order="stroke">2  EVIDENCE</text>
+<text x="810" y="52" font-size="14" font-weight="700" fill="#0E7490" text-anchor="start" letter-spacing="1.5" stroke="#F8FAFC" stroke-width="8" stroke-linejoin="round" paint-order="stroke">3  THE CALL</text>
+<rect x="60" y="66" width="315" height="120" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
+<rect x="74" y="66" width="38" height="3" rx="1.5" fill="#0891B2"/>
+<text x="78" y="108" font-size="18" font-weight="700" fill="#0E7490" text-anchor="start">design-principles</text>
+<text x="78" y="138" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Your hard limits and preferences,</text>
+<text x="78" y="159" font-size="14" font-weight="400" fill="#475569" text-anchor="start">such as: data stays on the device.</text>
+<rect x="60" y="232" width="315" height="120" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="74" y="232" width="38" height="3" rx="1.5" fill="#7C3AED"/>
+<text x="78" y="274" font-size="18" font-weight="700" fill="#6D28D9" text-anchor="start">project-goals</text>
+<text x="78" y="304" font-size="14" font-weight="400" fill="#475569" text-anchor="start">What success means and how</text>
+<text x="78" y="325" font-size="14" font-weight="400" fill="#475569" text-anchor="start">it gets measured.</text>
+<rect x="435" y="122" width="315" height="174" rx="14" fill="#EEF2FF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="449" y="122" width="38" height="3" rx="1.5" fill="#7C3AED"/>
+<text x="453" y="163" font-size="18" font-weight="700" fill="#6D28D9" text-anchor="start">empirical-research</text>
+<text x="453" y="194" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Runs a real check instead of</text>
+<text x="453" y="216" font-size="14" font-weight="400" fill="#475569" text-anchor="start">guessing, then tries to prove</text>
+<text x="453" y="238" font-size="14" font-weight="400" fill="#475569" text-anchor="start">its own answer wrong.</text>
+<text x="453" y="260" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Judges it against your rules.</text>
+<path d="M375,126 L405,126 L405,180 L431,180" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<path d="M375,292 L405,292 L405,238 L431,238" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-violet)"/>
+<rect x="825" y="66" width="315" height="64" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
+<rect x="839" y="66" width="38" height="3" rx="1.5" fill="#0891B2"/>
+<text x="843" y="95" font-size="17" font-weight="700" fill="#0E7490" text-anchor="start">Adopt</text>
+<text x="843" y="117" font-size="14" font-weight="400" fill="#475569" text-anchor="start">It meets the bar.</text>
+<path d="M750,209 L785,209 L785,98 L821,98" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<rect x="825" y="140" width="315" height="64" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="839" y="140" width="38" height="3" rx="1.5" fill="#7C3AED"/>
+<text x="843" y="169" font-size="17" font-weight="700" fill="#6D28D9" text-anchor="start">Adapt</text>
+<text x="843" y="191" font-size="14" font-weight="400" fill="#475569" text-anchor="start">A tested change meets it.</text>
+<path d="M750,209 L785,209 L785,172 L821,172" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-violet)"/>
+<rect x="825" y="214" width="315" height="64" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
+<rect x="839" y="214" width="38" height="3" rx="1.5" fill="#0891B2"/>
+<text x="843" y="243" font-size="17" font-weight="700" fill="#0E7490" text-anchor="start">Reject</text>
+<text x="843" y="265" font-size="14" font-weight="400" fill="#475569" text-anchor="start">The evidence rules it out.</text>
+<path d="M750,209 L785,209 L785,246 L821,246" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<rect x="825" y="288" width="315" height="64" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="839" y="288" width="38" height="3" rx="1.5" fill="#7C3AED"/>
+<text x="843" y="317" font-size="17" font-weight="700" fill="#6D28D9" text-anchor="start">Ask you once</text>
+<text x="843" y="339" font-size="14" font-weight="400" fill="#475569" text-anchor="start">A real tradeoff is yours.</text>
+<path d="M750,209 L785,209 L785,320 L821,320" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-violet)"/>
+<path d="M982,352 L982,420 L217,420 L217,356" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#ah-violet)"/>
+<text x="600" y="446" font-size="15" font-weight="600" fill="#6D28D9" text-anchor="middle">When the rules miss a case, it proposes new wording. It is added only after you approve it.</text>
+</svg>

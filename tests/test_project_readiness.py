@@ -202,7 +202,7 @@ class ReadinessTests(unittest.TestCase):
         core = json.loads((ROOT / 'catalog/skills.yaml').read_text())['packs']['core']['skills']
         self.assertIn('project-readiness', core)
         for entry in ('create-plan', 'claude-forge', 'codex-forge', 'cursor-forge', 'devin-forge',
-                      'universal-forge', 'integrated-workflow'):
+                      'agy-forge', 'universal-forge', 'integrated-workflow'):
             if not (SKILLS / entry / 'SKILL.md').is_file():
                 continue  # selected archives carry only their own entries
             with self.subTest(entry=entry):

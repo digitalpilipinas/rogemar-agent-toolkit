@@ -221,7 +221,7 @@ struct ContentView: View {
                         }
                     )
             }
-            .coordinateSpace(.named("scroll"))
+            .coordinateSpace(name: "scroll")
             .onPreferenceChange(ScrollOffsetPreferenceKey.self) { offset in
                 let shouldShowHeader = offset >= -50
                 if shouldShowHeader != showHeader {
@@ -235,7 +235,7 @@ struct ContentView: View {
 }
 
 struct ScrollOffsetPreferenceKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
+    static let defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
         value = nextValue()
     }

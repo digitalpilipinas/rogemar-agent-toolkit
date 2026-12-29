@@ -2,7 +2,10 @@ import { describe, expect, it } from "bun:test";
 import {
   ChecksUnavailable,
   WatcherQueryError,
+  discoverStack,
+  GhGitHubReader,
   mapRollupNode,
+  parseFastCheck,
   orderStack,
   parsePullRequest,
   parseReviewThreads,
@@ -97,6 +100,17 @@ describe("rollup node mapping", () => {
           conclusion,
         })
       ).toMatchObject({ kind, reportedState });
+    }
+  });
+
+  it("recognizes only the named owner approval on both check paths", () => {
+    for (const name of ["Code Review Gate", "ci"]) {
+      const kind = name === "Code Review Gate" ? "code-review-gate" : "failed";
+      const state = "ACTION_REQUIRED";
+      expect(parseFastCheck({ name, state, bucket: "fail" })).toMatchObject({ kind, reportedState: state });
+      expect(mapRollupNode({ __typename: "CheckRun", name, status: "COMPLETED", conclusion: state }))
+        .toMatchObject({ kind, reportedState: state });
+      expect(parseFastCheck({ name, state: "FAILURE", bucket: "fail" }).kind).toBe("failed");
     }
   });
 
@@ -281,6 +295,18 @@ describe("context and stack discovery", () => {
       })
     ).toEqual({ owner: "local", repo: "checkout", number: context.number });
     expect(reader.calls).toEqual(["originRepo"]);
+  });
+
+  it("keeps local stack links across pages and ignores matching fork heads", async () => {
+    const pr = (number: number, ref: string, base: string, full_name = "Owner/Repo") =>
+      ({ number, head: { ref, repo: { full_name } }, base: { ref: base } });
+    const reader = new GhGitHubReader(async () => [
+      [pr(40, "main", "main", "fork/repo"), pr(41, "feature", "main", "fork/repo")],
+      [pr(42, "feature", "main"), pr(43, "child", "feature")],
+    ]);
+    expect((await discoverStack(reader, context)).map(pr => Number(pr.number))).toEqual([42, 43]);
+    const fork = { ...context, number: parsePrNumber(41) };
+    expect(await discoverStack(reader, fork)).toEqual([fork]);
   });
 
   it("orders the connected stack bottom-to-top", () => {

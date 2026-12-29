@@ -11,6 +11,10 @@ Adapted from OpenDesign's structured briefing method; see
 planning owner and task record. A routine component edit does not need a new
 design document.
 
+When product-design is active for product UI, it owns its steps 0-3 and the
+design record; use this skill only to expand visual dimensions (palette, type,
+mood, density, I-Lang) inside that record.
+
 1. Read the requested artifact, audience, main task and existing product
    language. Reuse provided references, design tokens and prior decisions.
 2. Resolve the useful dimensions: palette, accent roles, body and display

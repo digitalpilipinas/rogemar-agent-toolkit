@@ -97,14 +97,6 @@
         "bug-triage"
       ]
     },
-    "goal-scout": {
-      "group": "engineering",
-      "assignment": "read-only-or-test-evidence",
-      "skill_hints": [
-        "goalbuddy:goal-prep"
-      ],
-      "native_contract": "goal_scout"
-    },
     "judgment-and-prose": {
       "group": "design",
       "assignment": "read-only-or-test-evidence",
@@ -189,8 +181,8 @@
       "group": "verification",
       "assignment": "read-only-or-test-evidence",
       "skill_hints": [
-        "argent-ios-simulator-setup",
-        "argent-test-ui-flow"
+        "argent-targets",
+        "argent-ui-testing"
       ],
       "evidence_surface": "simulator-qa"
     },
@@ -198,8 +190,8 @@
       "group": "verification",
       "assignment": "read-only-or-test-evidence",
       "skill_hints": [
-        "argent-android-emulator-setup",
-        "argent-test-ui-flow"
+        "argent-targets",
+        "argent-ui-testing"
       ],
       "evidence_surface": "emulator-qa"
     },
@@ -207,8 +199,8 @@
       "group": "verification",
       "assignment": "read-only-or-test-evidence",
       "skill_hints": [
-        "argent-device-interact",
-        "argent-test-ui-flow"
+        "argent-targets",
+        "argent-ui-testing"
       ],
       "evidence_surface": "physical-device-qa"
     },
@@ -262,14 +254,6 @@
         "integrated-workflow",
         "first-time-right-delivery"
       ]
-    },
-    "goal-judge": {
-      "group": "review",
-      "assignment": "read-only-or-test-evidence",
-      "skill_hints": [
-        "goalbuddy:goal-prep"
-      ],
-      "native_contract": "goal_judge"
     },
     "status-monitor": {
       "group": "operations-learning",

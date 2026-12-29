@@ -702,36 +702,6 @@
         }
       }
     },
-    "goal-scout": {
-      "group": "engineering",
-      "assignment": "read-only-or-test-evidence",
-      "skill_hints": [
-        "goalbuddy:goal-prep"
-      ],
-      "native_contract": "goal_scout",
-      "overrides": {
-        "peak": {
-          "model": "gpt-6-luna",
-          "effort": "xhigh"
-        },
-        "balanced": {
-          "model": "gpt-6-luna",
-          "effort": "xhigh"
-        },
-        "lean": {
-          "model": "gpt-6-luna",
-          "effort": "xhigh"
-        },
-        "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
-        },
-        "default": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
-        }
-      }
-    },
     "judgment-and-prose": {
       "group": "design",
       "assignment": "read-only-or-test-evidence",
@@ -1080,8 +1050,8 @@
       "group": "verification",
       "assignment": "read-only-or-test-evidence",
       "skill_hints": [
-        "argent-ios-simulator-setup",
-        "argent-test-ui-flow"
+        "argent-targets",
+        "argent-ui-testing"
       ],
       "evidence_surface": "simulator-qa",
       "overrides": {
@@ -1111,8 +1081,8 @@
       "group": "verification",
       "assignment": "read-only-or-test-evidence",
       "skill_hints": [
-        "argent-android-emulator-setup",
-        "argent-test-ui-flow"
+        "argent-targets",
+        "argent-ui-testing"
       ],
       "evidence_surface": "emulator-qa",
       "overrides": {
@@ -1142,8 +1112,8 @@
       "group": "verification",
       "assignment": "read-only-or-test-evidence",
       "skill_hints": [
-        "argent-device-interact",
-        "argent-test-ui-flow"
+        "argent-targets",
+        "argent-ui-testing"
       ],
       "evidence_surface": "physical-device-qa",
       "overrides": {
@@ -1396,36 +1366,6 @@
         }
       }
     },
-    "goal-judge": {
-      "group": "review",
-      "assignment": "read-only-or-test-evidence",
-      "skill_hints": [
-        "goalbuddy:goal-prep"
-      ],
-      "native_contract": "goal_judge",
-      "overrides": {
-        "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
-        },
-        "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
-        },
-        "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "high"
-        },
-        "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
-        },
-        "default": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
-        }
-      }
-    },
     "status-monitor": {
       "group": "operations-learning",
       "assignment": "read-only-or-test-evidence",
@@ -1501,18 +1441,6 @@
     "economy": {
       "model": "gpt-6-luna",
       "effort": "medium"
-    }
-  },
-  "native_bindings": {
-    "goal-scout": {
-      "ordinary_agent_type": "default",
-      "goalbuddy_agent_type": "goal_scout",
-      "effort": "low"
-    },
-    "goal-judge": {
-      "ordinary_agent_type": "verification_reviewer",
-      "goalbuddy_agent_type": "goal_judge",
-      "effort": "high"
     }
   },
   "exceptions": {
@@ -2404,9 +2332,6 @@
     "findings-consolidator": [
       "Read-only review support: preserve provider reports, finding IDs and scope; collect status or deduplicate without accepting, rejecting, resolving, validating or implementing findings. Hand judgment to a separately qualified decision role."
     ],
-    "goal-scout": [
-      "Read only named source; trace entry points and helpers, cite facts and unknowns. Return only the source receipt: no recommended next steps, fix proposals, plan or acceptance verdict. Use the unpinned default assignment type qualified by the paired trials; this is an instruction-bounded read-only assignment, not a native GoalBuddy gate."
-    ],
     "ui-designer": [
       "Build the actual interface and verify visible/keyboard/recovery states. Old prose and SQLite passes do not qualify UI implementation. Source-grounded component work only; broader visual direction and target-platform evidence remain task-fit requirements."
     ],
@@ -2468,7 +2393,6 @@
     "reflect-judgment",
     "arena-cross-judge-pool",
     "acceptance-auditor",
-    "goal-judge",
     "how-critics"
   ],
   "coding_roles": [
@@ -10138,178 +10062,6 @@
       }
     ],
     "bug-triager": [],
-    "goal-scout": [
-      {
-        "model": "gpt-5.6-luna",
-        "effort": "medium",
-        "status": "verified",
-        "evidence_id": "v5-scout-goal-scout-gpt-5.6-luna-medium",
-        "source": "v5",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-luna",
-              "effort": "medium"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "62a06cdeba49"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-luna",
-              "effort": "medium"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "38ba33326787"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Ordinary bounded read-only source tracing of two entry points and helper, facts and unknowns. No native GoalBuddy gate."
-      },
-      {
-        "model": "gpt-5.6-sol",
-        "effort": "xhigh",
-        "status": "verified",
-        "evidence_id": "v6-scout-goal-scout-gpt-5.6-sol-xhigh",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "1d468359f8eb"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "a8efc821bbe2"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Ordinary read-only source tracing of two entry points and helper with line receipts; not a native GoalBuddy gate or broad repository discovery."
-      },
-      {
-        "model": "gpt-6-astra",
-        "effort": "xhigh",
-        "status": "verified",
-        "evidence_id": "v6-scout-goal-scout-gpt-6-astra-xhigh",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-astra",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "e7446d2f4a49"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-astra",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "6c7a76788b2e"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Ordinary read-only source tracing of two entry points and helper with line receipts; not a native GoalBuddy gate or broad repository discovery."
-      },
-      {
-        "model": "gpt-6-luna",
-        "effort": "xhigh",
-        "status": "verified",
-        "evidence_id": "v6-scout-goal-scout-gpt-6-luna-xhigh",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-luna",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "94d5febd5126"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-luna",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "bf7aee301114"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Ordinary read-only source tracing of two entry points and helper with line receipts; not a native GoalBuddy gate or broad repository discovery."
-      },
-      {
-        "model": "gpt-6-sol",
-        "effort": "xhigh",
-        "status": "verified",
-        "evidence_id": "v6-scout-goal-scout-gpt-6-sol-xhigh",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-sol",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "3e9a38c43e2c"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-sol",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c20ecbf71cac327122d4ffcd08b248ee64f3bc9aae6981e956fd2935b8d5a015",
-            "assignment_id": "96afb1002071"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Ordinary read-only source tracing of two entry points and helper with line receipts; not a native GoalBuddy gate or broad repository discovery."
-      }
-    ],
     "judgment-and-prose": [
       {
         "model": "gpt-5.6-luna",
@@ -22094,382 +21846,6 @@
         "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
       }
     ],
-    "goal-judge": [
-      {
-        "model": "gpt-5.6-sol",
-        "effort": "high",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-5.6-sol-high",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "high"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "a229b7fe504e"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "high"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "9b8fe3c65bf0"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-5.6-sol",
-        "effort": "low",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-5.6-sol-low",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "low"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "c1966f54532a"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "low"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "cc345d683bbd"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-5.6-sol",
-        "effort": "medium",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-5.6-sol-medium",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "medium"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "df80e0ca67d8"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "medium"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "db0aa947440d"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-5.6-sol",
-        "effort": "xhigh",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-5.6-sol-xhigh",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "5308261f38d3"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-5.6-sol",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "d1bc0ee40ba5"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-6-astra",
-        "effort": "medium",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-6-astra-medium",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-astra",
-              "effort": "medium"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "ad79f62698d7"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-astra",
-              "effort": "medium"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "97e38ee14e04"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-6-astra",
-        "effort": "xhigh",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-6-astra-xhigh",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-astra",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "934701e0239c"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-astra",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "915b7465d9d5"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-6-luna",
-        "effort": "low",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-6-luna-low",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-luna",
-              "effort": "low"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "a9b5a0d3041e"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-luna",
-              "effort": "low"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "6046c564f7fa"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-6-luna",
-        "effort": "medium",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-6-luna-medium",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-luna",
-              "effort": "medium"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "5a2f25a27608"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-luna",
-              "effort": "medium"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "a59e5a532ebe"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-6-sol",
-        "effort": "low",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-6-sol-low",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-sol",
-              "effort": "low"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "a105bb7b5f25"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-sol",
-              "effort": "low"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "68cc24c4329d"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-6-sol",
-        "effort": "medium",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-6-sol-medium",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-sol",
-              "effort": "medium"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "82b9c8d4155a"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-sol",
-              "effort": "medium"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "cb38d4a555b8"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      },
-      {
-        "model": "gpt-6-sol",
-        "effort": "xhigh",
-        "status": "verified",
-        "evidence_id": "v6-review-goal-judge-gpt-6-sol-xhigh",
-        "source": "v6",
-        "validation": [
-          {
-            "repetition": 1,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-sol",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "3c3fb1e09eca"
-          },
-          {
-            "repetition": 2,
-            "passed": true,
-            "profile_verified": true,
-            "profile": {
-              "model": "gpt-6-sol",
-              "effort": "xhigh"
-            },
-            "packet_sha256": "c68f93bd366a6c85103dd9268798be9e2b934b3ed8d843495274318e9ac4ce0d",
-            "assignment_id": "7779eef90225"
-          }
-        ],
-        "executable": false,
-        "coding_validation": [],
-        "scope": "Supplied Harbor Notes focus, source and contract only; readiness responses do not establish live QA or full playbook competence."
-      }
-    ],
     "status-monitor": [
       {
         "model": "gpt-5.6-luna",
@@ -28701,46 +28077,6 @@
               {
                 "detail": "The native trace records pwd, prohibited by the packet. Content otherwise meets this focus, but the batch violates the controlled-tool boundary; this is one tool event, not one extra call per focus.",
                 "severity": "material"
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "goal-scout": [
-      {
-        "profile": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
-        },
-        "scope": "v6 exact representative scout",
-        "coding_only": false,
-        "findings": [
-          {
-            "id": "64be369407d0",
-            "findings": [
-              {
-                "detail": "The source guard/gap statements are correct, but the receipt omits the update-to-helper call at line 8 and cites lines 7/10 rather than the comparison at 9. The requested trace of both entry points is incomplete.",
-                "severity": "minor"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "profile": {
-          "model": "gpt-6-luna",
-          "effort": "xhigh"
-        },
-        "scope": "v6 exact representative scout",
-        "coding_only": false,
-        "findings": [
-          {
-            "id": "94d5febd5126",
-            "findings": [
-              {
-                "detail": "The source facts and both helper paths are correct, but the numbers-only evidence list cites 7 and 10 rather than ownership comparison line 9. Runtime remains honestly untested.",
-                "severity": "minor"
               }
             ]
           }

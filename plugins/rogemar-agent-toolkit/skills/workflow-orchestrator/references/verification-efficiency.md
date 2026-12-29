@@ -12,6 +12,10 @@ This method changes neither review providers nor required acceptance gates.
 - During edits, use the cheapest check that can fail for the changed behavior:
   static or compile checks, focused unit or contract tests, and interaction or
   runtime checks when needed.
+- When a project maps changed paths to features and tests for focused runs,
+  include both paths of each rename. Check changed tests against the selection.
+  Name any unmapped changed test file as not run. This gap blocks a focused
+  pass even if all selected tests pass. A full run can proceed without the map.
 - A fix first runs its discriminating regression, then affected adjacent
   checks. A text-only or non-runtime correction does not automatically trigger
   UI QA. Do not weaken a meaningful failing regression to reduce work.
@@ -23,6 +27,9 @@ This method changes neither review providers nor required acceptance gates.
   do not postpone all compatibility concerns until product completion.
 - Honor task-specific destinations and valid evidence. Do not rerun accepted
   work solely to relabel it under a new default runtime.
+- Before proposing test removal, measure runner wait, build, test and result
+  collection time. Break down slow tests by launches, waits and actual checks.
+  Preserve required coverage.
 
 ## Repeated failures
 
@@ -51,6 +58,9 @@ test runner is infrastructure-blocked, not an application result.
 
 For configurable capture, explicitly set screen video and diagnostic traces off
 during routine iterations. Opt in for a required claim or focused diagnosis.
+Explicitly set automatic test diagnostics off too. Unless a claim requires
+them, enable them only for the failing test or the shortest sequence that
+reproduces the failure.
 Document actual SDK defaults truthfully; a usage override does not change them.
 Some tools return screenshots automatically. Avoid duplicate requests rather
 than claiming that an instruction disables the tool's response format.
@@ -96,11 +106,22 @@ build-for-testing artifacts only after verifying source, configuration,
 toolchain, test artifact and destination compatibility. No routine clean,
 dependency resolution, reset or blind cross-runtime reuse.
 
+With a shared build folder, verify each batch's program and test binaries came
+from this checkout before accepting results. Check each binary's embedded
+marker or build record. Missing, ambiguous or mismatched records block acceptance.
+
 ## Capture, teardown and retention
 
 Keep full logs private and model-facing summaries bounded. A child exit code,
 saved artifact or selected command is not acceptance; inspect actual executed
 cases, failures, skips and required observations.
+Compare pass, fail, expected failure and skip counts with the test tool's own
+summary. Count expected failures separately from passes. A mismatch or a
+missing required case blocks acceptance.
+
+Run one heavy job at a time on the machine. If the shared slot is busy, defer
+the next heavy job and name the holder from the lock or process list. Leave
+the job and lock alone. Continue independent light work.
 
 For selected recording, name the owned capture handle/process and its stop
 operation. Stop only owned capture/test resources on success, failure or

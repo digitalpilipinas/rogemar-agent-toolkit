@@ -11,6 +11,8 @@ description: "CLI fallback for debugging GitHub Actions PR checks when the GitHu
 Use gh to locate failing PR checks, fetch GitHub Actions logs for actionable failures, summarize the failure snippet, then fix them within recorded programme authority or after explicit approval. Prefer the GitHub-plugin `gh-fix-ci` skill when its connected PR context is available; this skill is the connector-independent fallback.
 - Reuse the accepted plan and remediation authority. Use create-plan only when meaningful new work needs planning; do not reopen approval for an already authorized fix.
 
+If `gh` is missing or you aren't signed in, report `unavailable` once with the reason and any login request. Continue work that doesn't need `gh`.
+
 Prereq: run `gh auth status` normally before triaging checks. If blocked, use only a supported permission flow; do not invent elevation flags or bypass a denial. If authentication is absent, ask the user to authorize or complete `gh auth login` (repo and workflow scopes are typically required).
 
 ## Inputs

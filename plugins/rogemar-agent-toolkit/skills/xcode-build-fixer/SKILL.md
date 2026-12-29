@@ -1,9 +1,11 @@
 ---
 name: xcode-build-fixer
-description: Apply approved Xcode build optimization changes following best practices, then re-benchmark to verify improvement. Use when a developer has an approved optimization plan from xcode-build-orchestrator, wants to apply specific build fixes, needs help implementing build setting changes, script phase guards, source-level compilation fixes, or SPM restructuring that was recommended by an analysis skill.
+description: "Apply approved Xcode build speed optimizations, then re-benchmark to verify improvement. Use after an approved optimization plan from xcode-build-orchestrator or a directly requested build analysis skill (xcode-compilation-analyzer, xcode-project-analyzer, or spm-build-analysis) for build setting changes, script phase guards, source-level compile-time optimizations, or SPM restructuring. Not for ordinary compile errors; compile errors: bug-triage."
 ---
 
 # Apply measured Xcode build improvements
+
+Build speed optimizations only. Ordinary compile errors: `bug-triage`.
 
 Use the existing workflow owner and approved scope. Load this method only after a
 concrete diagnosis; a settings recommendation alone is not a proven improvement.

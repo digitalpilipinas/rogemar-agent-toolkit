@@ -30,6 +30,8 @@ installed `forge-*` skills and the `engineering-playbooks` library. Do not use
 `codex-forge` or `forge-setup` here. This entry does not replace Cursor
 `/cursor-forge` or `/poteto-mode`. `claude-forge-setup` qualifies Claude
 profiles. `workflow-orchestrator` remains the only dispatcher.
+If the requested model is unavailable or refused, follow the
+[helper fallback](../workflow-orchestrator/references/forge-mode-status.md#helper-fallback).
 
 If this session is not Claude, stop and use the entry for the harness that is
 actually running. Naming Claude does not create Claude tools.

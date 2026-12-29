@@ -29,7 +29,7 @@ Project settings that change concurrency behavior:
 
 | Setting | SwiftPM (`Package.swift`) | Xcode (`.pbxproj`) |
 |---|---|---|
-| Language mode | `swiftLanguageVersions` or `-swift-version` (`// swift-tools-version:` is not a reliable proxy) | Swift Language Version |
+| Language mode | `swiftLanguageModes` (tools 6.0+; `swiftLanguageVersions` is deprecated) or `-swift-version` (`// swift-tools-version:` is not a reliable proxy) | Swift Language Version |
 | Strict concurrency | `.enableExperimentalFeature("StrictConcurrency=targeted")` | `SWIFT_STRICT_CONCURRENCY` |
 | Default isolation | `.defaultIsolation(MainActor.self)` | `SWIFT_DEFAULT_ACTOR_ISOLATION` |
 | Upcoming features | `.enableUpcomingFeature("NonisolatedNonsendingByDefault")` | `SWIFT_UPCOMING_FEATURE_*` |
@@ -97,8 +97,8 @@ Prefer changes that preserve behavior while satisfying data-race safety:
 | Need | Tool | Key Guidance |
 |---|---|---|
 | Single async operation | `async/await` | Default choice for sequential async work |
-| Fixed parallel operations | `async let` | Known count at compile time; auto-cancelled on throw |
-| Dynamic parallel operations | `withTaskGroup` | Unknown count; structured — cancels children on scope exit |
+| Fixed parallel operations | `async let` | Known count at compile time; outstanding, unawaited tasks are implicitly cancelled and awaited on scope exit |
+| Dynamic parallel operations | `withTaskGroup` / `withThrowingTaskGroup` | Unknown count; normal return waits for children; an error escaping a `withThrowingTaskGroup` body (or `cancelAll()`) requests child cancellation |
 | Sync → async bridge | `Task { }` | Inherits actor context; use `Task.detached` only with documented reason |
 | Shared mutable state | `actor` | Prefer over locks/queues; keep isolated sections small |
 | UI-bound state | `@MainActor` | Only for truly UI-related code; justify isolation |
@@ -217,6 +217,8 @@ When changing concurrency code:
 5. Verify deallocation and cancellation behavior for long-lived tasks.
 6. Check `Task.isCancelled` in long-running operations.
 7. Never use semaphores or ad hoc locking in async contexts when actor isolation or `Mutex` would express ownership more safely.
+8. Never block the main actor waiting for async work (`DispatchSemaphore.wait()` on a `Task { }` deadlocks when the task inherits the main actor, and even `Task { @concurrent in }` freezes the main actor and can still deadlock if the work needs the main actor before signaling). Make the caller `async` instead.
+9. Resume every continuation exactly once on every callback path. A missing `resume` hangs the caller; a second `resume` traps with `SWIFT TASK CONTINUATION MISUSE` on checked continuations and causes undefined behavior on unsafe continuations. See `references/migration.md`.
 
 ---
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run Agent Lanes"
+  short_description: "Run several agents as lanes under one lead"
+  default_prompt: "Use $run-agent-lanes to write the lane table and the next orders for these agents."

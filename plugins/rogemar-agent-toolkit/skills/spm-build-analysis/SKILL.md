@@ -1,6 +1,7 @@
 ---
 name: spm-build-analysis
-description: Analyze Swift Package Manager dependencies, package plugins, module variants, and CI-oriented build overhead that slow Xcode builds. Use when a developer suspects packages, plugins, or dependency graph shape are hurting clean or incremental build performance, mentions SPM slowness, package resolution time, build plugin overhead, duplicate module builds from configuration drift, circular dependencies between modules, oversized modules needing splitting, or modularization best practices.
+description: Explicit-only specialist entered via xcode-build-orchestrator (or direct request). Analyze Swift Package Manager dependencies, package plugins, module variants, and CI-oriented build overhead that slow Xcode builds.
+disable-model-invocation: true
 ---
 
 ## Toolkit integration
@@ -16,7 +17,7 @@ claims each require their own observed evidence. Missing prerequisites remain bl
 
 # SPM Build Analysis
 
-Use this skill when package structure, plugins, or dependency configuration are likely contributing to slow Xcode builds.
+Explicit-only specialist entered via [`xcode-build-orchestrator`](../xcode-build-orchestrator/SKILL.md) (or direct request). Use this skill when package structure, plugins, or dependency configuration are likely contributing to slow Xcode builds.
 
 ## Core Rules
 

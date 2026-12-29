@@ -13,8 +13,8 @@ requirement to migrate a working project convention. Link the index from the
 existing plan or repository entry instructions within scope.
 
 Reuse accepted task IDs and dependencies. The index links task records and the
-authoritative plan/board; it does not become a second scheduler. If GoalBuddy or
-another board owns status, the handoff records an as-of snapshot and source
+authoritative plan/board; it does not become a second scheduler. If a board
+owns status, the handoff records an as-of snapshot and source
 revision, and only that board's authorized owner changes its state. Otherwise
 the existing plan/task record owns status. Assign one handoff writer per task;
 workers return evidence to that owner. Update a shared index serially.
@@ -22,7 +22,7 @@ workers return evidence to that owner. Update a shared index serially.
 ## Record enough to resume
 
 Use [the task template](../assets/task-handoff-template.md) or equivalent existing
-fields. Keep short tasks short, but give every approved task a record.
+fields. Keep short tasks short, but give every approved task a record. The record's claims were true at its update time; tell the reader that branch, PR and issue state may have moved since, and to check before acting.
 
 - Stable ID, outcome, status, dependencies, owner, update time in UTC and source
   of authority. Preserve cancelled/deferred/blocked states instead of dropping work.
@@ -96,6 +96,9 @@ work. Compare local/remote revisions, current diffs, evidence identity, running
 operations and permission freshness before acting. A newer timestamp alone does
 not resolve divergent histories. Merge evidence and decisions against actual source;
 raise only a genuine owner-decision conflict and retain both sides until resolved.
+When a decision changes, rejects or replaces earlier work, or before joining
+branches or closing a phase, follow decision-follow-through for removal tasks and
+the branch audit.
 
 Select only relevant skills for the next action. Recheck changed prerequisites and
 affected evidence, retain valid completed work, and keep the same task ID and owner

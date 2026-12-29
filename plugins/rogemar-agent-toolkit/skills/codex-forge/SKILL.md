@@ -64,9 +64,11 @@ Resolve explicit task mode, established task mode, then saved preference before 
 `$forge-setup Use default`, `Use peak`, `Use balanced`, `Use lean`, or `Use economy`
 configures the requested mode. `sprint` remains an alias for Economy. A task-only mode request stays in task context. The router
 checks the pool, current backend, task fit, and any explicit user limits together.
-No eligible worker means the main agent keeps ordinary work; required independent
-evidence remains required; do not silently escape
-the mode by inheriting an excluded profile. Adapt the desired parent to the mode; apply it only through a supported current-task
+If the requested worker model is unavailable or refused, follow the
+[helper fallback](../workflow-orchestrator/references/forge-mode-status.md#helper-fallback)
+in dispatch rule 6. Keep other ineligible assignments with the main agent
+and report missing independent evidence.
+Adapt the desired parent to the mode; apply it only through a supported current-task
 model control, or report that the parent change still needs the user to apply it.
 
 ## Attribution
@@ -80,7 +82,7 @@ Codex adaptation; it does not imply endorsement or an unverified affiliation.
 
 Select the playbook below that matches the requested result. Carry its meaningful
 steps and evidence into the existing task plan; mark inapplicable steps briefly.
-Load only applicable principle and companion skills. An engineering principle
+Load only applicable principle files and companion skills. An engineering principle
 is a decision aid, not permission to widen scope or impose unrelated work.
 
 - Understand a subsystem with `forge-how`; reconstruct design history with
@@ -93,10 +95,11 @@ is a decision aid, not permission to widen scope or impose unrelated work.
   cost; the main agent remains an active writer and integrator.
 - Use `forge-figure-it-out` when no bundled playbook fits. A standing approved
   programme uses the Orchestrate playbook inside `integrated-workflow`.
-- Use `forge-unslop`, `forge-technical-writing`, and `forge-no-comments` for
-  their applicable prose and code-review surfaces. Preserve safety/compatibility
-  constraints and the user's writing style. For skill authoring, use the
-  installed Codex `skill-creator`, not a Cursor-format helper.
+- Use `forge-unslop` and `forge-technical-writing` for their applicable prose
+  surfaces, preserving the user's writing style. Use `forge-no-comments` only
+  when the owner asks for comment cleanup or a focused comment review, and
+  preserve unresolved safety and compatibility constraints. For skill authoring,
+  use the installed Codex `skill-creator`, not a Cursor-format helper.
 - Verify on the surface affected by the change using discovered native tools.
   Browser, terminal, and Argent device evidence are separate from source tests.
   Use `forge-create-verification-skill` when reusable verification is needed.
@@ -126,46 +129,46 @@ before acceptance. Never infer delivery from a worker summary or a green badge.
 
 ## Principles
 
-Read the leaf skill in full for any principle you apply. Each entry names when it applies.
+Read the relevant file from [the shared principle index](../engineering-playbooks/references/principles.md) in full for any principle you apply. Each entry names when it applies.
 
 **Core**
 
-- **Laziness Protocol** (**forge-principle-laziness-protocol**). Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
-- **Foundational Thinking** (**forge-principle-foundational-thinking**). Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
-- **Redesign from First Principles** (**forge-principle-redesign-from-first-principles**). Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
-- **Subtract Before You Add** (**forge-principle-subtract-before-you-add**). Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
-- **Minimize Reader Load** (**forge-principle-minimize-reader-load**). Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
-- **Outcome-Oriented Execution** (**forge-principle-outcome-oriented-execution**). Planned rewrites and migrations with explicit phase boundaries. Converge on the approved target while preserving required client and data compatibility.
-- **Experience First** (**forge-principle-experience-first**). Product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience.
-- **Exhaust the Design Space** (**forge-principle-exhaust-the-design-space**). A novel interaction or architectural decision with no precedent. Compare credible alternatives; prototype only the material uncertainty.
-- **Build the Lever** (**forge-principle-build-the-lever**). Repeated work or a meaningful verification gap. Use a reusable tool when it materially improves correctness or repeated work.
+- **[Laziness Protocol](../engineering-playbooks/references/principles/laziness-protocol.md)**. Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
+- **[Foundational Thinking](../engineering-playbooks/references/principles/foundational-thinking.md)**. Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
+- **[Redesign from First Principles](../engineering-playbooks/references/principles/redesign-from-first-principles.md)**. Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
+- **[Subtract Before You Add](../engineering-playbooks/references/principles/subtract-before-you-add.md)**. Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
+- **[Minimize Reader Load](../engineering-playbooks/references/principles/minimize-reader-load.md)**. Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
+- **[Outcome-Oriented Execution](../engineering-playbooks/references/principles/outcome-oriented-execution.md)**. Planned rewrites and migrations with explicit phase boundaries. Converge on the approved target while preserving required client and data compatibility.
+- **[Experience First](../engineering-playbooks/references/principles/experience-first.md)**. Product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience.
+- **[Exhaust the Design Space](../engineering-playbooks/references/principles/exhaust-the-design-space.md)**. A novel interaction or architectural decision with no precedent. Compare credible alternatives; prototype only the material uncertainty.
+- **[Build the Lever](../engineering-playbooks/references/principles/build-the-lever.md)**. Repeated work or a meaningful verification gap. Use a reusable tool when it materially improves correctness or repeated work.
 
 **Architecture**
 
-- **Model the Domain** (**forge-principle-model-the-domain**). Writing stateful logic, or code that branches a lot or repeats a shape assumption across files. Encode the domain in a structure (state machine, typed model, table or registry, reducer, boundary, the right collection) instead of scattered conditionals.
-- **Boundary Discipline** (**forge-principle-boundary-discipline**). Wiring validation, error handling, or framework adapters. Guards at system boundaries, trust internal types, keep business logic pure.
-- **Type System Discipline** (**forge-principle-type-system-discipline**). Designing types or a signature in any typed language. Make illegal states unrepresentable, brand primitives, parse external data at boundaries.
-- **Make Operations Idempotent** (**forge-principle-make-operations-idempotent**). Designing commands, lifecycle steps, or loops that run amid crashes and retries. Converge to the same end state.
-- **Migrate Callers Then Delete Legacy APIs** (**forge-principle-migrate-callers-then-delete-legacy-apis**). Introducing a new internal API while old callers exist. Migrate controlled callers together; remove legacy APIs only when compatibility permits.
-- **Separate Before Serializing Shared State** (**forge-principle-separate-before-serializing-shared-state**). Concurrent actors might write the same file, branch, key, or object. Eliminate the sharing first.
+- **[Model the Domain](../engineering-playbooks/references/principles/model-the-domain.md)**. Writing stateful logic, or code that branches a lot or repeats a shape assumption across files. Encode the domain in a structure (state machine, typed model, table or registry, reducer, boundary, the right collection) instead of scattered conditionals.
+- **[Boundary Discipline](../engineering-playbooks/references/principles/boundary-discipline.md)**. Wiring validation, error handling, or framework adapters. Guards at system boundaries, trust internal types, keep business logic pure.
+- **[Type System Discipline](../engineering-playbooks/references/principles/type-system-discipline.md)**. Designing types or a signature in any typed language. Make illegal states unrepresentable, brand primitives, parse external data at boundaries.
+- **[Make Operations Idempotent](../engineering-playbooks/references/principles/make-operations-idempotent.md)**. Designing commands, lifecycle steps, or loops that run amid crashes and retries. Converge to the same end state.
+- **[Migrate Callers Then Delete Legacy APIs](../engineering-playbooks/references/principles/migrate-callers-then-delete-legacy-apis.md)**. Introducing a new internal API while old callers exist. Migrate controlled callers together; remove legacy APIs only when compatibility permits.
+- **[Separate Before Serializing Shared State](../engineering-playbooks/references/principles/separate-before-serializing-shared-state.md)**. Concurrent actors might write the same file, branch, key, or object. Eliminate the sharing first.
 
 **Verification**
 
-- **Attack the Premise** (**forge-principle-attack-the-premise**). Repeated failed fixes share an assumption. Name it and run a discriminating check before another fix.
-- **Test Behavior, Not Implementation** (**forge-principle-test-behavior-not-implementation**). Adding or reviewing tests. Detect meaningful defects while preserving valid negative, security, schema and static contracts.
+- **[Attack the Premise](../engineering-playbooks/references/principles/attack-the-premise.md)**. Repeated failed fixes share an assumption. Name it and run a discriminating check before another fix.
+- **[Test Behavior, Not Implementation](../engineering-playbooks/references/principles/test-behavior-not-implementation.md)**. Adding or reviewing tests. Detect meaningful defects while preserving valid negative, security, schema and static contracts.
 
-- **Prove It Works** (**forge-principle-prove-it-works**). After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
-- **Fix Root Causes** (**forge-principle-fix-root-causes**). Debugging. Trace each symptom to its root cause, reproduce first, ask why until you reach it.
-- **Sequence Work into Verifiable Units** (**forge-principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
+- **[Prove It Works](../engineering-playbooks/references/principles/prove-it-works.md)**. After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
+- **[Fix Root Causes](../engineering-playbooks/references/principles/fix-root-causes.md)**. Debugging. Trace each symptom to its root cause, reproduce first, ask why until you reach it.
+- **[Sequence Work into Verifiable Units](../engineering-playbooks/references/principles/sequence-verifiable-units.md)**. Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
 
 **Delegation**
 
-- **Guard the Context Window** (**forge-principle-guard-the-context-window**). Large outputs, long files, repeated reads or delegation make context handling material. Preserve sufficient evidence and reduce repeated work across the complete task.
-- **Never Block on the Human** (**forge-principle-never-block-on-the-human**). Tempted to ask "should I do X?" on reversible work. Proceed, present the result, let the human course-correct.
+- **[Guard the Context Window](../engineering-playbooks/references/principles/guard-the-context-window.md)**. Large outputs, long files, repeated reads or delegation make context handling material. Preserve sufficient evidence and reduce repeated work across the complete task.
+- **[Never Block on the Human](../engineering-playbooks/references/principles/never-block-on-the-human.md)**. Tempted to ask "should I do X?" on reversible work. Proceed, present the result, let the human course-correct.
 
 **Meta**
 
-- **Encode Lessons in Structure** (**forge-principle-encode-lessons-in-structure**). You catch yourself writing the same instruction a second time. Encode it as a lint, metadata flag, runtime check, or script instead of more text.
+- **[Encode Lessons in Structure](../engineering-playbooks/references/principles/encode-lessons-in-structure.md)**. You catch yourself writing the same instruction a second time. Encode it as a lint, metadata flag, runtime check, or script instead of more text.
 
 ## Playbooks
 

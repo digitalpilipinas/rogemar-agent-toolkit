@@ -1,0 +1,6 @@
+interface:
+  display_name: "forge-reframe"
+  short_description: "Clarify a new idea for the proposed plan"
+  default_prompt: "Use $forge-reframe to clarify my idea and list open assumptions in your reply."
+policy:
+  allow_implicit_invocation: true

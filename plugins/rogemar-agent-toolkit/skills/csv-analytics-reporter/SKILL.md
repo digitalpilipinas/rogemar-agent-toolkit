@@ -1,6 +1,6 @@
 ---
 name: csv-analytics-reporter
-description: Use when analyzing CSV, TSV, spreadsheet exports, product analytics, finance tables, survey responses, event logs, or tabular data that needs cleaning, aggregation, charts, anomaly checks, or plain-language findings.
+description: For tables and exports. Analyze CSV, TSV, spreadsheet exports, product analytics, finance tables, survey responses, event logs or other tabular data. Use for cleaning, aggregation, charts, anomaly checks or plain-language findings.
 ---
 
 # CSV Analytics Reporter

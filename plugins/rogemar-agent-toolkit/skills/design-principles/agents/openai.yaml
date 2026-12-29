@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Principles"
+  short_description: "Keep durable decision principles"
+  default_prompt: "Use $design-principles to propose this project principle for my approval."

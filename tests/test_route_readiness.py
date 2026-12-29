@@ -40,7 +40,8 @@ class SelectedReadinessTests(unittest.TestCase):
     def test_task_cases_and_unrelated_work(self):
         cases = {'swiftui-expert-skill': 'swiftui', 'swift-concurrency': 'swift-concurrency',
                  'swiftdata-pro': 'swiftdata', 'swift-testing-pro': 'swift-testing',
-                 'xcode-build-benchmark': 'xcode-performance', 'e2e': 'e2e', 'codebase-design': 'architecture'}
+                 'xcode-build-benchmark': 'xcode-performance', 'e2e': 'e2e',
+                 'forge-architect/module-design': 'architecture'}
         for method, tag in cases.items():
             if method not in self.index['skills']:
                 continue
@@ -48,6 +49,66 @@ class SelectedReadinessTests(unittest.TestCase):
             self.assertNotEqual(self.route(method)['status'], 'blocked')
             self.context['task_tags'] = ['unrelated-copy-edit']
             self.assertEqual(self.route(method)['status'], 'blocked')
+
+    def test_pointer_aliases_module_design_evidence_and_missing_targets(self):
+        if 'codebase-design' not in self.index['skills']:
+            self.skipTest('Engineering pack not selected in this distribution')
+        pairs = [('codebase-design', 'forge-architect', 'architecture'),
+                 ('forge-bro', 'forge-teach', 'unrelated-copy-edit')]
+        for alias, target, tag in pairs:
+            self.context['task_tags'] = [tag]
+            with self.assertRaisesRegex(ValueError, 'explicit invocation'):
+                self.route(alias)
+            self.assertNotEqual(self.route(alias, explicit=[alias])['status'], 'blocked')
+            self.assertNotEqual(self.route(target)['status'], 'blocked')
+        self.context['task_tags'] = ['unrelated-copy-edit']
+        self.assertEqual(self.route('codebase-design', explicit=['codebase-design'])['status'], 'blocked')
+
+        self.context['task_tags'] = ['architecture']
+        self.context['evidence'] = {}
+        blocked = self.route('forge-architect/module-design', acceptance=True)
+        self.assertEqual(blocked['status'], 'blocked')
+        self.assertIn('affected-behavior: required evidence missing, failed or stale', blocked['issues'])
+        with tempfile.TemporaryDirectory() as tmp:
+            artifact = Path(tmp) / 'behavior.json'
+            artifact.write_text('{"assertions": 1}')
+            self.context['evidence'] = {'affected-behavior': {
+                'status': 'passed', 'candidate': 'current', 'artifact': str(artifact),
+                'sha256': hashlib.sha256(artifact.read_bytes()).hexdigest()}}
+            accepted = self.route('forge-architect/module-design', acceptance=True)
+            self.assertEqual(accepted['status'], 'evidence-integrity-checked; semantic-acceptance-owner-required')
+        self.context['task_tags'] = ['unrelated-copy-edit']
+        self.context['evidence'] = {}
+        self.assertEqual(self.route('forge-architect', acceptance=True)['status'],
+                         'evidence-integrity-checked; semantic-acceptance-owner-required')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ('codebase-design', 'forge-bro', 'workflow-orchestrator'):
+                shutil.copytree(SKILLS / name, root / name)
+            for alias, target, tag in pairs:
+                res = SELECT.resolve(self.index, [alias], root, explicit=[alias],
+                                     context={'task_tags': [tag]})['methods'][0]
+                self.assertEqual(res['status'], 'blocked', alias)
+                self.assertIn('missing required skill: ' + target, res['issues'])
+            for name in ('forge-architect', 'forge-teach', 'agent-map'):
+                shutil.copytree(SKILLS / name, root / name)
+            for alias, _, tag in pairs:
+                res = SELECT.resolve(self.index, [alias], root, explicit=[alias],
+                                     context={'task_tags': [tag]})['methods'][0]
+                self.assertNotEqual(res['status'], 'blocked', alias)
+            (root / 'forge-architect/references/DEEPENING.md').unlink()
+            arch = SELECT.resolve(self.index, ['forge-architect'], root)['methods'][0]
+            self.assertEqual(arch['status'], 'blocked')
+            self.assertIn('missing resource: references/DEEPENING.md', arch['issues'])
+            mod = SELECT.resolve(self.index, ['forge-architect/module-design'], root,
+                                 context={'task_tags': ['architecture']})['methods'][0]
+            self.assertEqual(mod['status'], 'blocked')
+            self.assertIn('missing resource: DEEPENING.md', mod['issues'])
+            (root / 'agent-map/references/fsearch.md').unlink()
+            amap = SELECT.resolve(self.index, ['agent-map'], root)['methods'][0]
+            self.assertEqual(amap['status'], 'blocked')
+            self.assertIn('missing resource: references/fsearch.md', amap['issues'])
 
     def test_formal_routes_are_conditional_and_missing_import_blocks_readiness(self):
         for name, tag in [('formal-verification-create', 'concurrency'),

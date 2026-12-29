@@ -82,11 +82,9 @@ merely because native capabilities are missing.
 For useful authorized delegation, automatically use the installed
 `universal-plan-model-router` to qualify a native model and settings. The
 orchestrator applies those settings through the host's actual worker tool and
-reconciles the result. If no selector exists, use native defaults only after
-confirming compatibility with the selected mode, native pins and explicit limits.
-Otherwise keep the dependent work with the main agent and disclose the unmet
-routing constraint. Do not invent
-APIs, model names, effort flags or capabilities. Missing routing controls do
+reconciles the result. If the requested model is unavailable or refused, follow
+the [helper fallback](../workflow-orchestrator/references/forge-mode-status.md#helper-fallback).
+Do not invent APIs, model names, effort flags or capabilities. Missing routing controls do
 not prevent direct engineering work. Required independence or device evidence
 still remains unmet if unavailable.
 

@@ -71,7 +71,7 @@ class ClaudeForgeTests(unittest.TestCase):
         cursor = json.loads((SKILLS / "cursor-forge-setup/references/roles.json").read_text())
         claude = json.loads((SKILLS / "claude-forge-setup/references/roles.json").read_text())
         self.assertEqual(claude, cursor)
-        self.assertGreaterEqual(len(claude["roles"]), 45)
+        self.assertEqual(len(claude["roles"]), 43)
 
 
 if __name__ == "__main__":

@@ -49,14 +49,38 @@
     "principle-separate-before-serializing-shared-state": "forge-principle-separate-before-serializing-shared-state",
     "principle-type-system-discipline": "forge-principle-type-system-discipline",
     "principle-attack-the-premise": "forge-principle-attack-the-premise",
-    "principle-test-behavior-not-implementation": "forge-principle-test-behavior-not-implementation"
+    "principle-test-behavior-not-implementation": "forge-principle-test-behavior-not-implementation",
+    "ketchup": "forge-ketchup",
+    "reframe": "forge-reframe"
   },
   "expected": {
-    "skills": 47,
+    "skills": 49,
     "playbooks": 23,
     "agents": 2,
     "inactive_recipes": 3
   },
+  "additional_files": [
+    {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "upstream": "pstack/skills/ketchup/SKILL.md",
+      "upstream_sha256": "f2923ffd14f6fc778f75a47aaed1f317fb5fd00b5701ca769d6446c74106dead",
+      "upstream_git_blob": "9eef27f92f8029137a7bfa7378305b075df9dc4f",
+      "kind": "skill",
+      "destination": "plugins/rogemar-agent-toolkit/skills/forge-ketchup/SKILL.md",
+      "adaptation": "Open on owner return, status requests, completed work batches or pending decisions. Keep the update read-only.",
+      "disposition": "adapt"
+    },
+    {
+      "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+      "upstream": "pstack/skills/reframe/SKILL.md",
+      "upstream_sha256": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3",
+      "upstream_git_blob": "57a219851a939cfb1ee46ed74b20a5196a983539",
+      "kind": "skill",
+      "destination": "plugins/rogemar-agent-toolkit/skills/forge-reframe/SKILL.md",
+      "adaptation": "Clarify everyday requests or unfamiliar domains once per feature. Include the result in the proposed plan or reply. Edit a plan file only when writes are authorized and the plan is not approved. Check sources within existing access limits.",
+      "disposition": "adapt"
+    }
+  ],
   "files": [
     {
       "upstream": "pstack/.cursor-plugin/plugin.json",
@@ -432,7 +456,8 @@
       "upstream_sha256": "aa329d0ceeeecb6822a7174ad76bb07a7826a3c52ceb6a588dec4138815084bb",
       "kind": "skill",
       "destination": "plugins/rogemar-agent-toolkit/skills/forge-bro/SKILL.md",
-      "adaptation": "codex-native",
+      "merged_destination": "plugins/rogemar-agent-toolkit/skills/forge-teach/SKILL.md#short-restate-mode",
+      "adaptation": "Explicit-only pointer to forge-teach short restate mode (plugins/rogemar-agent-toolkit/skills/forge-teach/SKILL.md#short-restate-mode).",
       "upstream_git_blob": "b1701b778639c08bfc306291d70170c525c66a68"
     },
     {

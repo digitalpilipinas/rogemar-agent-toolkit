@@ -138,7 +138,13 @@ export type CiClean = CiBase & {
   readonly pending: readonly [];
   readonly github: GitHubMergeAllowed;
 };
-export type CiState = CiFailing | CiGithubRejected | CiPending | CiClean;
+export type CiOwnerApproval = CiBase & {
+  readonly kind: "ci-owner-approval";
+  readonly failed: readonly [];
+  readonly pending: readonly PendingCheck[];
+  readonly github: GitHubMergeAssessment;
+};
+export type CiState = CiFailing | CiGithubRejected | CiPending | CiClean | CiOwnerApproval;
 export type PrSnapshot =
   | {
       readonly kind: "merged" | "closed";
@@ -183,6 +189,7 @@ export type MergeGateReason =
   | "draft-pr"
   | "changes-requested"
   | "review-required"
+  | "owner-approval-required"
   | "mergeability-unknown";
 export type MergeBlocker =
   | {

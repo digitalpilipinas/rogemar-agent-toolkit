@@ -1,0 +1,6 @@
+interface:
+  display_name: "Xcode Project Analyzer"
+  short_description: "Audit Xcode project settings, schemes, and script phases"
+  default_prompt: "Use $xcode-project-analyzer to audit Xcode project configuration, build settings, schemes, and run script phases."
+policy:
+  allow_implicit_invocation: false

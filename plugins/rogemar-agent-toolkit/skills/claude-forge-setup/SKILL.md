@@ -37,12 +37,15 @@ For ordinary execution, read the saved configuration and qualify the selected
 role against task fit, the live catalogue, native pins, and explicit owner
 limits. Return exact native arguments to the orchestrator. Do not run the
 universal router beside a healthy Claude route.
+If the requested model is unavailable or refused, follow the
+[helper fallback](../workflow-orchestrator/references/forge-mode-status.md#helper-fallback)
+without changing saved mappings.
 
 If this adapter or the relevant mapping is absent, use
 `universal-plan-model-router` as a disclosed fallback. Keep the mode, the role,
-the permissions, and the required evidence. A malformed configuration or a
-rejected profile is not permission to bypass the restriction. Missing optional
-routing does not stop the main agent from doing the work directly.
+the permissions, and the required evidence. Never use the universal router to
+bypass a configuration error, rejected profile or permission denial. Missing
+optional routing does not stop the main agent from doing the work directly.
 
 Parent profiles are separate proposals. Apply one only through a supported
 current-session control and verify the runtime identity. Existing workers do

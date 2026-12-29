@@ -30,7 +30,7 @@ exercise a role or change the model.
 
 The executable source is `scripts/routing_catalog.json`: five policies, parent
 targets, exact-generation model tiers and supported efforts, group defaults, role overrides and verified exceptions. Use `--list-modes`
-and `--role-map` to inspect it. `references/role-evidence.json` records the historical 225
+and `--role-map` to inspect it. `references/role-evidence.json` records 215 historical
 role/mode decisions, findings and focused validation; the executable catalogue
 and role map define current presets. Read
 [role-mapping.md](references/role-mapping.md) for contracts and evidence limits.
@@ -60,11 +60,6 @@ fresh qualification and limitations. Return the qualification's actual scope:
 a readiness answer is not runtime evidence, and a SQLite pass is not a UI test.
 Alternate implementation and exact exceptions require the matching
 `evidence_contract`; the dispatcher derives this from the actual work and proof.
-
-Ordinary Forge Scout/Judge assignments use unpinned read-only equivalents.
-`goalbuddy_required: true` requires observed native pins and actual GoalBuddy
-contracts; an incompatible mode reports the missing gate without substituting
-an ordinary reviewer or repeatedly attempting the same rejected spawn.
 
 Parent routing returns a proposal only. A saved mode cannot change the running
 parent or existing workers. Apply a parent change only through a supported

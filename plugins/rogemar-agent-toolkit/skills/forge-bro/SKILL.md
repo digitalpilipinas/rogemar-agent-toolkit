@@ -1,14 +1,10 @@
 ---
 name: forge-bro
-description: "Restate the last message in plain human language, with no jargon."
+description: "Forge Bro moved to forge-teach (short restate mode). Use this name only when explicitly requested."
+disable-model-invocation: true
 license: MIT
 ---
 # forge-bro
 
-## Forge execution contract
-
-Read [the shared Forge runtime](../workflow-orchestrator/references/forge-runtime.md) before dispatch or a runtime action. This skill supplies the method. The active Forge entry selects the profile router.
-
-
-
-Restate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.
+Read and follow [Short restate mode](../forge-teach/SKILL.md#short-restate-mode).
+This entry grants no additional authority.

@@ -3,4 +3,4 @@ interface:
   short_description: "Codex engineering: bro"
   default_prompt: "Use $forge-bro for the requested task."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

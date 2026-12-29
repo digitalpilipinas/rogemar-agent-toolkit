@@ -7,6 +7,11 @@ proof of better execution.
 
 ## Select the interaction once
 
+When a new feature, project or plan starts in everyday words, or the domain
+is unfamiliar, use [forge-reframe](../../forge-reframe/SKILL.md) if installed.
+Run it once per feature and reuse the result.
+Include the result in the proposed plan or reply. Edit a plan file only when writes are authorized and the plan is not approved.
+
 | Context | Behavior |
 | --- | --- |
 | Prompt-only request | Return the requested prompt; no downstream execution. |
@@ -24,9 +29,12 @@ inputs; it does not infer intent or grant authority.
 
 ## Bounded decision questioning
 
+Put each decision to the owner with ask-the-owner when installed: one per
+question unless they ask for a batch. Word it so "yes" accepts your recommendation.
+
 For a consequential design fork or an explicit grilling request, investigate
-discoverable facts first. Group only independent, unresolved owner decisions into
-a small round; give a recommendation and tradeoff for each. Questions depending
+discoverable facts first. Ask one unresolved owner decision at a time unless
+the owner asks for a batch; give a recommendation and tradeoff for each. Questions depending
 on an unanswered choice wait until that choice is settled. Reuse settled answers
 and continue independent approved work. End when the material decisions needed
 for the next authorized step are resolved. A fuller interview is an explicit
@@ -34,7 +42,7 @@ option, not a requirement for ordinary tasks or every sprint.
 
 When the work changes domain meaning, compare the project's existing terms with
 code and concrete edge cases. Resolve ambiguous ownership or overloaded terms
-before they affect interfaces. Reuse existing documentation conventions; record
+before they affect interfaces. Qualify a generic noun (action, event, status, type) with its owner when it would mean two things in one context, such as Message Action; leave it bare where it means one thing. Reuse existing documentation conventions; record
 only useful durable definitions or consequential, hard-to-reverse tradeoffs.
 
 Adapted from Matt Pocock's grilling and domain-modeling methods at
@@ -86,4 +94,4 @@ When the brief lacks a decisive method or evidence, ask internally:
 
 Use the answers to repair the existing brief, not to expand its goal, require
 another approval round or create a recursive prompt-refinement task. Skip this
-lens when the current brief already answers the material questions.
+lens when the current brief already answers the material questions. A rewritten prompt asks the agent to prototype any choice an experiment can settle, within its permissions, and recommend from what it observed; product and preference choices stay with the owner.

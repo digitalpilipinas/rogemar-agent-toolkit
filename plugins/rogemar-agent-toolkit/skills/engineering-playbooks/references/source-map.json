@@ -5,7 +5,7 @@
     {
       "method": "authoring-a-skill",
       "source": "codex-forge/playbooks/authoring-a-skill.md",
-      "source_sha256": "d681614ba2404151ba5cf8289312c273af6142aecd5082dd9749c42faa34ee2a",
+      "source_sha256": "d2523ea241a38fe69ccd87011066af483bcc6a23ace13241f3672f01a5001354",
       "portable": "playbooks/authoring-a-skill.md",
       "trigger": "Create or revise an actual reusable skill",
       "outcome": "Inspect its existing owner, instructions, references and distribution; verify changed behavior",
@@ -23,7 +23,7 @@
     {
       "method": "autopilot-full",
       "source": "codex-forge/playbooks/autopilot-full.md",
-      "source_sha256": "fc5a15db354c8b4dc3a76e55f768c53ca0183dd05d3a0c871fe2f33d5bb7e9ea",
+      "source_sha256": "880223b438c3cf2b0ff5ce72add55a4fbea7e2a9cff61dce22cdd69d2b1eedd8",
       "portable": "playbooks/autopilot-full.md",
       "trigger": "A coherent authorized end-to-end delivery task",
       "outcome": "Use the Integrated Workflow lifecycle and applicable quality/review gates",
@@ -50,7 +50,7 @@
     {
       "method": "bug-fix",
       "source": "codex-forge/playbooks/bug-fix.md",
-      "source_sha256": "3217e0fa3e71890baf401ee6b099505496d28cafefc87b2fabd9bb3e873b0b6d",
+      "source_sha256": "e0f639b28a17a74bb00df4cfa31a4e2d9c274e206ff623565c8ae60a62c54ed8",
       "portable": "playbooks/bug-fix.md",
       "trigger": "A reproducible or well-evidenced defect",
       "outcome": "Triage, causal fix and meaningful regression evidence",
@@ -59,7 +59,7 @@
     {
       "method": "eval",
       "source": "codex-forge/playbooks/eval.md",
-      "source_sha256": "572e9a79fef10d64cb041147fc8964bd4edda8d7430971bf0ecb825d5fcb47d8",
+      "source_sha256": "064358c2ea865db1c7b0fecc9a9368e540202dbe1dbecd43ff2f2560f1414ebb",
       "portable": "playbooks/eval.md",
       "trigger": "A material choice requires comparative evidence",
       "outcome": "Comparable tasks, baseline/candidate identity, positive and negative cases",
@@ -77,7 +77,7 @@
     {
       "method": "hillclimb",
       "source": "codex-forge/playbooks/hillclimb.md",
-      "source_sha256": "7661a9fb207d0517f812efa577146741b7edd137320c153bc8bb7a21c04c2e7c",
+      "source_sha256": "36d9fc76de7d446dd7e7048f59fd216888bffbffc7b12cb7ae4e1f60bf13e204",
       "portable": "playbooks/hillclimb.md",
       "trigger": "A defined outcome can improve through useful measured iterations",
       "outcome": "A valid baseline, bounded experiments and retained best evidence",
@@ -95,7 +95,7 @@
     {
       "method": "multi-phase-plan",
       "source": "codex-forge/playbooks/multi-phase-plan.md",
-      "source_sha256": "75d47df1f60cc2f3888befc611d19a782679ceac61314a1977d49d06a41ac476",
+      "source_sha256": "db00310c4dfab9fe946f7a045bcf836a6a5bb1832c935fc967fe92d1baf241c5",
       "portable": "playbooks/multi-phase-plan.md",
       "trigger": "Substantial work needs ordered coherent phases",
       "outcome": "Reuse create-plan and accepted IDs with dependencies and evidence",
@@ -104,7 +104,7 @@
     {
       "method": "opening-a-pr",
       "source": "codex-forge/playbooks/opening-a-pr.md",
-      "source_sha256": "5cdd9aa3f1f43d60584b02128a270669c6d6c32452e23cc81b85474f167770d5",
+      "source_sha256": "f68e7cad8e9469903007bdde5a65b96c3917291e025b06fcc9cbb1d4c51882f1",
       "portable": "playbooks/opening-a-pr.md",
       "trigger": "The authorized slice is ready for a PR",
       "outcome": "Clean intentional diff, current evidence, correct base/head and review-ready description",
@@ -113,7 +113,7 @@
     {
       "method": "orchestrate",
       "source": "codex-forge/playbooks/orchestrate.md",
-      "source_sha256": "9978ed4195f632e106bb03a711b5d87766add0ca0eaa59e137e15be80e9534ff",
+      "source_sha256": "d627340c41d43521dca76a62d3fc934e69a39a8134d5ee4494e0ed458a92ed14",
       "portable": "playbooks/orchestrate.md",
       "trigger": "Distinct dependent or specialist work warrants coordination",
       "outcome": "One workflow-orchestrator, bounded roles, shared authority and one acceptance owner",
@@ -122,7 +122,7 @@
     {
       "method": "pause-safely",
       "source": "codex-forge/playbooks/pause-safely.md",
-      "source_sha256": "e658705fa9e71f66dfdd879958e345547f32336eaedae968047cf23ec9fcef22",
+      "source_sha256": "5c520667494798ef7b127023f13416fbefe238df03adc91c8ff746ce9cfc6796",
       "portable": "playbooks/pause-safely.md",
       "trigger": "A stop, limitation or interruption requires a durable handoff",
       "outcome": "Preserve state, side effects, evidence and exact next action",
@@ -131,7 +131,7 @@
     {
       "method": "perf-issue",
       "source": "codex-forge/playbooks/perf-issue.md",
-      "source_sha256": "82486b1e26cce48239c6d3a39bd55abe7bf4c804db8256aaabb4360263f52ac9",
+      "source_sha256": "96df5924249be81bc7c9330d7049cf08faa4a0ca126106efe018fe9aefec885d",
       "portable": "playbooks/perf-issue.md",
       "trigger": "A measured performance problem needs diagnosis",
       "outcome": "Relevant baseline, bottleneck evidence and outcome check",
@@ -140,7 +140,7 @@
     {
       "method": "prototype",
       "source": "codex-forge/playbooks/prototype.md",
-      "source_sha256": "37461e7d1ac60eef91b57652eaa89e7380933001bc6d294b20365adceca0ee47",
+      "source_sha256": "8402b49341f02a083b9aefa54ce2267b92edf9a32315cf64b2cb7978e2a3c84e",
       "portable": "playbooks/prototype.md",
       "trigger": "A bounded uncertain idea needs a useful disposable experiment",
       "outcome": "State what question the prototype resolves and its limitations",
@@ -149,7 +149,7 @@
     {
       "method": "refactoring",
       "source": "codex-forge/playbooks/refactoring.md",
-      "source_sha256": "48a84c18cdc921c3c75e3dda6e974628d6b7f8727935a1a5b8252bb56ef3560e",
+      "source_sha256": "c534efe5d6013b09e18975a34b80318b40c5937a2fbca9f6ef235fe1b38d1026",
       "portable": "playbooks/refactoring.md",
       "trigger": "Internal structure needs change with intended behavior preserved",
       "outcome": "Consumer scope, behavior evidence and compatible migration",
@@ -158,7 +158,7 @@
     {
       "method": "runtime-forensics",
       "source": "codex-forge/playbooks/runtime-forensics.md",
-      "source_sha256": "96ac9a3a368e6a31d8a7aa56055e6f7f75e8e773c21b65c0f941c26403c8d105",
+      "source_sha256": "b097ead6217aced4fd63e64691ebe43d44e963da30d42eaedc416dbd71151256",
       "portable": "playbooks/runtime-forensics.md",
       "trigger": "Live/runtime behavior needs permitted investigation",
       "outcome": "Actual environment identity, observed evidence and data minimization",
@@ -167,7 +167,7 @@
     {
       "method": "session-pickup",
       "source": "codex-forge/playbooks/session-pickup.md",
-      "source_sha256": "eee7d72ac727704a6779289bc14a01fdbbf204a7e924c2fb1e6aa189e4b8f23a",
+      "source_sha256": "ce0f31089ce5db9966d414ba1c014e396e1efaf15743fb5ba191ed09c4d84545",
       "portable": "playbooks/session-pickup.md",
       "trigger": "Resume after interruption, handoff or context loss",
       "outcome": "Recover current contract and refresh changed/volatile evidence",
@@ -185,7 +185,7 @@
     {
       "method": "trace-forensics",
       "source": "codex-forge/playbooks/trace-forensics.md",
-      "source_sha256": "195cf8860b71c3e8a0a627220dcbac9b09580fe276a1a8a28f6e6cdb86d8724b",
+      "source_sha256": "f5b4b0cd54d2b052a353a72fa640c47f5db55d54513e7c8b26e7cc4a7e32b1c0",
       "portable": "playbooks/trace-forensics.md",
       "trigger": "A trace or event sequence can explain the problem",
       "outcome": "Source identity, causal sequence and supported conclusions",
@@ -203,7 +203,7 @@
     {
       "method": "worktree-cleanup",
       "source": "codex-forge/playbooks/worktree-cleanup.md",
-      "source_sha256": "cecb335fbd9036021ed38a7872820725c3534f96e1b80537f160d297a979ee19",
+      "source_sha256": "c8c8a7a9c1926634a85fe11982638066b3c78ad03e51efc3268620ba17544008",
       "portable": "playbooks/worktree-cleanup.md",
       "trigger": "Task-owned worktrees or branches can be safely retired",
       "outcome": "Verify ownership, unmerged work, active jobs and intended destination",
@@ -214,13 +214,13 @@
     {
       "method": "attack-the-premise",
       "source": "forge-principle-attack-the-premise/SKILL.md",
-      "source_sha256": "54210ece5241e1653407d996f8bbafc35fcfdd47fc40f84f2a0ea9edb4b6f845",
+      "source_sha256": "8c1d68a04cebb07a51b838e271e65ec2c08ae37b3813ffac50705a49e7178bae",
       "portable": "references/principles/attack-the-premise.md"
     },
     {
       "method": "test-behavior-not-implementation",
       "source": "forge-principle-test-behavior-not-implementation/SKILL.md",
-      "source_sha256": "8accf7e5cfd2ec25b7fab5f5ba1ee83e425bced2190cf973837a590dbb5b3c93",
+      "source_sha256": "a5b3397817945f8215a0928119fcef5955d06d1c1e5b086c9f5c68287b9742b8",
       "portable": "references/principles/test-behavior-not-implementation.md"
     }
   ]

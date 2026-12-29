@@ -53,6 +53,10 @@ class ShowcaseTests(unittest.TestCase):
             self.assertTrue((SHOWCASE/resource).is_file(),resource)
         self.assertNotIn('<iframe',html)
 
+    def test_gallery_copies_match_the_readme_pictures(self):
+        for name in ('how-to-use-light','how-to-use-dark','decides-light','decides-dark'):
+            self.assertEqual((SHOWCASE/f'{name}.svg').read_bytes(),(ROOT/f'docs/assets/readme/v13/{name}.svg').read_bytes(),name)
+
     def test_readme_inventory_and_static_alternative_retained(self):
         text=(ROOT/'README.md').read_text()
         for marker in ('## Complete skill inventory','## Who does what','## How delivery works','## Local and cloud environments','workflow-demo.gif','task-loop-dark.png'):

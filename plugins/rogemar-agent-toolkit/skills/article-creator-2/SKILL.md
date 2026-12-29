@@ -1,9 +1,11 @@
 ---
 name: article-creator-2
-description: Use when creating researched long-form content, blog posts, documentation pages, product landing pages, or article packages that need source-backed research, an outline, polished HTML/Markdown, visual direction or generated images, and optional PDF/export preparation.
+description: For publishing work only. Create a standalone SEO brief or outline, research keywords, themes and search intent, compare competitor headings, suggest internal links or plan an article. Also use for researched long-form articles, blog posts, documentation and landing pages, including HTML or Markdown drafts, visual direction, generated images and optional PDF or other exports.
 ---
 
 # Article Creator 2
+
+For SEO strategy, a brief or an outline, follow [the search brief workflow](references/search-brief.md). Draft an article only if requested.
 
 ## Workflow
 

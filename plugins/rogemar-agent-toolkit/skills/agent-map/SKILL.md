@@ -1,6 +1,6 @@
 ---
 name: agent-map
-description: Use a local, on-demand repository map to reduce exploratory file reads and token use during unfamiliar-code, architecture, multi-file refactor, branch, and commit tasks. Build incremental metadata-only indexes, locate likely files/symbols/callers, check freshness, and fall back to direct search when the map is stale or incomplete. Do not use for known-file edits or simple one-file tasks.
+description: Use a local, on-demand repository map to reduce exploratory file reads and token use during unfamiliar-code, architecture, multi-file refactor, branch, and commit tasks. Build incremental metadata-only indexes, locate likely files/symbols/callers, check freshness, and fall back to direct search when the map is stale or incomplete. Also covers using an already installed noahdunnagan/fsearch CLI on macOS for fuzzy file discovery and indexed content search within a chosen folder, keeping rg and direct reads for exhaustive checks and current-source verification. Do not use for known-file edits or simple one-file tasks.
 ---
 
 # Agent Map
@@ -111,6 +111,11 @@ For unfamiliar architecture or multi-file changes, use the agent-map skill once 
 
 Before adopting the workflow broadly, compare 5–10 representative tasks against a graft-free control. Record available provider input/output tokens, tool calls, elapsed time, correctness, stale/unsupported results, and local refresh overhead. Keep the map only if the complete workflow is measurably cheaper and no less accurate.
 
+## Optional macOS fast search (fsearch)
+
+On macOS, when `noahdunnagan/fsearch` is already installed and you need fuzzy file discovery or indexed content search within a chosen folder (or when `$fsearch` is requested), read [references/fsearch.md](references/fsearch.md) and follow its binary, indexing, JSON/stdio, and verification rules. This skill does not bundle or install `fsearch`, register MCP, or grant filesystem access; keep `rg` and direct reads for exhaustive checks and current-source verification.
+
 ## Resource
 
 - `scripts/agent_map.py` — dependency-free local indexer and bounded query CLI.
+- `references/fsearch.md` — optional macOS `fsearch` CLI rules and lifecycle reference.

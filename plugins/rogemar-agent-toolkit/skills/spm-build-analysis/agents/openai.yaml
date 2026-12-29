@@ -1,0 +1,6 @@
+interface:
+  display_name: "SPM Build Analysis"
+  short_description: "Analyze SPM dependency and plugin build overhead"
+  default_prompt: "Use $spm-build-analysis to analyze Swift Package Manager dependencies, plugins, and module graph overhead for this Xcode build."
+policy:
+  allow_implicit_invocation: false

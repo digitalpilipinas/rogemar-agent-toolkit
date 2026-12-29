@@ -9,6 +9,8 @@ metadata:
 
 Guide to find the open PR for the current branch and address its comments with gh CLI. Prefer the GitHub-plugin `gh-address-comments` skill for connected review-thread context; this is the connector-independent fallback. Start GitHub CLI calls normally and use only the active host's supported permission flow for a blocked command; do not invent elevation flags or bypass a denial.
 
+If `gh` is missing or you aren't signed in, report `unavailable` once with the reason and any login request. Continue work that doesn't need `gh`.
+
 Prereq: run `gh auth status` normally. If authentication is absent, use a supported already-authorized account flow or ask the user to authorize or complete `gh auth login`; do not initiate a new login automatically.
 
 ## 1) Inspect comments needing attention

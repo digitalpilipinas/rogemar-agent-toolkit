@@ -9,13 +9,40 @@ developer to follow it. For the short version, read the
 
 It gives your AI coding assistant a set of written methods, called **skills**, so
 it plans before it builds, checks its own work, gets that work reviewed and shows
-you what it did. You only need to remember three skills:
+you what it did. `integrated-workflow` is the way in for any task.
+
+## How to use it
+
+1. **Plan:** ask `create-plan` for what you want, in plain words, and approve the plan.
+2. **Copy** the start prompt the plan ends with.
+3. **Paste** it into any assistant. `integrated-workflow` picks the Forge and the skills.
+
+The start prompt is three lines:
+
+```text
+Use $integrated-workflow to implement the approved plan at <path>.
+Harness: <name, or infer>
+Delivery to main: [LOCAL ONLY | DIRECT COMMIT AUTHORIZED | BRANCH + PR, STOP BEFORE MERGE | BRANCH + PR + MERGE AUTHORIZED]
+```
+
+Before pasting, delete the delivery options you do not want and keep one:
+
+- `LOCAL ONLY`: the work stays on your computer; nothing is pushed.
+- `DIRECT COMMIT AUTHORIZED`: commit straight to main, where the repository allows it.
+- `BRANCH + PR, STOP BEFORE MERGE`: everything up to the pull request; you give the final yes.
+- `BRANCH + PR + MERGE AUTHORIZED`: fully on its own; it merges once every required check passes.
+
+If you paste it with more than one option left, it asks you which one before it starts.
+
+`integrated-workflow` and the Forge entries
+come with the **engineering pack** (plugins include it). On a core-only install,
+follow the approved plan directly.
 
 | Skill | When you use it |
 | --- | --- |
+| `integrated-workflow` | Start here for questions, small fixes, planning or delivery of approved work. It picks the Forge and skills. |
 | `create-plan` | You want a substantial change planned before anything is built. |
-| Your assistant's Forge entry (`claude-forge`, `codex-forge`, `cursor-forge`, `devin-forge` or `universal-forge`) | You want something built or fixed, with the full coordinated approach. |
-| `integrated-workflow` | You have an approved plan and want it carried out, reviewed and delivered. |
+| Your assistant's Forge entry (`claude-forge`, `codex-forge`, `cursor-forge`, `devin-forge`, `agy-forge` or `universal-forge`) | Optional: you want to go straight to engineering work. Use `agy-forge` in Antigravity CLI. |
 
 A fourth skill, `project-readiness`, runs by itself at the start of every task. You
 can also call it directly: `/rogemar-agent-toolkit:project-readiness` in Claude,
@@ -50,9 +77,9 @@ python3 scripts/toolkit.py install --harness codex --profile core --pack enginee
 python3 scripts/toolkit.py install --harness codex --profile core --pack engineering --pack design --target project --project-root /path/to/project
 ```
 
-Leave out both `--pack` options to install only the seven core skills. The Forge
-entries and `integrated-workflow` come with the engineering pack, so a core-only
-install has `create-plan` but not the other two entry points.
+Leave out both `--pack` options to install only the fourteen core skills. The Forge
+entries and `integrated-workflow` come with the engineering pack, so on a core-only
+install you plan with `create-plan` and follow the approved plan directly.
 
 **Updating.** Fetch and check out the newer revision, then preview and run:
 
@@ -119,19 +146,20 @@ The agent reads the code, may ask a few focused questions, and returns one plan 
 the outcome and the checks that will prove it. **You approve the plan**, or ask for
 changes. This is your main decision point.
 
-**2. Start the work and choose how far it goes.**
+**2. Copy the start prompt** that the plan ends with, and paste it into your
+assistant.
 
 ```text
-/rogemar-agent-toolkit:integrated-workflow Implement the approved plan at
-docs/plans/show-password.md.
+Use $integrated-workflow to implement the approved plan at docs/plans/show-password.md.
 Harness: Claude
-Delivery to main: BRANCH + PR, STOP BEFORE MERGE
+Delivery to main: BRANCH + PR + MERGE AUTHORIZED
 ```
 
-Invoking `integrated-workflow` to carry out approved work normally lets the agent
-open a pull request and merge it once required checks pass. Adding `STOP BEFORE
-MERGE` keeps the final merge in your hands. Other options are `LOCAL ONLY` (nothing
-leaves your computer) and `BRANCH + PR + MERGE AUTHORIZED`.
+Using `integrated-workflow` to carry out approved work lets the agent open a pull
+request and merge it once every required check passes. That is the
+`BRANCH + PR + MERGE AUTHORIZED` option in the start prompt's delivery line.
+`BRANCH + PR, STOP BEFORE MERGE` keeps the final merge in your hands, and
+`LOCAL ONLY` keeps everything on your computer.
 
 **3. Read the announcement.** At the start of the slice the agent says, in one
 line, what it will use and what it will not. For example:
@@ -178,9 +206,10 @@ final version. The receipt says which reviewer ran, for example
 defects are fixed and the rest are explained or deferred. Only then is the review
 recorded as used in the receipt, pointing at the review's own output.
 
-**7. Merge.** Because you said `STOP BEFORE MERGE`, you get a pull request ready to
-merge, with the receipt attached. Merging is not the same as deploying; deployment
-is a separate decision.
+**7. Merge.** Once every required check passes, the pull request is merged, with
+the receipt attached. If you kept `BRANCH + PR, STOP BEFORE MERGE`, you get a pull
+request ready to merge instead. Merging is not the same as deploying; deployment is a
+separate decision.
 
 ## Review without CodeRabbit
 
@@ -263,7 +292,7 @@ plugin folder and cannot filter. Use a selected archive or the managed installer
 
 - **Acceptance record**: the single record of what was done and proved for a task.
 - **Candidate**: the exact final version of the change being reviewed or merged.
-- **Entry skill**: one of the three skills you invoke yourself.
+- **Entry skill**: a skill you can call directly to start a task.
 - **Forge**: your assistant's engineering entry skill (`claude-forge` and so on).
 - **Fresh-context reviewer**: a reviewer, such as a separate agent or session, that
   did not build the change.

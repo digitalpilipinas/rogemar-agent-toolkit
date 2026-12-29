@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Goals"
+  short_description: "Define how project success is measured"
+  default_prompt: "Use $project-goals to propose measurable goals for my approval."

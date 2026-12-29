@@ -3,4 +3,4 @@ interface:
   short_description: "Codex engineering: no comments"
   default_prompt: "Use $forge-no-comments for the requested task."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

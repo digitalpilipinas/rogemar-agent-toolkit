@@ -1,7 +1,7 @@
 # Focused mapping update: evidence and limitations
 
 2026-09-13. The original 28-run dataset and v3/v4 results remain unchanged.
-[All 225 current decisions](role-evidence.json) join playbook purpose and authority
+[Retained decisions](role-evidence.json) join playbook purpose and authority
 with exact evidence, prior choices, alternatives, limitations and usage.
 [Current table](role-mapping.md) is the installed policy, not a claimed universal
 ranking. Default and all four parent targets, aliases and saved preferences remain.
@@ -10,7 +10,7 @@ ranking. Default and all four parent targets, aliases and saved preferences rema
 
 | Assignment | Peak / Balanced | Lean | Economy | Basis |
 | --- | --- | --- | --- | --- |
-| Ordinary Goal Scout | Luna/medium | Luna/medium | Luna/medium | Two fresh source-tracing receipts passed; no demonstrated need for a frontier Scout. |
+| Ordinary Scout | Luna/medium | Luna/medium | Luna/medium | Two fresh source-tracing receipts passed; no demonstrated need for a frontier Scout. |
 | UI designer, bounded UX flow, interaction | Sol/high | Terra/xhigh, provisional | Luna/medium, provisional | Sol/high passed both real UI artifacts and independent review; both Terra UI pairs failed one repetition. |
 | Bounded performance assignment | Terra/medium | Terra/medium | Luna/medium, provisional | Both performance focuses and separate SQLite exercises passed. Actual measured optimization remains required. |
 | Swarm / Arena participant | Actual task role | Actual task role | Actual task role | Fan-out is an arrangement, not a blanket expensive worker model. |
@@ -101,5 +101,4 @@ Two separate post-update Scout probes verified Luna/medium native profiles. The
 first explorer preset added unsolicited fix advice; the corrected unpinned default
 assignment returned only source evidence, matching the type used in the successful
 paired trials. Read-only scope is instructional, not a claim of tool sandboxing.
-The native GoalBuddy Scout/Low and Judge/High bindings remain unchanged. These
-probes are routing/handoff evidence, not extra qualification repetitions.
+These probes tested the handoff and did not count toward qualification.
