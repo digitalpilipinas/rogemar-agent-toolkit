@@ -24,7 +24,7 @@ than claiming a complete five-axis review.
    Derive expected results from requirements or an independent known-good example.
    For test-first work, alternate a meaningful failing behavior and its minimal
    implementation; avoid bulk tests for an imagined design. Use the approved
-   public boundary without requesting another approval for each test.
+   public boundary without requesting another approval for each test. Watch for mock drift: a boundary mock must not return, raise or write what the real dependency never would. Take its behavior from a recorded response, the dependency's docs or types, or a contract test.
 3. Exercise applicable counterexamples. For sensitive or stateful changes,
    consider malformed, unauthorized, legacy, duplicate, concurrent, private,
    disabled, offline, retry, and rollback inputs. Select the cases that can

@@ -19,9 +19,9 @@ PR #34 (`ee30ab4`) and is rebased onto `main` once #34 merges. No new provider,
 deployment or installation authority. Release tagging stays a separate owner
 decision.
 
-Source: the EVERSO proposal (2026-10-30, toolkit 1.2.2) and its three audits,
+Source: the pilot project proposal (2026-10-30, toolkit 1.2.2) and its three audits,
 held outside this repository. Its lessons L1–L11 are summarized below; the
-EVERSO-specific capability map and audits stay in that project.
+pilot-project-specific capability map and audits stay in that project.
 
 ## Outcome
 
@@ -42,7 +42,7 @@ policy format, or writes policy, pins or ignore rules without owner authority.
   script when both are installed. Its description triggers on
   starting or resuming work in a repository, which every harness surfaces to
   the model; a paragraph inside another skill is only read if an agent follows
-  the link, which is how EVERSO's reviews were skipped. The skill is not a
+  the link, which is how the pilot project's reviews were skipped. The skill is not a
   dispatcher: `workflow-orchestrator` still selects and dispatches.
   `scripts/toolkit.py doctor` is not shipped to installed skills, so it cannot
   host the probe (verified 2026-10-30 against `~/.claude/skills` and the
@@ -128,12 +128,12 @@ Workflow.
 - Test: fail when a SKILL.md or reference names a repository path prefix that
   no skill declares.
 
-- Catalog fixes found by the EVERSO audit: reconcile the argent saved-path
+- Catalog fixes found by the pilot project audit: reconcile the argent saved-path
   skill names (`argent-create-e2e` / `argent-qa-e2e` in argent's own rule
   versus `argent-create-flow` / `argent-qa-flows` in routing) against the
   pinned upstream; route the installed folders that have no routing entry, or
   record why they stay unrouted (resolved: the remaining folders are installed
-  outside the toolkit, such as GoalBuddy's `goal-prep` and the `instabox`
+  outside the toolkit, such as the `instabox`
   skills, so readiness lists them as unmanaged rather than routing them); add `Appllama/appllama-skills` at `dd5caae`
   to `catalog/imported-sources.json` so drift tracking covers it.
 
@@ -160,7 +160,7 @@ includes Appllama.
   (`claude-forge`, `codex-forge`, `cursor-forge`, `devin-forge`,
   `universal-forge`) and `integrated-workflow`, plus the same step in
   `workflow-orchestrator/references/task-handoff-discovery.md`, which every
-  entry reaches. Second-hop links alone are what EVERSO skipped.
+  entry reaches. Second-hop links alone are what the pilot project skipped.
 - Situation map: readiness generates a one-page "situation → skills" view from
   the routing index and the project's detected tags, refreshed when installed
   skills change, with no live connection state. The slice-start announcement
@@ -276,17 +276,17 @@ supported or unsupported.
 
 ### 9. Compliance measurement (release acceptance)
 
-- Replay one EVERSO-like task per harness (Claude, Codex, Cursor) with the
+- Replay one pilot-like task per harness (Claude, Codex, Cursor) with the
   existing Eval playbook, before and after slices 3, 4 and 8, and count routed
   methods recorded as used versus silently skipped. Receipts then give an
   ongoing record. No new tooling.
-- Pilot one real EVERSO slice before tagging 1.3.0.
+- Pilot one real pilot project slice before tagging 1.3.0.
 
 Acceptance: a recorded before/after comparison per harness; release notes
 state measured results, not assumed ones.
 
 Status: the protocol is in `docs/quality/method-compliance-protocol.md`. The runs
-need installed builds in real Claude, Codex and Cursor sessions and one EVERSO pilot
+need installed builds in real Claude, Codex and Cursor sessions and one pilot project pilot
 slice, so they follow the push and precede the 1.3.0 tag.
 
 ### Not added (already covered)
@@ -304,7 +304,7 @@ tagged separately.
 ## Separate tasks
 
 - Installed-plugin overlap audit (read-only): classify each installed plugin
-  as adapt-a-method, reference-only or skip, reusing the EVERSO first pass.
+  as adapt-a-method, reference-only or skip, reusing the pilot project first pass.
 - Local Claude install reconciliation, after slice 5's conversion command:
   back up `~/.claude/skills` toolkit copies, convert to external-only, keep
   third-party skills and every other harness untouched. Needs the owner's

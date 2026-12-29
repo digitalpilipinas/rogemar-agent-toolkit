@@ -1,9 +1,11 @@
 ---
 name: research-synthesizer
-description: Use when the user asks for deep research, competitive analysis, current facts, cited summaries, decision memos, source extraction, or a multi-source answer that should separate evidence from inference and recommendations.
+description: Answer questions using only the given documents, files or messages and cite the evidence. Sources include repository docs, Notion, Drive or Slack content, internal notes, product specs, manuals and local files. Also use for deep research, competitive analysis, current facts, cited summaries, decision memos, source extraction or multi-source answers that separate evidence from inference and recommendations. Not for project-fit build or adopt verdicts (empirical-research).
 ---
 
 # Research Synthesizer
+
+For questions about a fixed set of sources, even a single document, follow [the closed-source workflow](references/closed-sources.md).
 
 ## Workflow
 

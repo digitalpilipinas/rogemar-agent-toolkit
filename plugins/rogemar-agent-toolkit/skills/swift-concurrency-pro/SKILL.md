@@ -1,6 +1,6 @@
 ---
 name: swift-concurrency-pro
-description: Reviews Swift code for concurrency correctness, modern API usage, and common async/await pitfalls. Use when reading, writing, or reviewing Swift concurrency code.
+description: Review only. Reviews Swift code for concurrency correctness, modern API usage, and common async/await pitfalls. Use when reviewing Swift concurrency code; use swift-concurrency for implementation, migration, or diagnostics.
 license: MIT
 metadata:
   author: Paul Hudson

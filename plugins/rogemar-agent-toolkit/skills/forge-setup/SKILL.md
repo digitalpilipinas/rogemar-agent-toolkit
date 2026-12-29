@@ -1,9 +1,11 @@
 ---
 name: forge-setup
-description: Configure adaptive per-role Codex model preferences for Forge. Use when setting up Forge, switching Default, Peak, Balanced, Lean, or Economy modes, changing preferred worker models or reasoning hints, or checking routing readiness. Let a selected mode govern parent and worker profiles; verify actual runtime switches separately.
+description: Codex only. Configure adaptive per-role Codex model preferences for Forge. Use when setting up Codex Forge, switching Default, Peak, Balanced, Lean, or Economy modes, changing preferred worker models or reasoning hints, or checking routing readiness. Let a selected mode govern parent and worker profiles; verify actual runtime switches separately.
 license: MIT
 ---
-# Set up Forge model preferences
+# Codex Forge model preferences
+
+Codex only.
 
 Follow the installed orchestrator’s `references/forge-mode-status.md`: explicit
 request → task mode → saved preference. Inspection alone never changes settings
@@ -33,8 +35,8 @@ or requires an execution-mode choice. A saved mode does not switch the parent.
    requires an explicit task Default profile matching that parent.
 
 Read the router’s [runtime routing contract](../plan-model-router/references/runtime-routing.md)
-for fields, examples and validation. Setup does not change native GoalBuddy pins,
-global Codex defaults, permissions or integrations. Configuration checks and live
+for fields, examples and validation. Setup does not change global Codex defaults,
+permissions or integrations. Configuration checks and live
 worker verification are separate; promotion requires the recorded focused trials.
 
 Routine assignments, including implementation, may use qualified lower profiles.

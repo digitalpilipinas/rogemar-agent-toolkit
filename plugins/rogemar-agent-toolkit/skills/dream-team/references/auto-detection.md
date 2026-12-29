@@ -13,8 +13,8 @@ most reasonable assumption or ask one focused question.
 
 2. **Research and validation**
    - Use the research persona as a translator of evidence.
-   - Use `research-synthesizer` or `knowledge-base-answering` according to the
-     source boundary and freshness requirement.
+   - Use `research-synthesizer` and check how current the evidence must be.
+     For a fixed set of sources, use the [closed-source workflow](../../research-synthesizer/references/closed-sources.md).
 
 3. **UX, interaction, and visual design**
    - Use the design or flow personas as optional explanations.

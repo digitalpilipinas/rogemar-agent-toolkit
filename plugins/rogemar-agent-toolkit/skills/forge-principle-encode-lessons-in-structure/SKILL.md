@@ -26,10 +26,11 @@ or a full repository audit on each correction. Stop when the concrete class is c
 A recurring mistake is not the only trigger. When review, a test or a user
 finds a defect, ask whether a rule could have caught it: a lint rule, a type, a
 file-name convention or a build check. If the project already has the tool and
-the rule is small, add it with the fix, on the first finding. An agent writes
-such a rule cheaply, and it stops the whole class, not just this instance. Show
+the rule is small, add it with the fix, on the first finding. Show
 the rule failing on the original defect and passing on the fix. Skip it when
 the check needs judgment, has false positives the project would suppress, or
 needs a new tool; record the finding instead. Related methods:
 [context in file paths](../engineering-playbooks/references/principles/encode-context-in-paths.md) and
 [budgets in the build](../engineering-playbooks/references/principles/enforce-budgets-in-the-build.md).
+
+Full text: [principle](../engineering-playbooks/references/principles/encode-lessons-in-structure.md).

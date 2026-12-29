@@ -21,7 +21,7 @@ The orchestrator schedules within actual concurrency limits and the router-quali
 
 ## C. Cross-judge
 
-After candidate outputs are complete, request one read-only judge from `arena-cross-judge-pool` when useful. Prefer an independently framed critique; another model from the active router is optional and must be available below the ceiling. Blind labels rather than claiming model-family diversity that the runtime cannot provide. The judge evaluates the declared criteria and recommends a base with evidence while the parent reads all candidates.
+After candidate outputs are complete, request one read-only judge from `arena-cross-judge-pool` when useful. Prefer an independently framed critique; another model from the active router is optional and must be available below the ceiling. Prefer a judge from another vendor than the parent's; if none is available or allowed, or the parent's model is unknown, say the vendor check did not run. Blind labels rather than claiming model-family diversity that the runtime cannot provide. The judge evaluates the declared criteria and recommends a base with evidence while the parent reads all candidates.
 
 ## D. Pick a base
 

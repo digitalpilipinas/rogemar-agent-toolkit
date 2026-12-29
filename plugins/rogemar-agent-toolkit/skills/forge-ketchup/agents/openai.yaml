@@ -1,0 +1,6 @@
+interface:
+  display_name: "forge-ketchup"
+  short_description: "Catch up when work pauses or a decision needs you"
+  default_prompt: "Use $forge-ketchup to tell me what changed and what needs my decision when work pauses."
+policy:
+  allow_implicit_invocation: true

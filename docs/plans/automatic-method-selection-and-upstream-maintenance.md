@@ -148,8 +148,7 @@ All skill paths above are relative to
    conditional runtime integrations, or reference-only sources. Required skill
    files need a usable pinned installation recipe; a URL alone is insufficient.
    Keep unverified redistribution rights and provider-owned caches external.
-   Repair stale source identities and counts, including the GoalBuddy redirect
-   and Argent family-count prose. Generate inventories where practical.
+   Repair stale source identities and counts, including Argent family-count prose. Generate inventories where practical.
 4. Add a small read-only comparison helper to the existing maintainer workflow:
    report pinned versus observed revisions, affected paths and comparison
    failures for selected declared sources. It must never install, repin, log in,

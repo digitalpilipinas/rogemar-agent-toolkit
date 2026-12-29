@@ -3,6 +3,23 @@
 All notable changes to the toolkit are documented here. Versions follow
 Semantic Versioning.
 
+## 1.5.0 — One way in, owner decisions, three-family build (2026-12-29)
+
+- One clear way in: `create-plan` now ends every approved plan with a ready-to-copy start prompt for `integrated-workflow`: the plan, the harness, and a `Delivery to main` line listing every option in brackets (`LOCAL ONLY`, `DIRECT COMMIT AUTHORIZED`, `BRANCH + PR, STOP BEFORE MERGE`, `BRANCH + PR + MERGE AUTHORIZED`). The owner keeps one before pasting; a line pasted with more than one option makes the agent ask first. Skills are never listed: `integrated-workflow` picks the Forge and skills per step.
+- New core skills (core is now 14):
+  - `ask-the-owner`: one owner decision at a time, recommendation first; checks the project's principles and goals before asking.
+  - `decision-follow-through`: keeps later work in line with each decision and removes what it replaced.
+  - `design-principles` and `project-goals`: the project's durable rules and success measures, written with the owner and changed only with the owner's approval (inspired by Lauren Tan's description of her skills; written independently).
+  - `empirical-research`: answers "should we build, adopt or change this?" against those principles and goals with the cheapest check that could rule it out, then adopt, adapt, reject or ask the owner once (adapted from Dan McAteer's MIT-licensed skill, notice kept).
+  - `forge-ketchup` (status catch-ups, including decisions waiting for the owner at the end of a batch) and `forge-reframe` (plain-language restatement) join core.
+- New engineering-pack skills: `agy-forge` (Antigravity's own Forge entry), `run-agent-lanes` (several agents at once, with writer isolation) and `product-design` (one design skill for screens, from brief to checked build).
+- Upstream syncs: PStack and Matt Pocock method updates across the playbooks and principles; new `worker-rules.md` for worker briefs; watch-pr approval and repository matching fixes; worktree audit `-b`/`--base` aliases; dependency maps updated for CodeRabbit (`coderabbit-review`, `coderabbit-autofix`), Argent (six skills), Ponytail and Expo; diagram-design reviewed at 2.6.292. Two upstream changes that loosened protections were kept tight: Ponytail review tools report complexity evidence only, and CodeRabbit autofix still needs approval per change.
+- Removed: `sora` (discontinued), `deliver-approved-programme` and `fsearch` (its guide lives on in `agent-map/references/fsearch.md`). GoalBuddy pieces moved to a backup, nothing deleted.
+- Lessons into structure: one owner per moment (`docs/MOMENTS.md`, enforced by a test); new automatic checks fail when an automatically started skill calls an explicit-only skill, or when a package is missing a file the tree requires; the routing generator rejects a vendored name that would overwrite a reference.
+- Forge skills that start on their own now point to the shared principle files instead of calling the explicit-only `forge-principle-*` skills; the 24,000-byte size check now covers every core skill.
+- README and guides: "What's new" box, a three-step "Where to start", the standard start prompt with every delivery option explained, two new pictures ("How to use it" and "Decides on your behalf"), counts and names aligned with the catalog, and the showcase site updated to match.
+- Review: every change was reviewed by a different model family than the one that built it (Claude, Codex, Antigravity), and the combined candidate had one final full review by two families.
+
 ## 1.4.0 — Lessons as rules, regression evals (2026-11-02)
 
 - Encode lessons on the first finding: `encode-lessons-in-structure` now also applies when review, a test or a user finds a defect that a small lint rule, type, file-name convention or build check could have caught. Add the rule with the fix when the project's existing tools support it, and show it failing on the original defect. Integrated Workflow's remediation step asks that question for each fixed defect.
@@ -18,7 +35,7 @@ Semantic Versioning.
 
 ## 1.3.0 — Project readiness, method receipts and per-harness packaging (2026-10-30)
 
-Tagged after release; the method-compliance runs and the EVERSO pilot now serve as post-release acceptance.
+Tagged after release; the method-compliance runs and the pilot project now serve as post-release acceptance.
 
 - Make the review gate provider-neutral: substantive work needs one independent full review through the project's review route — local CodeRabbit when installed, otherwise a fresh-context `code-review-and-quality` review or another tool the project uses. `project-readiness` reports the route (or reads `review_route` from the readiness record). Cloud PR reviews (GitHub CodeRabbit, Codex) are used where configured, not required; the completion barrier waits only for the cloud reviewers a project configures. Skipping review still blocks acceptance.
 - Tidy the CHANGELOG: fold the formerly loose "unreleased" sections into the releases that shipped them (1.1.0, and Devin Forge in 1.2.0), using commit ancestry; no content removed.

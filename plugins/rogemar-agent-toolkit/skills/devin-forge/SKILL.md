@@ -61,7 +61,9 @@ worker receipts.
   `lite`, `normal`, `fast`, `fusion`, `ultra` — subject to what the org's picker
   allows. Pass the request in the call; the accepted `devin_mode` is visible on
   the child's details but the underlying model stays `effective model
-  unverified`.
+  unverified`. If the requested child mode is unavailable or refused, follow
+  the [helper fallback](../workflow-orchestrator/references/forge-mode-status.md#helper-fallback).
+  Omit `devin_mode` for the default and report the requested mode as X.
 - **Results**: request `structured_output` for receipts; set
   `notify_on_response=true` and read output via `devin_session_interact` —
   never poll or message "status?" to children.
@@ -149,9 +151,9 @@ ceilings below.
 | Role group | Roles | Peak | Balanced | Lean | Sprint |
 | --- | --- | --- | --- | --- | --- |
 | Parent-owned (never a worker) | parent-coordinator, workflow-coordinator, integration-owner | desired parent: fusion | desired parent: normal | desired parent: swe-2-high | unchanged |
-| Judgment workers (independent-context reviews, judges, synthesis, design) | correctness-reviewer, scope-reviewer, acceptance-auditor, goal-judge, interrogate-reviewers, how-critics, reflect-judgment, judgment-and-prose, why-synthesizer, how-explainer, bug-triager, architect-runners, arena-cross-judge-pool, design-system-reviewer, visual-reviewer, ux-flow-designer, ui-designer, interaction-designer, accessibility-reviewer | swe-2-max | swe-2-high | parent-owned (escalate to swe-2-high only when independence is the point) | parent-owned |
+| Judgment workers (independent-context reviews, judges, synthesis, design) | correctness-reviewer, scope-reviewer, acceptance-auditor, interrogate-reviewers, how-critics, reflect-judgment, judgment-and-prose, why-synthesizer, how-explainer, bug-triager, architect-runners, arena-cross-judge-pool, design-system-reviewer, visual-reviewer, ux-flow-designer, ui-designer, interaction-designer, accessibility-reviewer | swe-2-max | swe-2-high | parent-owned (escalate to swe-2-high only when independence is the point) | parent-owned |
 | Implementation workers (bounded writes/verification) | feature, refactoring, bug-fix, perf-issue, hillclimb, hardest-tasks, how-explorer, why-investigators, validation-runner, qa-runner, simulator-qa, emulator-qa, browser-qa, physical-device-qa | swe-2-high (routine) → swe-2-max (hardest slices) | swe-2-medium (routine) → swe-2-high (harder slices) | lite | lite |
-| Clerical / monitoring (support receipts, no judgment claims) | findings-consolidator, reflect-synthesizer, reflect-tooling, reflect-divergent, status-monitor, learning-curator, goal-scout | lite | lite | lite | lite |
+| Clerical / monitoring (support receipts, no judgment claims) | findings-consolidator, reflect-synthesizer, reflect-tooling, reflect-divergent, status-monitor, learning-curator | lite | lite | lite | lite |
 | Task-fit participants | swarm-workers, arena-runners | resolve each participant's actual function into the rows above | | | |
 
 Rules of application:

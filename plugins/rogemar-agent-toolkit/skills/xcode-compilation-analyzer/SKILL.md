@@ -1,6 +1,7 @@
 ---
 name: xcode-compilation-analyzer
-description: Analyze Swift and mixed-language compile hotspots using build timing summaries and Swift frontend diagnostics, then produce a recommend-first source-level optimization plan. Use when a developer reports slow compilation, type-checking warnings, expensive clean-build compile phases, long CompileSwiftSources tasks, warn-long-function-bodies output, or wants to speed up Swift type checking.
+description: Explicit-only specialist entered via xcode-build-orchestrator (or direct request). Analyze Swift and mixed-language compile hotspots using build timing summaries and Swift frontend diagnostics, then produce a recommend-first source-level optimization plan.
+disable-model-invocation: true
 ---
 
 ## Toolkit integration
@@ -16,7 +17,7 @@ claims each require their own observed evidence. Missing prerequisites remain bl
 
 # Xcode Compilation Analyzer
 
-Use this skill when compile time, not just general project configuration, looks like the bottleneck.
+Explicit-only specialist entered via [`xcode-build-orchestrator`](../xcode-build-orchestrator/SKILL.md) (or direct request). Use this skill when compile time, not just general project configuration, looks like the bottleneck.
 
 ## Core Rules
 
@@ -46,7 +47,7 @@ Use this skill when compile time, not just general project configuration, looks 
 
 1. Identify whether the main issue is broad compilation volume or a few extreme hotspots.
 2. Parse timing-summary categories and rank the biggest compile contributors.
-3. Run the diagnostics script to surface type-checking hotspots:
+3. Use the supplied log and source first. Run the diagnostics script only if more evidence is needed and a build is authorized. Example command to surface type-checking hotspots:
    ```bash
    python3 scripts/diagnose_compilation.py \
      --project App.xcodeproj \

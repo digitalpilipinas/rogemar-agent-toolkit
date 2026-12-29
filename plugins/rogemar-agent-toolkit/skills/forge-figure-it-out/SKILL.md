@@ -23,7 +23,7 @@ Reuse the accepted plan, task IDs and evidence record. Read applicable Forge pri
 
 Ground first, then commit. Don't start the run until you can state:
 
-- The definition of done as a falsifiable predicate (the **prove-it-works** principle skill). "Done well" has to be checkable.
+- The definition of done as a falsifiable predicate (the [prove-it-works](../engineering-playbooks/references/principles/prove-it-works.md) principle). "Done well" has to be checkable.
 - Scope, quantified: rough units and effort, plus the blockers grounding surfaced. Raise them before spending hours, not after fifty doomed commits.
 - The rigor level, biased high. One-way doors and high blast radius get more; reversible low-stakes steps get less. Rigor is gates and artifacts, not "try harder".
 
@@ -31,11 +31,11 @@ Present the framing and tradeoffs before committing to a long run. Continue alre
 
 ## Phase B: Design the workflow
 
-Decompose into atomic, independently-landable units. Sequence riskiest-unknown-first so option value stays high. Scaffold and verification come before features (the **foundational-thinking** principle skill).
+Decompose into atomic, independently-landable units. Sequence riskiest-unknown-first so option value stays high. Scaffold and verification come before features (the [foundational-thinking](../engineering-playbooks/references/principles/foundational-thinking.md) principle).
 
 - Choose the decisive existing check and capture a relevant baseline before changing behavior. Build a small verification harness only when existing checks cannot establish the outcome.
-- For one-way-door design decisions, ask the orchestrator to select **forge-architect** skill (it runs **forge-arena**) with diverse, isolated, opinionated candidates and an independent read-only judge requested through the orchestrator under the active routing policy, preserving explicit user and host limits. Skip it for mechanical work whose shape is already concrete. A second arena over a settled design is over-engineering (the **laziness-protocol** principle skill).
-- Decide what fans out. Parallelize only across genuine seams, and isolate concurrent writers in separate worktrees with disjoint ownership; branches in one working directory do not isolate writes (the **separate-before-serializing-shared-state** principle skill). Don't over-fan.
+- For one-way-door design decisions, ask the orchestrator to select **forge-architect** skill (it runs **forge-arena**) with diverse, isolated, opinionated candidates and an independent read-only judge requested through the orchestrator under the active routing policy, preserving explicit user and host limits. Skip it for mechanical work whose shape is already concrete. A second arena over a settled design is over-engineering (the [laziness-protocol](../engineering-playbooks/references/principles/laziness-protocol.md) principle).
+- Decide what fans out. Parallelize only across genuine seams, and isolate concurrent writers in separate worktrees with disjoint ownership; branches in one working directory do not isolate writes (the [separate-before-serializing-shared-state](../engineering-playbooks/references/principles/separate-before-serializing-shared-state.md) principle). Don't over-fan.
 - Write the designed phase list down. That list is what the human reviews.
 
 Then execute those steps through the existing accepted plan and task IDs. Apply the Phase C loop discipline and record material decisions and evidence as they occur. Do not create a second phase list or require a new row for every routine action.
@@ -43,7 +43,7 @@ Then execute those steps through the existing accepted plan and task IDs. Apply 
 ## Phase C: Run the loop
 
 Each unit is an experiment: state the hypothesis, make the smallest change, measure against the predicate on the real artifact, keep it if it advanced, revert it if it didn't.
-Apply the **sequence-verifiable-units** principle skill, verifying each unit before starting the next instead of batching checks at the end.
+Apply the [sequence-verifiable-units](../engineering-playbooks/references/principles/sequence-verifiable-units.md) principle, verifying each unit before starting the next instead of batching checks at the end.
 
 - Verify by inspecting the artifact, never a self-report. When something passes too easily, suspect the observation method before the system. A blank screenshot passes a lazy gate.
 - Inspect delegated artifacts yourself. Request independent review only when the accepted contract or material risk warrants it; reuse the existing review owner. If a worker games the gate, reset and harden the contract. If the gate itself is wrong, fix the gate in its own change rather than routing around it.
@@ -55,6 +55,6 @@ Log the run via the **forge-show-me-your-work** skill, the existing authoritativ
 
 ## Phase E: Verify and hand back
 
-Check the whole against the Phase A predicate on the real product, not just the harness. Encode any recurring correction as a gate, a lint rule, a check, or a script, so the win can't silently regress (the **encode-lessons-in-structure** principle skill).
+Check the whole against the Phase A predicate on the real product, not just the harness. Encode any recurring correction as a gate, a lint rule, a check, or a script, so the win can't silently regress (the [encode-lessons-in-structure](../engineering-playbooks/references/principles/encode-lessons-in-structure.md) principle).
 
 **Reply:** the playbook you designed, the rigor level and why, the decision-trail path, what's verified against the predicate, and what's still open.

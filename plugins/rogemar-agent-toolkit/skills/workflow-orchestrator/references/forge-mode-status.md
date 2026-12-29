@@ -1,7 +1,8 @@
 # Forge mode selection and status
 
-Apply this contract at Codex, Cursor, Claude and Universal Forge entry, resume and new
-worker dispatch. The existing orchestrator owns it; do not create a new agent,
+Apply this contract at Codex, Cursor, Claude, Antigravity, Devin and Universal Forge
+entry, resume and new worker dispatch. The existing orchestrator owns it.
+Do not create a new agent,
 configuration service or background process. Native routers retain their model
 catalogues, limits and tool controls.
 
@@ -93,6 +94,25 @@ continue with the unverified current parent before mode-dependent execution.
 Inspection-only setup, routing diagnostics, and skill maintenance do not require
 this execution question. Do not persist a fallback preference unless requested.
 
+## Helper fallback
+
+If a requested helper model is unavailable or refused, never pass that model
+again this session, even for another role. This includes tools that cannot
+accept the override. Record the unavailable ID in the session handoff.
+
+Check the native default against explicit owner limits, including reserved
+models, and required native pins. If allowed, omit the model override and
+run the helper on the native default. On success, report
+`model X unavailable, used default` in both the reply and receipt, replacing
+X with the requested ID. Never claim the requested model ran.
+
+If the default would break a limit, a required restriction cannot be checked,
+or the fallback fails, keep ordinary work with the main agent. Name the
+unavailable model and explain why the main agent kept the work in both the
+reply and receipt. Report any unmet independence requirement even when the
+default ran. This rule never grants permission to launch a helper or switch
+the parent.
+
 ## Show role, model, effort and mode
 
 At initial entry and resume, show one compact coordinator label, for example:
@@ -145,7 +165,7 @@ are the stricter mode target and actual-parent limits. A higher actual parent
 cannot expand a preset. Default remains exact and needs an explicitly matching
 task `default_profile` if the owner chooses a different parent.
 
-Carry `goalbuddy_required`, explicit limits, and any qualified exception evidence
+Carry explicit limits and any qualified exception evidence
 in the existing handoff. Do not treat a mode label as proof of native contracts,
 a parent switch, tested coordination quality or an increase in available quota.
 

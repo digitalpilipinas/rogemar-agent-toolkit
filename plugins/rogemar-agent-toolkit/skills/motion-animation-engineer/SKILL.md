@@ -26,16 +26,19 @@ For motion purpose, staging or interrupted transitions, read
 
 1. Identify the motion job: orient, confirm, reveal, dismiss, reorder, navigate,
    celebrate, recover, or explain state change.
-2. Inspect the existing stack before choosing an approach: CSS/Web Animations,
+2. Before animating a real-world or physical activity, study how the real
+   movement works (phases, weight, timing, and pauses) before choosing curves or
+   keyframes.
+3. Inspect the existing stack before choosing an approach: CSS/Web Animations,
    Framer Motion, GSAP, React View Transitions, React Native Reanimated,
    gesture-handler, native transitions, or platform haptics.
-3. Define entry, active, exit, interruption, cancellation, loading, error, and
+4. Define entry, active, exit, interruption, cancellation, loading, error, and
    reduced-motion behavior.
-4. Keep animation compositor-friendly where possible: transform and opacity
+5. Keep animation compositor-friendly where possible: transform and opacity
    first; avoid layout thrash, expensive shadows, and repeated measurement.
-5. Match motion scale to the interface. Operational tools should use restrained
+6. Match motion scale to the interface. Operational tools should use restrained
    motion; games, creative tools, and celebratory states can use richer motion.
-6. Verify motion with real interaction, slow/failure states when relevant, and
+7. Verify motion with real interaction, slow/failure states when relevant, and
    a small-screen pass. Capture screenshots or recordings when visual evidence
    matters.
 

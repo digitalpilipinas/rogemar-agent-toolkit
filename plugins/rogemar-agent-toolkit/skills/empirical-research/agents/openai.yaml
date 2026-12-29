@@ -1,0 +1,4 @@
+interface:
+  display_name: "Empirical Research"
+  short_description: "Test a should-we question with evidence"
+  default_prompt: "Use $empirical-research to decide whether we should adopt this."

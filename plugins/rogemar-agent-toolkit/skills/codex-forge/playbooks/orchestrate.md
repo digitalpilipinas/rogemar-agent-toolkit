@@ -20,7 +20,7 @@ Every assignment names goal, owner, allowed files or symbols, exclusions, accept
 
 ## Optional local store
 
-Use an existing approved plan or GoalBuddy state as the source of truth. `scripts/orch/orch.ts` is an opt-in local evidence store: units, agent pointers, reports, frontier and head-keyed verdict ledger. It never dispatches, wakes, grants authority or marks programme tasks complete. Do not initialize a second board for routine work. If its scope, task ID, head or state disagrees with the authoritative plan, stop dependent dispatch, reconcile the difference and record the disposition. Never overwrite the authoritative record with stale store state.
+Use the approved plan as the source of truth. `scripts/orch/orch.ts` is an opt-in local evidence store: units, agent pointers, reports, frontier and head-keyed verdict ledger. It never dispatches, wakes, grants authority or marks programme tasks complete. Do not initialize a second board for routine work. If its scope, task ID, head or state disagrees with the authoritative plan, stop dependent dispatch, reconcile the difference and record the disposition. Never overwrite the authoritative record with stale store state.
 
 When needed, run `orch --help`, initialize an explicit private store location, and capture only task evidence. Commands must not silently install dependencies. Frontier discovery uses verified Git/GitHub branch and PR relationships; ambiguous topology is blocked, never guessed from PR number. Explicit pins are assertions checked against discovered order.
 

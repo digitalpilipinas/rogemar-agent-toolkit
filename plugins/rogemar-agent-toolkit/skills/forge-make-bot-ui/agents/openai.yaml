@@ -3,4 +3,4 @@ interface:
   short_description: "Codex engineering: make bot ui"
   default_prompt: "Use $forge-make-bot-ui for the requested task."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

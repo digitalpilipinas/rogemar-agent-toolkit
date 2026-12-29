@@ -42,6 +42,9 @@ is the only route to local merge evidence (`integrated-workflow`'s
 execution loop, "Hosted CI unavailable"). Offer an opt-in Git `pre-push` hook that
 runs its fast subset, with the owner's consent; a hook runs where an instruction
 line gets skipped. Neither changes the plan id or status.
+Before relying on local CI evidence, verify that hosted CI calls the same
+command and that it distinguishes failed checks from checks that could not
+run, ideally with different exit codes.
 
 The readiness record may also declare `locations` that override a footprint's default
 path, such as an agent-map output folder outside the repository. Declared locations

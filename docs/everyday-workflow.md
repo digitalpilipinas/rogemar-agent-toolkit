@@ -1,20 +1,22 @@
 # Everyday workflow
 
-Plan once. Use one execution entry. Let the existing Integrated Workflow owner select
-supporting methods and manage the recorded delivery boundary. You do not need to
-memorize the skill catalog or invoke a separate agent for each discipline.
+`integrated-workflow` is the default entry for any task. It uses a light path for
+small corrections and asks for plan approval before substantive work.
+How to use it: plan with `create-plan`, copy the start prompt the plan ends with,
+and paste it into any assistant.
 
-## The two-entry path
+## Planning and execution
 
-**Planning:** use `create-plan` for a new substantive change. Describe the result,
+For planning alone, use `create-plan`. Describe the result,
 constraints and important checks. It reads the repository, resolves meaningful
 uncertainty and returns one proportionate plan. For an obvious safe correction,
 formal planning is optional unless requested or required by the project.
 
-**Execution:** invoke Integrated Workflow with the approved plan, or invoke the
-appropriate Forge entry and explicitly ask it to follow Integrated Workflow. State
-the delivery route once. The existing single orchestrator then selects useful
-supporting methods and qualified native tools without restarting the plan.
+To start work, paste the start prompt into your assistant. `integrated-workflow`
+picks that assistant's Forge (`claude-forge`, `codex-forge`, `cursor-forge`,
+`devin-forge`, `agy-forge`, or `universal-forge` elsewhere) and the supporting
+skills, without restarting the plan. It comes with the engineering pack; on a
+core-only install, follow the approved plan directly.
 
 Codex's example syntax is `$skill-name`. Cursor and other harnesses use their actual
 picker/command syntax or natural language; this document does not install slash
@@ -27,22 +29,19 @@ Do not implement yet.
 ```
 
 ```text
-$integrated-workflow Implement the approved plan at docs/plans/current-change.md.
-Harness: Codex
-Use codex-forge for execution.
-Delivery to main: BRANCH + PR, STOP BEFORE MERGE
-Continue through the authorized boundary without reconfirming routine actions.
+Use $integrated-workflow to implement the approved plan at docs/plans/current-change.md.
+Harness: <name, or infer>
+Delivery to main: [LOCAL ONLY | DIRECT COMMIT AUTHORIZED | BRANCH + PR, STOP BEFORE MERGE | BRANCH + PR + MERGE AUTHORIZED]
 ```
 
-For Cursor, name Cursor and cursor-forge. For another supported environment use
-universal-forge with its actual capabilities. When you prefer native `/poteto-mode`,
-preserve that externally managed PStack entry and reconcile its handoff with the
-existing owner; do not run native and portable coordinators in parallel.
+Keep one delivery option before pasting. With more than one left, it asks first.
+When you prefer native `/poteto-mode`, preserve that externally managed PStack
+entry and reconcile its handoff with the existing owner; do not run native and
+portable coordinators in parallel.
 
-For fully authorized repository delivery, replace the route with
-`BRANCH + PR + MERGE AUTHORIZED`. For local work, use `LOCAL ONLY`. Stricter task or
-repository rules always prevail. An implementation approval is not by itself a
-permission to deploy, change protection, spend on new providers, or publish releases.
+Stricter task or repository rules always prevail. An implementation approval is not
+by itself a permission to deploy, change protection, spend on new providers, or
+publish releases.
 
 ## What happens automatically
 
@@ -96,8 +95,8 @@ stay nonblocking except where a missing source fact is decisive to the task.
 
 `code-review-and-quality` owns general quality review. `code-review-tests` contributes
 testing/counterexample evidence to that same record. `/code-tests` is not assumed to
-be an installed alias. CodeRabbit's external `code-review` route is a separate
-provider; `/code-rabbit` is not assumed to be its command in every host.
+be an installed alias. CodeRabbit's external `coderabbit-review` route uses a separate
+provider. `/code-rabbit` is not assumed to be its command in every host.
 
 `agent-collaboration-terminal` keeps its existing Codex-managed execution route.
 Its file-backed coordination method also works in other harnesses with equivalent

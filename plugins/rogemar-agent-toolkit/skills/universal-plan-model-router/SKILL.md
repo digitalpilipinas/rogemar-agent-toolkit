@@ -71,14 +71,10 @@ and recommend a mode change rather than silently claiming success.
 
 ## Partial capabilities
 
-- Workers available, model selector absent: use native inheritance/defaults only
-  after confirming compatibility with the selected mode, native pins and explicit
-  limits. Label model selection uncontrolled. If compatibility cannot be
-  established, retain direct work and disclose the unmet routing constraint;
-  do not dispatch an excluded or unqualified profile.
-- Catalogue incomplete: use a confirmed supported profile or native default;
-  do not invent IDs. If an explicit restriction cannot be established, keep the
-  dependent assignment blocked while continuing independent allowed work.
+- If the requested model is unavailable or refused, including when the selector
+  is absent, follow the [helper fallback](../workflow-orchestrator/references/forge-mode-status.md#helper-fallback).
+  Return the permitted default without a model override. Label uncontrolled
+  selection and never invent IDs for an incomplete catalogue.
 - Workers absent: main executes sequentially. Required independent review stays
   unmet, not passed. Missing optional routing does not block all engineering.
 - Parent switch available: propose a justified change at a task boundary and

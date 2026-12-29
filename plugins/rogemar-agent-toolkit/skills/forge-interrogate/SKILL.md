@@ -11,13 +11,15 @@ Read [the shared Forge runtime](../workflow-orchestrator/references/forge-runtim
 
 ## 1. Determine scope and intent
 
-Use the user-specified files or diff. Otherwise verify the current branch and appropriate base before collecting recent work. Include enough caller and contract context to assess behavior. State one paragraph of intent from the request, plan, commits and PR evidence. Clarify only an ambiguity that would materially change the review.
+Use the user-specified files or diff. Otherwise verify the current branch and appropriate base before collecting recent work. Include enough caller and contract context to assess behavior. State one paragraph of intent from the request, plan, commits and PR evidence. Say in your own words what the user is trying to achieve and what problem they are solving, not a copy of the request. Clarify only an ambiguity that would materially change the review.
 
 ## 2. Prepare the common review contract
 
 Read `references/reviewer-prompt.md`, `references/rubric.md` and `references/code-quality-review.md`. Fill the same reviewer template with the intent, relevant source/diff, rubric and quality lens. Ask `workflow-orchestrator` for the smallest useful set of independent read-only reviewers using the `interrogate-reviewers` preference pool. Pools do not mandate one worker per entry. Reviewers receive scope, exclusions, evidence requirements and a stop condition; they do not dispatch descendants.
 
 For an unavailable or ceiling-constrained model, the router chooses an eligible profile or returns work to the parent. Do not exceed applicable mode, user or host limits (or parent ceilings without a mode), silently edit preferences or open a side PR to fix model names. Record requested and observed profiles separately; do not claim unobserved diversity.
+
+When the user asks for proof by run, also brief reviewers to prove each finding with a run against the real code (a failing test, repro script or command output), inside their read and write limits. Report only findings whose run you repeated; list the rest as dropped, with reasons.
 
 ## 3. Reconcile independent findings
 

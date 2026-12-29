@@ -6,11 +6,12 @@ A measured number is a claim about a system. Before you trust it, report it, or 
 
 **Pattern:**
 
+- **Write the decision before you run.** Name the result that would change it, and the noise floor. If the run-to-run spread is larger than the effect, stop and call it inconclusive.
 - **Ask "why not double?"** Name the resource or code path that bounds the result, such as a core, a lock, the disk, the network, or the load generator itself. Get it from a profile or from system counters taken during a run, then map it to source. A guess from reading the code is not a limiter.
 - **List what else the number could be measuring, and rule out each one with evidence.** The usual suspects are errors, skipped or cached work, an untuned side, noise, and a piece too small to matter end to end.
 - **Keep the evidence with the number.** Put the run count, the spread, and the limiter in the notes or a linked artifact, so a reader can check the claim.
 
-For a performance number, run the full procedure with the [benchmark-checklist](../benchmark-checklist.md) skill. For an eval result, ask the same of the trials: did every run do the task, does the gap hold across trials and models, and does the scenario matter.
+For a performance number, run the full procedure with the [benchmark checklist](../benchmark-checklist.md). For an eval result, ask the same of the trials: did every run do the task, does the gap hold across trials and models, and does the scenario matter.
 
 You skipped this when the evidence behind a number has no run count, no spread, or no named limiter, or when the time saved is larger than the time the changed piece took.
 

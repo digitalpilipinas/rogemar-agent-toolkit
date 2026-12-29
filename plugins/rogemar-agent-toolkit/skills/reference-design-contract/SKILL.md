@@ -30,6 +30,11 @@ prompt. Use one existing project contract where possible.
    user requested the OpenDesign three-file output. A preview is optional.
 6. Validate against [checklist.md](references/checklist.md) before handing off.
 
+When comparing built UI beside an approved drawing, check part by part rather
+than by eye alone: use the same colour space, inspect sampled colour values,
+name the code line and token or opacity behind each difference, and verify
+every component state and every theme the product supports.
+
 For unresolved reference decisions, read [reference-research.md](references/reference-research.md)
 only when relevant. These adapted Appllama methods need no subscription or MCP
 and use the existing task owner and evidence record.

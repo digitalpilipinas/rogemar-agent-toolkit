@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title id="t">How to use it</title>
+<desc id="d">Four steps. 1: plan with create-plan and approve the plan. 2: copy the start prompt it ends with, then keep one delivery option: local only, direct commit, branch and PR stopping before merge, or branch and PR with merge. 3: paste it into any assistant, such as Claude, Codex, Antigravity, Devin or Cursor. 4: integrated-workflow picks the Forge and skills, builds, checks, gets an independent review and merges once checks pass. A delivery line makes it stop earlier.</desc>
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#475569" stroke-opacity="0.09" stroke-width="1"/></pattern>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0891B2"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<marker id="ah-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0891B2"/></marker>
+<marker id="ah-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#7C3AED"/></marker>
+
+</defs>
+<rect width="1200" height="700" fill="#F8FAFC"/>
+<g aria-hidden="true">
+<rect width="1200" height="700" fill="url(#grid)"/>
+<path d="M0,590 L40,590 L70,620 L150,620 L180,650" fill="none" stroke="#0891B2" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="180" cy="650" r="3.5" fill="none" stroke="#0891B2" stroke-opacity="0.45" stroke-width="1.4"/>
+<path d="M0,540 L24,540 L44,560 L44,590" fill="none" stroke="#7C3AED" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="44" cy="590" r="3.5" fill="none" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.4"/>
+<path d="M1200,50 L1140,50 L1110,80 L1110,130 L1080,160" fill="none" stroke="#7C3AED" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="1080" cy="160" r="3.5" fill="none" stroke="#7C3AED" stroke-opacity="0.45" stroke-width="1.4"/>
+<path d="M1200,100 L1170,100 L1150,120" fill="none" stroke="#0891B2" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="1150" cy="120" r="3.5" fill="none" stroke="#0891B2" stroke-opacity="0.45" stroke-width="1.4"/>
+<path d="M1000,650 L1000,626 L1030,596 L1110,596 L1140,566 L1200,566" fill="none" stroke="#0891B2" stroke-width="1.4" stroke-opacity="0.45" stroke-linejoin="round"/>
+<circle cx="1200" cy="566" r="3.5" fill="none" stroke="#0891B2" stroke-opacity="0.45" stroke-width="1.4"/>
+</g>
+<text x="60" y="52" font-size="14" font-weight="700" fill="#0E7490" text-anchor="start" letter-spacing="1.5" stroke="#F8FAFC" stroke-width="8" stroke-linejoin="round" paint-order="stroke">1  PLAN</text>
+<rect x="60" y="66" width="330" height="110" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
+<rect x="74" y="66" width="38" height="3" rx="1.5" fill="#0891B2"/>
+<text x="78" y="107" font-size="18" font-weight="700" fill="#0E7490" text-anchor="start">create-plan</text>
+<text x="78" y="135" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Say what you want in plain words.</text>
+<text x="78" y="156" font-size="14" font-weight="400" fill="#475569" text-anchor="start">It returns one plan. You approve it.</text>
+<text x="435" y="52" font-size="14" font-weight="700" fill="#0E7490" text-anchor="start" letter-spacing="1.5" stroke="#F8FAFC" stroke-width="8" stroke-linejoin="round" paint-order="stroke">2  COPY</text>
+<rect x="435" y="66" width="330" height="110" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="449" y="66" width="38" height="3" rx="1.5" fill="#7C3AED"/>
+<text x="453" y="107" font-size="18" font-weight="700" fill="#6D28D9" text-anchor="start">The start prompt</text>
+<text x="453" y="135" font-size="14" font-weight="400" fill="#475569" text-anchor="start">The plan ends with a short</text>
+<text x="453" y="156" font-size="14" font-weight="400" fill="#475569" text-anchor="start">prompt, ready to copy.</text>
+<text x="810" y="52" font-size="14" font-weight="700" fill="#0E7490" text-anchor="start" letter-spacing="1.5" stroke="#F8FAFC" stroke-width="8" stroke-linejoin="round" paint-order="stroke">3  PASTE</text>
+<rect x="810" y="66" width="330" height="110" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
+<rect x="824" y="66" width="38" height="3" rx="1.5" fill="#0891B2"/>
+<text x="828" y="107" font-size="18" font-weight="700" fill="#0E7490" text-anchor="start">Any assistant</text>
+<text x="828" y="135" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Claude, Codex, Antigravity,</text>
+<text x="828" y="156" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Devin, Cursor and others.</text>
+<path d="M390,121 L431,121" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-violet)"/>
+<path d="M765,121 L806,121" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<rect x="60" y="216" width="1080" height="150" rx="14" fill="#EEF2FF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="74" y="216" width="38" height="3" rx="1.5" fill="#7C3AED"/>
+<text x="84" y="246" font-size="12" font-weight="700" fill="#6D28D9" text-anchor="start" letter-spacing="1.5">THE WHOLE START PROMPT</text>
+<text x="84" y="274" font-size="17" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Use $integrated-workflow to implement the approved plan at &lt;path&gt;.</text>
+<text x="84" y="299" font-size="17" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Harness: &lt;name, or infer&gt;</text>
+<text x="84" y="324" font-size="15" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Delivery to main: [LOCAL ONLY | DIRECT COMMIT AUTHORIZED |</text>
+<text x="84" y="347" font-size="15" font-weight="600" fill="#0F172A" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">  BRANCH + PR, STOP BEFORE MERGE | BRANCH + PR + MERGE AUTHORIZED]</text>
+<g transform="translate(0,50)">
+<path d="M600,316 L600,372" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-cyan)"/>
+<text x="60" y="362" font-size="14" font-weight="700" fill="#0E7490" text-anchor="start" letter-spacing="1.5" stroke="#F8FAFC" stroke-width="8" stroke-linejoin="round" paint-order="stroke">4  IT TAKES OVER</text>
+<rect x="60" y="376" width="1080" height="90" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
+<rect x="74" y="376" width="38" height="3" rx="1.5" fill="#0891B2"/>
+<text x="78" y="415" font-size="18" font-weight="700" fill="#0E7490" text-anchor="start">integrated-workflow picks the Forge and skills</text>
+<text x="78" y="444" font-size="14" font-weight="400" fill="#475569" text-anchor="start">It builds one complete piece at a time, checks it, and gets it reviewed by someone other than the builder.</text>
+<path d="M600,466 L600,506" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-violet)"/>
+<rect x="60" y="510" width="1080" height="110" rx="14" fill="#EEF2FF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="74" y="510" width="38" height="3" rx="1.5" fill="#7C3AED"/>
+<rect x="84" y="528" width="330" height="40" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
+<rect x="98" y="528" width="38" height="3" rx="1.5" fill="#0891B2"/>
+<text x="249" y="554" font-size="17" font-weight="600" fill="#0E7490" text-anchor="middle">Checked</text>
+<rect x="438" y="528" width="330" height="40" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6"/>
+<rect x="452" y="528" width="38" height="3" rx="1.5" fill="#7C3AED"/>
+<text x="603" y="554" font-size="17" font-weight="600" fill="#6D28D9" text-anchor="middle">Independently reviewed</text>
+<rect x="792" y="528" width="330" height="40" rx="14" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.6"/>
+<rect x="806" y="528" width="38" height="3" rx="1.5" fill="#0891B2"/>
+<text x="957" y="554" font-size="17" font-weight="600" fill="#0E7490" text-anchor="middle">Merged, or stopped where you chose</text>
+<text x="600" y="598" font-size="14" font-weight="400" fill="#475569" text-anchor="middle">Before pasting, keep one delivery option. Paste it unchosen and it asks you first.</text>
+</g>
+</svg>

@@ -236,20 +236,21 @@ export function parseFastCheck(value: unknown): T.Check {
   const details = checkDetails(object, "name");
   const state = string(object.state, "check.state").toUpperCase();
   const bucket = string(object.bucket, "check.bucket");
-  if (
-    bucket === "fail" ||
-    ["FAILURE", "ERROR", "ACTION_REQUIRED"].includes(state)
-  )
+  if (state === "ACTION_REQUIRED") return actionRequired(details);
+  if (bucket === "fail" || ["FAILURE", "ERROR"].includes(state))
     return { ...details, kind: "failed", reportedState: state };
-  if (bucket === "pending") return pendingOrGate(details, state);
+  if (bucket === "pending") return { ...details, kind: "pending", reportedState: state };
   if (bucket === "pass")
     return { ...details, kind: "passed", reportedState: state };
   if (bucket === "skipping")
     return { ...details, kind: "skipped", reportedState: state };
   return { ...details, kind: "failed", reportedState: state };
 }
-function pendingOrGate(details: {readonly name: string; readonly description: string; readonly link: string; readonly workflow: string}, reportedState: string): T.Check {
-  return {...details, kind: "pending", reportedState};
+function actionRequired(details: ReturnType<typeof checkDetails>): T.Check {
+  const reportedState = "ACTION_REQUIRED";
+  return details.name === "Code Review Gate"
+    ? { ...details, name: details.name, kind: "code-review-gate", reportedState }
+    : { ...details, kind: "failed", reportedState };
 }
 export function mapRollupNode(value: unknown): T.Check | null {
   const object = record(value, "rollup node");
@@ -269,22 +270,18 @@ export function mapRollupNode(value: unknown): T.Check | null {
         ? object.conclusion.toUpperCase()
         : "";
     if (status !== "COMPLETED")
-      return pendingOrGate({ ...details, link }, "PENDING");
+      return { ...details, link, kind: "pending", reportedState: "PENDING" };
+    if (conclusion === "ACTION_REQUIRED") return actionRequired({ ...details, link });
     if (conclusion === "SUCCESS")
       return { ...details, link, kind: "passed", reportedState: "SUCCESS" };
     if (conclusion === "NEUTRAL" || conclusion === "SKIPPED")
       return { ...details, link, kind: "skipped", reportedState: conclusion };
-    return {
-      ...details,
-      link,
-      kind: "failed",
-      reportedState: conclusion === "ACTION_REQUIRED" ? conclusion : "FAILURE",
-    };
+    return { ...details, link, kind: "failed", reportedState: "FAILURE" };
   }
   const state =
     typeof object.state === "string" ? object.state.toUpperCase() : "";
   if (state === "PENDING" || state === "EXPECTED")
-    return pendingOrGate({ ...details, link }, "PENDING");
+    return { ...details, link, kind: "pending", reportedState: "PENDING" };
   return state === "SUCCESS"
     ? { ...details, link, kind: "passed", reportedState: state }
     : { ...details, link, kind: "failed", reportedState: state || "FAILURE" };
@@ -473,7 +470,8 @@ export class GhGitHubReader implements T.GitHubReader {
   async openPullRequests(repository: T.Repository): Promise<readonly T.OpenPullRequest[]> {
     try {
       const rows = await restPages(this.query, `repos/${repository.owner}/${repository.repo}/pulls?state=open&per_page=100`);
-      return rows.filter(r => r.head?.repo?.full_name === `${repository.owner}/${repository.repo}`).map(r => ({
+      const local = `${repository.owner}/${repository.repo}`.toLowerCase();
+      return rows.filter(r => r.head?.repo?.full_name?.toLowerCase() === local).map(r => ({
         number: parsePrNumber(r.number), headRefName: string(r.head?.ref, "head.ref"), baseRefName: string(r.base?.ref, "base.ref")
       }));
     } catch (error) { throw new ChecksUnavailable(String(error)); }

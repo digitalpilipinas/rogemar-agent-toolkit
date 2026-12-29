@@ -35,6 +35,9 @@ names, prices, or proof that a profile is available. Discover the model IDs and
 settings the current session's subagent tool actually accepts. An example family
 name is not a dispatch ID until that inspection confirms it. Do not send Codex
 model IDs, Cursor model slugs, or PStack effort flags.
+If the requested model is unavailable or refused, follow the
+[helper fallback](../../workflow-orchestrator/references/forge-mode-status.md#helper-fallback)
+immediately. The two-attempt rule for missing tools does not apply to models.
 
 Record the requested profile, the accepted tool arguments, and the observed
 runtime identity separately. A worker's own summary is not runtime identity.

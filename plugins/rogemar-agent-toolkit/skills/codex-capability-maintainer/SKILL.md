@@ -1,6 +1,6 @@
 ---
 name: codex-capability-maintainer
-description: Use when auditing, adding, updating, or troubleshooting agent skills, MCP servers, plugins, connectors, automations, hooks, AGENTS.md, global config, or secret-safe local agent capabilities.
+description: Agent capability maintenance for any coding agent. Use when auditing, adding, updating, or troubleshooting skills, MCP servers, plugins, connectors, automations, hooks, AGENTS.md, global config, or secret-safe local agent capabilities.
 ---
 
 # Capability Maintainer (portable; retained entry name)

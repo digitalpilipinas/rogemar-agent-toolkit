@@ -7,6 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / 'plugins/rogemar-agent-toolkit/skills'
+EXPECTED_SKILLS = 49
 
 def verify():
     import importlib.util
@@ -16,15 +17,16 @@ def verify():
     route_errors = routing.verify(ROOT)
     declared = {item['name'] for item in json.loads((ROOT/'catalog/skills.yaml').read_text())['vendored']}
     actual = {p.name for p in SKILLS.iterdir() if p.name=='codex-forge' or p.name.startswith('forge-')}
-    if actual.issubset({'forge-create-verification-skill', 'forge-maintain-verification-skill'}) and 'codex-forge' not in declared:
+    if actual.issubset({'forge-create-verification-skill', 'forge-maintain-verification-skill', 'forge-ketchup', 'forge-reframe'}) and 'codex-forge' not in declared:
         return route_errors
     manifest = json.loads((ROOT/'catalog/codex-forge-upstream.json').read_text())
     names = manifest['registered_skills']
     errors=list(route_errors)
-    if manifest['expected']['skills'] != 47 or len(names)!=47 or len(set(names.values()))!=47: errors.append('Expected 47 unique mapped skills')
+    if not (manifest['expected']['skills'] == len(names) == len(set(names.values())) == EXPECTED_SKILLS):
+        errors.append(f'Expected {EXPECTED_SKILLS} unique mapped skills')
     actual={p.name for p in SKILLS.iterdir() if p.name=='codex-forge' or p.name.startswith('forge-')}
     if actual != set(names.values()): errors.append('Forge skill directories differ from the pinned inventory')
-    for row in manifest['files']:
+    for row in manifest['files'] + manifest['additional_files']:
         dest=row.get('destination')
         if dest and (not (ROOT/dest).is_file() or not (ROOT/dest).resolve().is_relative_to(ROOT)):
             errors.append('Missing or unsafe mapped resource: '+str(dest))
@@ -67,5 +69,5 @@ def verify():
 if __name__=='__main__':
     errors=verify()
     for e in errors:print(e,file=sys.stderr)
-    print(json.dumps({'status':'failed' if errors else ('verified' if (SKILLS/'codex-forge').is_dir() else 'not-applicable'),'skills':47 if (SKILLS/'codex-forge').is_dir() else 0,'playbooks':23 if (SKILLS/'codex-forge').is_dir() else 0,'agents':2 if (SKILLS/'codex-forge').is_dir() else 0,'inactive_recipes':3 if (SKILLS/'codex-forge').is_dir() else 0,'errors':len(errors)}))
+    print(json.dumps({'status':'failed' if errors else ('verified' if (SKILLS/'codex-forge').is_dir() else 'not-applicable'),'skills':EXPECTED_SKILLS if (SKILLS/'codex-forge').is_dir() else 0,'playbooks':23 if (SKILLS/'codex-forge').is_dir() else 0,'agents':2 if (SKILLS/'codex-forge').is_dir() else 0,'inactive_recipes':3 if (SKILLS/'codex-forge').is_dir() else 0,'errors':len(errors)}))
     raise SystemExit(bool(errors))

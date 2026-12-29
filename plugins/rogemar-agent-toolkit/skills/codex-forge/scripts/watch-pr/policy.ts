@@ -67,8 +67,9 @@ export async function readSnapshot(args: {
       (check): check is T.PendingCheck => check.kind === "pending"
     )
   );
+  const ownerApproval = checks.checks.some(check => check.kind === "code-review-gate");
   let ci: T.CiState;
-  if (failed === null && pending !== null && args.pendingHistory === "omit")
+  if (!ownerApproval && failed === null && pending !== null && args.pendingHistory === "omit")
     ci = {
       kind: "ci-pending",
       source: checks.source,
@@ -92,6 +93,8 @@ export async function readSnapshot(args: {
         pending: pending ?? [],
         github: merge.github,
       };
+    else if (ownerApproval)
+      ci = { ...base, kind: "ci-owner-approval", failed: [], pending: pending ?? [], github: merge.github };
     else if (merge.github.kind === "refused")
       ci = {
         ...base,
@@ -156,6 +159,7 @@ function gateReason(
 ): T.MergeGateReason | null {
   if (row.kind === "merged") return null;
   if (row.kind === "closed") return "closed-without-merge";
+  if (row.kind === "open" && row.ci.kind === "ci-owner-approval") return "owner-approval-required";
   if (row.facts.mergeable !== "MERGEABLE") return "mergeability-unknown";
   if (row.facts.reviewDecision === "REVIEW_REQUIRED") return "review-required";
   if (row.facts.isDraft && !allowDraft) return "draft-pr";

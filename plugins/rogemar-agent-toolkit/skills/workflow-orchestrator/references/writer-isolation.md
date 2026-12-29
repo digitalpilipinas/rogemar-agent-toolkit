@@ -3,6 +3,7 @@
 This is the shared writer policy for the orchestrator and harness adapters.
 Repository instructions, host restrictions and explicit assignment limits may
 require stronger isolation. State such a restriction in the assignment.
+It applies to sub-agents and to lanes run under run-agent-lanes.
 
 Multiple writers may share a worktree only when the implementation owner has
 established independent write scopes. Two writers must not edit the same file at

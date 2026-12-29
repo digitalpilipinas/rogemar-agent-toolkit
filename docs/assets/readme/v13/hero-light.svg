@@ -28,9 +28,9 @@
 <text x="64" y="240" font-size="22" font-weight="400" fill="#0F172A" text-anchor="start">The right skills for the work.</text>
 <text x="64" y="272" font-size="22" font-weight="600" fill="#0E7490" text-anchor="start">Evidence before done.</text>
 <rect x="64" y="318" width="151" height="38" rx="19" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5"/>
-<text x="139.5" y="342" font-size="15" font-weight="600" fill="#0E7490" text-anchor="middle">3 entry skills</text>
+<text x="139.5" y="342" font-size="15" font-weight="600" fill="#0E7490" text-anchor="middle">One way in</text>
 <rect x="229" y="318" width="143" height="38" rx="19" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
-<text x="300.5" y="342" font-size="15" font-weight="600" fill="#6D28D9" text-anchor="middle">7 core skills</text>
+<text x="300.5" y="342" font-size="15" font-weight="600" fill="#6D28D9" text-anchor="middle">14 core skills</text>
 <rect x="386" y="318" width="218" height="38" rx="19" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.5"/>
 <text x="495.0" y="342" font-size="15" font-weight="600" fill="#0E7490" text-anchor="middle">Receipts, not promises</text>
 <ellipse cx="950" cy="200" rx="235" ry="135" fill="none" stroke="#7C3AED" stroke-opacity="0.45" stroke-dasharray="3 8" stroke-width="1.6"/>

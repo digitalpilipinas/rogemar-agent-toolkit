@@ -146,7 +146,7 @@ class SelectionInstallTests(unittest.TestCase):
         catalog = toolkit.load_json(toolkit.CATALOG_PATH)
         for harness in catalog['harnesses']:
             selected = toolkit.resolve_selection(harness, 'core', [])
-            self.assertEqual(len(selected['skills']), 7)
+            self.assertEqual(len(selected['skills']), 14)
             self.assertEqual(selected['external'], [])
             self.assertNotIn('codex-forge', selected['skills'])
 
@@ -157,7 +157,7 @@ class SelectionInstallTests(unittest.TestCase):
         cursor = toolkit.resolve_selection('cursor', 'core', ['engineering'])
         self.assertIn('engineering-playbooks', generic['skills'])
         self.assertNotIn('plan-model-router', generic['skills'])
-        self.assertEqual(len([n for n in codex['skills'] if n == 'codex-forge' or n.startswith('forge-')]), 47)
+        self.assertEqual(len([n for n in codex['skills'] if n == 'codex-forge' or n.startswith('forge-')]), 49)
         self.assertIn('plan-model-router', codex['skills'])
         self.assertIn('forge-setup', codex['skills'])
         self.assertIn('pstack', cursor['external'])
@@ -173,7 +173,7 @@ class SelectionInstallTests(unittest.TestCase):
             self.assertIn('forge-how', shared)
             self.assertNotIn('forge-setup', shared)
             self.assertNotIn('codex-forge', selected)
-            self.assertEqual(len(shared), 45)
+            self.assertEqual(len(shared), 47)
 
     @unittest.skipIf(SELECTED_DISTRIBUTION, 'cross-harness composition requires the source catalog')
     def test_universal_forge_dependencies_and_native_adapter_isolation(self):
@@ -258,7 +258,7 @@ class SelectionInstallTests(unittest.TestCase):
             code, _, error = self.cli('upgrade', *args, '--profile', 'core')
             self.assertEqual(code, 0, error)
             self.assertFalse(native.exists())
-            self.assertEqual(len(json.loads(self.state(project).read_text())['skills']), 7)
+            self.assertEqual(len(json.loads(self.state(project).read_text())['skills']), 14)
             self.assertEqual(json.loads(self.state(project).read_text())['requested_packs'], [])
             code, _, error = self.cli('rollback', *args)
             self.assertEqual(code, 0, error)
@@ -444,6 +444,27 @@ class SelectionInstallTests(unittest.TestCase):
             self.assertIn('symlink', error)
             self.assertEqual(self.state(project).read_bytes(), before)
 
+    def assert_archive_resources(self, skillroot, receipt, profile):
+        harness = 'codex' if skillroot.parent.parent.name == 'plugins' else 'agent-skills'
+        selected = toolkit.resolve_selection(harness, profile, [])['skills']
+        locked = toolkit.load_json(toolkit.LOCK_PATH)['skills']
+        self.assertEqual(receipt['skills'], {name: locked[name] for name in selected})
+        for entry in CATALOG['vendored']:
+            name = entry['name']
+            if name not in selected:
+                continue
+            for resource in entry.get('required_resources', []):
+                self.assertTrue((skillroot / name / resource).is_file(), f'{name}/{resource}')
+            for document in (skillroot / name).rglob('*.md'):
+                if 'automations' in document.parts:
+                    continue  # Native inactive recipes are deliberately retained as upstream evidence.
+                text = re.sub(r'```.*?```|`[^`]*`', '', document.read_text(), flags=re.DOTALL)
+                for link in re.findall(r'\]\(([^)]+)\)', text):
+                    link = link.split('#')[0]
+                    if link and '://' not in link and not link.startswith(('mailto:', '<')):
+                        self.assertTrue((document.parent / link).exists(), str(document.relative_to(skillroot)) + ': ' + link)
+            self.assertEqual(toolkit.tree_digest(skillroot / name)[0], locked[name]['sha256'], name)
+
     def test_selected_package_contains_only_core_and_extracted_catalog_verifies(self):
         with tempfile.TemporaryDirectory() as temporary:
             code, _, error = self.cli('package', '--output', temporary)
@@ -451,7 +472,7 @@ class SelectionInstallTests(unittest.TestCase):
             for archive in Path(temporary).glob('*.zip'):
                 with zipfile.ZipFile(archive) as data:
                     receipt = json.loads(data.read('rogemar-agent-toolkit/release-selection.json'))
-                    self.assertEqual(len(receipt['skills']), 7)
+                    self.assertEqual(len(receipt['skills']), 14)
                     prefix = 'rogemar-agent-toolkit/'
                     if 'codex-marketplace' in archive.name:
                         prefix += 'plugins/rogemar-agent-toolkit/'
@@ -461,9 +482,10 @@ class SelectionInstallTests(unittest.TestCase):
                         for skill in manifest['skills']:
                             self.assertIn(prefix + skill + '/SKILL.md', data.namelist())
                     self.assertFalse(any('/codex-forge/SKILL.md' in n for n in data.namelist()))
+                    extracted = Path(temporary) / archive.stem
+                    extract_archive(data, extracted)
+                    self.assert_archive_resources(extracted / prefix / 'skills', receipt, 'core')
                     if 'codex-marketplace' in archive.name:
-                        extracted = Path(temporary) / 'extracted'
-                        extract_archive(data, extracted)
                         root = extracted / 'rogemar-agent-toolkit'
                         self.assertTrue((root / 'catalog/codex-forge-upstream.json').is_file())
                         result = subprocess.run([sys.executable, 'scripts/toolkit.py', 'verify'], cwd=root, capture_output=True, text=True)
@@ -499,16 +521,7 @@ class SelectionInstallTests(unittest.TestCase):
                     compatible = set(toolkit.resolve_selection(harness, 'all', [])['skills'])
                     exposed = {path.removeprefix('skills/') for path in manifest['skills']}
                     self.assertEqual(exposed, set(receipt['skills']) & compatible)
-                for name, expected in receipt['skills'].items():
-                    self.assertEqual(toolkit.tree_digest(skillroot / name)[0], expected['sha256'], name)
-                    for document in (skillroot / name).rglob('*.md'):
-                        if 'automations' in document.parts:
-                            continue  # Native inactive recipes are deliberately retained as upstream evidence.
-                        text = re.sub(r'```.*?```|`[^`]*`', '', document.read_text(), flags=re.DOTALL)
-                        for link in re.findall(r'\]\(([^)]+)\)', text):
-                            link = link.split('#')[0]
-                            if link and '://' not in link and not link.startswith(('mailto:', '<')):
-                                self.assertTrue((document.parent / link).exists(), str(document.relative_to(root)) + ': ' + link)
+                self.assert_archive_resources(skillroot, receipt, 'all')
 
 
 class ResourceTests(unittest.TestCase):

@@ -11,8 +11,10 @@ Design operations so they converge to the correct state regardless of how many t
 **The pattern:**
 - Convergent startup: scan for existing state, clean stale artifacts, adopt live sessions
 - Content-based cleanup: compare by content equivalence, not creation order
-- Self-healing locks: use PID-based stale lock detection
+- Self-healing locks: treat a lock or crash artifact as stale only when its owner is gone (for example, its PID no longer runs)
 - Idempotent scheduling: failed work respawns cleanly, fresh input regenerated after each cycle
+
+Derive each step from the current state and the goal, not from what the last run did.
 
 **The test:**
 1. What happens if this runs twice in a row?

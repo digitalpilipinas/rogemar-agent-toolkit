@@ -29,7 +29,6 @@ actions before proceeding.
 
 | Need | Preferred capability | Fallback |
 | --- | --- | --- |
-| Long-running control | GoalBuddy `state.yaml` and execution contract | Existing board plus manual checker/PM handling, or an approved plan with native plan tracking; do not claim GoalBuddy automation passed |
 | Local code review | CodeRabbit CLI at the applicable slice boundary | Fresh-context `code-review-and-quality` review of the exact candidate, or another review tool the project uses; record the route that ran ([review routes](coderabbit-review.md#review-routes)) |
 | Ready-PR cloud review | Separate GitHub CodeRabbit and Codex reviews, where the project uses them | Projects without cloud reviews rely on the local review; where they are configured but unavailable, record the gap and continue other safe work |
 | Independent review | Authorized external provider or read-only sub-agent | Native verification reviewer or main-agent review; never invent independence |
@@ -54,7 +53,7 @@ actions before proceeding.
 
 ## Default exclusions
 
-Unless the approved scope says otherwise, exclude secrets, credentials, environment files, ignored files, private test-user data, research material, generated diagnostics, temporary files, GoalBuddy control files, and unrelated user work from commits and external reviews. Untracked files require an explicit scope decision before external review.
+Unless the approved scope says otherwise, exclude secrets, credentials, environment files, ignored files, private test-user data, research material, generated diagnostics, temporary files, local control files, and unrelated user work from commits and external reviews. Untracked files require an explicit scope decision before external review.
 
 ## Evidence vocabulary
 

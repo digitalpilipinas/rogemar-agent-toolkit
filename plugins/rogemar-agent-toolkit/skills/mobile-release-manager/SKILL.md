@@ -1,6 +1,6 @@
 ---
 name: mobile-release-manager
-description: Use for Expo, React Native, iOS, Android, or other mobile release readiness work involving build profiles, app config, env checks, icons, splash screens, permissions, App Store and Play Store checklists, QA plans, release notes, rollback notes, and production deployment preparation.
+description: Use for Expo, React Native, iOS, Android, or other mobile release readiness work involving build profiles, app config, env checks, icons, splash screens, permissions, App Store and Play Store checklists, QA plans, release notes, rollback notes, and production deployment preparation. Use deploy-checklist for general release checks across platforms.
 ---
 
 # Mobile Release Manager

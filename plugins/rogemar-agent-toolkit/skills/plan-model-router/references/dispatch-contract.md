@@ -30,8 +30,8 @@ The router computes a profile; the orchestrator performs the native tool call.
    preferences. Explicit candidates require task-fit reasons and undergo the
    same checks. Apply separately requested user limits before proposing them.
    Without a named mode, declared roles and implementation/consequential work still
-   require qualified candidates, exact parent inheritance or a compatible mandatory
-   native pin in the parent family. Legacy role-less, unflagged assessments may
+   require qualified candidates or exact parent inheritance.
+   Legacy role-less, unflagged assessments may
    propose an alternate within both ceilings, labeled `alternate-profile-provisional`;
    they do not qualify that profile for a Forge role or implementation contract.
 5. Dispatch only authorized independent assignments with `status: ready`,
@@ -45,20 +45,22 @@ The router computes a profile; the orchestrator performs the native tool call.
    copy the corresponding `requested` values exactly into those arguments.
    Use only supported `fork_turns` values; full-history forks may forbid
    overrides. Otherwise use an observed supported profile-selection control
-   and verify its effect. If none can apply the qualified profile, mark it
-   unapplied and retain the work with the main agent; never send unsupported
-   fields or silently substitute inheritance for a nonempty request. Include
+   and verify its effect. If the tool cannot apply the model, follow rule 6.
+   Never send unsupported fields or silently drop settings. Include
    the role's bounded task contract in `message`. For `requested: {}`, omit
    both overrides and use a confirmed compatible inheritance path. Do not
    submit a role ID or the string `auto` as a model ID.
    Before the native call, construct `task_name` from the qualified assignment
    using the installed orchestrator's `references/subagent-naming.md`. Keep mode
    out of the name and retain exact model IDs in arguments and receipts.
-6. A blocked resolution is not a license to drop the arguments or silently
-   inherit an excluded profile. Requalify an available permitted profile, retain
-   direct work with the main agent while disclosing its mode status, or report
-   the missing capability. Do not weaken acceptance requirements. Mandatory
-   native contracts (such as GoalBuddy) cannot be replaced just to evade pins.
+6. If the requested worker model is unavailable or refused, follow the
+   [helper fallback](../../workflow-orchestrator/references/forge-mode-status.md#helper-fallback).
+   Resolve the same assignment with only
+   `candidates: [{model: "inherit-parent", reason: "requested model unavailable"}]`.
+   Keep all limits and pins. For a ready worker with `requested: {}`, omit
+   both `model` and `reasoning_effort` from the native call. For other blocks,
+   requalify within policy or keep direct work with the main agent. Preserve
+   mandatory native contracts and report unmet independence.
 7. Record mode, role, reason, requested and expected profile, tool acceptance,
    and observed runtime profile. Accepted spawn and worker self-report do not
    prove the effective model. Use authoritative runtime metadata when exposed;
@@ -107,9 +109,7 @@ Pass the actual parent, observed catalogue, mode, role and task-fit reason.
 If the resolver returns `parent-choice-required`, carry the existing bound choice
 or obtain it once; never fabricate acceptance. Only `ready` worker results dispatch.
 
-For Default, supply the exact task/saved `default_profile`. For ordinary Scout/Judge
-use the returned unpinned read-only `dispatch_agent_type`; required GoalBuddy roles
-must set `goalbuddy_required: true` and supply observed pins as `role_config`.
+For Default, supply the exact task/saved `default_profile`.
 
 An exception needs `difficult_task: true`, `exception_evidence_id`, the matching
 `evidence_contract` and a concrete `exception_reason`, all matching the catalogue’s

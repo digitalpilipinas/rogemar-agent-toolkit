@@ -1,6 +1,6 @@
 ---
 name: e2e
-description: TesterArmy end-to-end journeys for supported browser, iOS and Android projects, with deterministic assertions and actual run evidence.
+description: Requires Node.js 22.12+ and the npm e2e package (TesterArmy). End-to-end journeys for supported browser, iOS, and Android projects, with deterministic assertions and actual run evidence. Skip for native repos without Node.js and this package.
 license: Apache-2.0
 ---
 

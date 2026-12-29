@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decision Follow-Through"
+  short_description: "Give each decision an owner, task and removal"
+  default_prompt: "Use $decision-follow-through to plan what this decision adds, replaces and removes."

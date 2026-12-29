@@ -75,9 +75,9 @@ This record grants no commit, push, merge or installation authority.
   skips drafts, cancels superseded PR runs, ubuntu-only on PRs (macOS on main
   pushes, tags, nightly, manual), 15-minute timeout, no paths filter. The
   execution loop gains "Hosted CI unavailable"; readiness reports the CI
-  entrypoint. EVERSO findings (billing lock since about 2026-10-20, guardrail
+  entrypoint. Pilot project findings (billing lock since about 2026-10-20, guardrail
   trigger noise, CircleCI without filters) are kept out of this public repo
-  and belong to a separate EVERSO task. Hosted Validate passed on `079608d`
+  and belong to a separate pilot project task. Hosted Validate passed on `079608d`
   (run 41286854570, both ubuntu jobs).
 - Flaky project-learning tests fixed (2026-11-01): the concurrency test now
   uses `PROJECT_LEARNING_LOCK_SECONDS=60`; a busy-store test covers the skip;
@@ -86,7 +86,7 @@ This record grants no commit, push, merge or installation authority.
 ## Still open
 
 - Slice 9 runs: the compliance protocol (`docs/quality/method-compliance-protocol.md`)
-  in installed Claude, Codex and Cursor sessions, plus one EVERSO pilot slice.
+  in installed Claude, Codex and Cursor sessions, plus one pilot project pilot slice.
   These were planned to gate 1.3.0; since 1.3.0 is released, they are now
   post-release acceptance for the current version.
 - tla-ts parity trial: needs the owner's authorization to download and run
@@ -109,6 +109,6 @@ tibo.dog notes, Vaishnavi's evals article and the statechart-art site. Evidence:
 local CodeRabbit (0 findings on 23 files), full `scripts/ci.py` receipt on
 `8b9b904`, hosted validate, and the Codex and CodeRabbit PR reviews.
 
-Next: run the "Still open" acceptance items against 1.4.0. For EVERSO, the owner
+Next: run the "Still open" acceptance items against 1.4.0. For the pilot project, the owner
 first fixes the GitHub billing lock; its CI changes are a separate task in that
 repository.

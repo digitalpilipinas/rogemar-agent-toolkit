@@ -1,6 +1,7 @@
 ---
 name: forge-make-bot-ui
-description: Design and build a page or dashboard that triggers an authorized bot through a verified webhook adapter. Use for bot buttons, webhook dashboards, and private network access. Gate execution when the live service or secure credential entry is missing.
+description: Explicit invocation only. Design and build a page or dashboard that triggers an authorized bot through a verified webhook adapter. Use only when explicitly requested for bot buttons, webhook dashboards, or private network access. Gate execution when the live service or secure credential entry is missing.
+disable-model-invocation: true
 license: MIT
 ---
 # Build a bot UI

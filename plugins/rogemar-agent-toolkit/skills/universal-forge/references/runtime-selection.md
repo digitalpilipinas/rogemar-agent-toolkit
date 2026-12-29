@@ -6,6 +6,7 @@
 | Cursor | cursor-forge if installed; otherwise native PStack/poteto-mode |
 | Claude | claude-forge and claude-forge-setup when installed |
 | Devin | devin-forge when installed; its saved mode→devin_mode mapping |
+| Antigravity | agy-forge when installed in the agy CLI, using its saved role table |
 | Other or unknown | universal-forge and universal-plan-model-router |
 
 Explicitly requested entry points take precedence over these defaults, subject
@@ -15,8 +16,8 @@ harness to make the label true. An explicit mismatch between a declared harness
 and observed tool contract needs correction before dependent native dispatch;
 independent portable work can continue.
 
-This applies equally to environments named Meta Muse, Z-Code, Command Code,
-Antigravity or Grok Build and hosts using GLM or DeepSeek. These are possible
+This applies equally to environments named Meta Muse, Z-Code, Command Code
+or Grok Build and hosts using GLM or DeepSeek. These are possible
 trial environments, not verified capability claims. Model/provider names do
 not identify a worker API. Discover what the current host actually exposes.
 

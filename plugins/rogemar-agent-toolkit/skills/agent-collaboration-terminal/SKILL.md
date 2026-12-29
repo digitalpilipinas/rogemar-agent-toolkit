@@ -29,6 +29,10 @@ Use this skill when the native provider CLIs are the desired execution surface. 
 
 ## Core contract
 
+For standing multi-agent lanes, run-agent-lanes (when installed) owns the lane table,
+order priorities and duty handoffs; this skill owns CLI launch, manifest and run
+validation.
+
 - Use the exact workspace path supplied by the user. Never silently substitute committed `HEAD`, a sanitized patch, an attachment, or a stale worktree.
 - Freeze and record branch, `HEAD`, `origin/main`, refs, status, staged diff, unstaged diff, tracked index, and ignored/untracked status fingerprints before launch.
 - Record explicit `allowed_paths` and `excluded_paths`. A user-authorized current-worktree scope may include modified, staged, untracked, and ignored files. Do not narrow it without a new scope decision.

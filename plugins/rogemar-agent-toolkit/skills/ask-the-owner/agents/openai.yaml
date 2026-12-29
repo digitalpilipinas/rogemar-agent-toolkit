@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ask the Owner"
+  short_description: "Ask and report to a non-programmer plainly"
+  default_prompt: "Use $ask-the-owner to check the facts and put this to the decider as one plain question."

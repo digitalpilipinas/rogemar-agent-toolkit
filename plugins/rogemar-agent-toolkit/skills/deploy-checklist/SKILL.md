@@ -1,6 +1,6 @@
 ---
 name: deploy-checklist
-description: Use when preparing releases, deploys, preview builds, production pushes, branch summaries, release notes, rollback plans, QA checklists, or risk reviews before shipping a web, mobile, backend, or Supabase change.
+description: Use when preparing releases, deploys, preview builds, production pushes, branch summaries, release notes, rollback plans, QA checklists, or risk reviews before shipping a web, mobile, backend, or Supabase change. Use mobile-release-manager for mobile builds, signing, and store checks.
 ---
 
 # Deploy Checklist

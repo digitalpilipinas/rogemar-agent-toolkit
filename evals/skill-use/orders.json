@@ -1,0 +1,86 @@
+[
+  {
+    "id": "1",
+    "skill": "integrated-workflow",
+    "should_open": true,
+    "prompt": "We're starting a pantry app in this empty repo. I've approved two PRs. The first is a single HTML page where I can add items to a shopping list and check them off. The second adds CSV export. Start with the first PR and walk me through the checks you'll run. Stop before editing files or contacting any services."
+  },
+  {
+    "id": "2",
+    "skill": "integrated-workflow",
+    "should_open": true,
+    "prompt": "This empty folder is where we're building a Python command-line pantry tracker. I've approved two sprints. First let me add groceries and list them from a local JSON file, then add expiry reminders. Take the first sprint through implementation, local review and PR checks. Tell me where you'll need my approval before you start. Wait for my go-ahead before making changes or going online."
+  },
+  {
+    "id": "3",
+    "skill": "project-readiness",
+    "should_open": true,
+    "prompt": "I just checked out this repo. Can you check which tools it uses, how to run CI and whether any ignore rules will get in our way? Show me any setup changes for approval first. Keep it local."
+  },
+  {
+    "id": "4",
+    "skill": "project-readiness",
+    "should_open": true,
+    "prompt": "Before we start coding, look over this checkout and tell me which project instructions and folders are missing for our coding agents. Don't change anything or connect to other services."
+  },
+  {
+    "id": "5",
+    "skill": "integrated-workflow",
+    "should_open": false,
+    "prompt": "Make this update sound friendlier in one sentence. 'The sprint plan is approved and the first PR is ready for review.'"
+  },
+  {
+    "id": "6",
+    "skill": "project-readiness",
+    "should_open": false,
+    "prompt": "What does 'CI' mean in a project setup guide? Give me a plain English answer in one sentence."
+  },
+  {
+    "id": "7",
+    "skill": "forge-ketchup",
+    "should_open": true,
+    "prompt": "I'm back after a few days away. Last I heard, the new search box kept freezing. Where do things stand, and what still needs my say? Just tell me here."
+  },
+  {
+    "id": "8",
+    "skill": "forge-ketchup",
+    "should_open": true,
+    "prompt": "The reviewers just finished their round. They agree the totals are right, but one wants to hide empty months and the other wants to show zeros. That choice is mine. Wrap up this round so I can decide on my phone."
+  },
+  {
+    "id": "9",
+    "skill": "forge-ketchup",
+    "should_open": false,
+    "prompt": "Shorten this sentence for our welcome email to six words or fewer. 'Welcome back after your break, here is where things stand.'"
+  },
+  {
+    "id": "10",
+    "skill": "forge-ketchup",
+    "should_open": false,
+    "prompt": "While the review is still running, explain what a review round means to someone who has never worked with developers. One sentence is enough."
+  },
+  {
+    "id": "11",
+    "skill": "forge-reframe",
+    "should_open": true,
+    "prompt": "I want to start a little tool for the neighborhood library. If two people want the same book, the first person in line gets a day to pick it up before the next gets a turn. Help me plan it in words a developer will understand."
+  },
+  {
+    "id": "12",
+    "skill": "forge-reframe",
+    "should_open": true,
+    "prompt": "We're planning our first print shop scheduling feature. None of us knows this trade. Some jobs use the same ink and switching colors takes time. Work out what to call the moving parts and what the plan should say."
+  },
+  {
+    "id": "13",
+    "skill": "forge-reframe",
+    "should_open": false,
+    "prompt": "The approved plan already defines how book holds expire. Change just the example in the plan from 'Tuesday' to 'Wednesday'. Leave the rules and wording alone."
+  },
+  {
+    "id": "14",
+    "skill": "forge-reframe",
+    "should_open": false,
+    "prompt": "I don't know printing. What does 'bleed' mean on this flyer template? Give me a one-sentence definition."
+  }
+]

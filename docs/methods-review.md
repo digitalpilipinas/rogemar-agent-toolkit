@@ -22,7 +22,6 @@ new portable revision. Source labels are inventory categories, not install paths
 | Superpowers `executing-plans` | `c4c3d8b628` | Retain revalidation of an existing plan and evidence before completion. Execution remains a separate selected workflow, not a planning prerequisite. |
 | Grok bundled `execute-plan` | `d864306344` | Retain dependency validation and recovery from recorded evidence. Keep its PR DAG runner, worktree protocol, state schema, and stack tools native. |
 | Cursor native/shared `goal` | `95d2b1b1fb`, `e3a2388ae1` | Native goal controls. A renamed description does not translate the runtime mechanism. No automatic goal creation in the core. |
-| GoalBuddy Codex and Claude `goal-prep` | `ceef8e95a9`, `39ca616027` | Retain observable completion, preserving an existing plan, bounded useful slices, and final evidence audit. Its board compiler, visual hub, roles, and prep/execution boundary remain optional GoalBuddy behavior. |
 | Canonical/Codex/shared and Junie `plan-model-router` | `6044e2252f`, `0c9daaa632` | Runtime policy rather than a universal planner. Preserve task-fit and validation principles; fixed families and callable model choices belong to the selected adapter. |
 | Canonical/Codex/shared and Junie `workflow-orchestrator` | `05774fc6d0`, `75083d2fcc` | Keep one coordination owner, scoped capability selection, ownership, and evidence. Planning hands back once rather than starting a second coordinator. |
 | Cursor Figma `generate-project-plan` | `0cc7b78009` | FigJam board production with native foundation skills and rendering tools. Optional artifact workflow, not required for a text plan. |
@@ -90,7 +89,7 @@ review stays unmet when the selected capability is unavailable.
   [the Forge manifest](../catalog/codex-forge-upstream.json) and
   [its runtime contract](../plugins/rogemar-agent-toolkit/skills/codex-forge/references/codex-runtime.md).
   This change does not replace either engineering family.
-- Grok, Codex system, Cursor-native, GoalBuddy, CodeRabbit, and application/plugin
+- Grok, Codex system, Cursor-native, CodeRabbit, and application/plugin
   sources were read as local evidence. Their proprietary or runtime-managed
   contents were not copied. Their availability remains an adapter/dependency
   concern. Existing unverified upstream attribution is not upgraded to a license

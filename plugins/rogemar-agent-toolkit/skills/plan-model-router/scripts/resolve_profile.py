@@ -317,33 +317,12 @@ def resolve(request):
     if role_name in ROUTING_CATALOG.get('review_support_roles',[]) and (implementation or consequential):
         result.update(status='blocked', reason='monitoring/consolidation is read-only support; route judgment or implementation as a separate assignment')
         return result
-    binding = ROUTING_CATALOG.get('native_bindings', {}).get(role_name)
-    native = request.get('goalbuddy_required', False)
-    if type(native) is not bool:
-        raise ValueError('goalbuddy_required must be a boolean')
-    if native and not binding:
-        raise ValueError('GoalBuddy native contract requires a mapped Scout or Judge role')
-    if binding:
-        if implementation:
-            result.update(status='blocked', reason='Forge and native Scout/Judge contracts are read-only, not implementation assignments')
-            return result
-        result['dispatch_agent_type'] = binding['goalbuddy_agent_type' if native else 'ordinary_agent_type']
-        result['native_contract_required'] = native
-        if native:
-            if effort(pins.get('effort')) != binding['effort']:
-                result.update(status='blocked', reason='mandatory GoalBuddy pin must be observed and qualified before dispatch')
-                return result
-        elif pins:
-            result.update(status='blocked', reason='ordinary Forge Scout/Judge needs an unpinned read-only assignment')
-            return result
     if 'candidates' in request:
         candidates = request['candidates']
     elif mode == 'default':
         settings = (preferences or {}).get('roles',{}).get(role_name,{})
         models = settings.get('preferred_models',[desired['model']])
         candidates = [{'model':m,'effort':settings.get('effort_hint',desired['effort']),'reason':'exact user-selected Default profile'} for m in models]
-    elif mode and native and not (preferences or {}).get('roles',{}).get(role_name):
-        candidates = [{'model':parent['model'],'effort':binding['effort'],'reason':'mandatory native GoalBuddy profile subject to ceilings'}]
     elif mode and consequential and not (preferences or {}).get('roles',{}).get(role_name):
         default = ROLE_PROFILES[mode].get(role_name)
         if default and default['model'] == parent['model'] and qualification(role_name, default, implementation):
@@ -354,8 +333,6 @@ def resolve(request):
         candidates = [{'model':'inherit-parent','reason':'hard work normally inherits the actual parent within normal limits'}]
     elif role_name and mode:
         candidates = role_candidates(role_name,mode,preferences,request.get('task_reason'))
-        if native and not (preferences or {}).get('roles',{}).get(role_name):
-            candidates = [{**c,'effort':binding['effort'],'reason':'mandatory native GoalBuddy reasoning, subject to ceilings'} for c in candidates]
     else:
         candidates = [{'model':'inherit-parent'}]
     if not isinstance(candidates,list):
@@ -399,8 +376,7 @@ def resolve(request):
         if mode != 'default' and (mode or role_name or implementation or consequential):
             if consequential and actual['model'] != parent['model'] and not exception:
                 reasons.append('consequential judgment retains the actual parent family')
-            native_pin_only = native and actual['model']==parent['model'] and actual['effort']==binding['effort']
-            if actual != parent and not native_pin_only and not qualified and not exception:
+            if actual != parent and not qualified and not exception:
                 reasons.append('lower or alternate profile lacks paired role qualification for this work')
         ceilings = [parent] + ([desired] if mode else [])
         for ceiling in ceilings:
@@ -419,7 +395,7 @@ def resolve(request):
                       exception_applied=exception, evidence_status='unverified-runtime',
                       qualification_id=(ex if exception else qualified or {}).get('evidence_id'),
                       known_quality_failures=[f for f in ROUTING_CATALOG.get('known_failures',{}).get(role_name,[]) if f['profile']==actual and (implementation or not f.get('coding_only'))],
-                      quality_status='qualified-for-tested-contract' if exception or qualified else 'native-contract' if native else 'parent-profile-provisional' if actual == parent else 'alternate-profile-provisional')
+                      quality_status='qualified-for-tested-contract' if exception or qualified else 'parent-profile-provisional' if actual == parent else 'alternate-profile-provisional')
         result['qualification_scope'] = (ex if exception else qualified or {}).get('scope', 'supplied benchmark contract only; not general role competence')
         if 'not general role competence' not in result['qualification_scope']:
             result['qualification_scope'] += '; not general role competence'

@@ -1,6 +1,6 @@
 ---
 name: forge-show-me-your-work
-description: "Keep a local evidence-backed decision trail for long or multi-phase work. Audit actual results and apply publication authority separately."
+description: "Keep a local evidence-backed decision trail for long or multi-phase work when the task handoff record is not enough. Audit actual results and apply publication authority separately."
 license: MIT
 ---
 # Show me your work
@@ -12,6 +12,8 @@ Read [the shared Forge runtime](../workflow-orchestrator/references/forge-runtim
 
 
 For work a human reviews after the fact, a decision trail lets them reconstruct what was decided, why, and on what evidence, without rerunning the work or reading the whole transcript. Reuse the current authoritative task/evidence record so the trail is consistent and a future agent can find it. Do not start a competing log.
+
+When the task handoff record already captures each material decision, its reason, and its evidence link, the handoff record is enough. Do not open a separate decision trail or TSV for ordinary work. Add a separate log only when a long multi-phase run, loop, or post-hoc audit needs row-by-row history or a sortable table export that the handoff record cannot hold cleanly.
 
 ## Optional TSV format
 
@@ -54,7 +56,7 @@ With explicit commit authority, include it when the work is ambitious enough tha
 
 - One row is one decision or checkpoint. If it doesn't fit on one line, the decision isn't crisp yet.
 - Append-only. A wrong call gets a new row that supersedes it. Use superseding corrections rather than rewriting the record, except for explicitly required privacy redaction.
-- Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it (the **encode-lessons-in-structure** principle skill).
+- Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it (the [encode-lessons-in-structure](../engineering-playbooks/references/principles/encode-lessons-in-structure.md) principle).
 
 ## Audit the log against the transcript
 
@@ -67,7 +69,7 @@ At handoff, compare each row with actual artifacts and the current task record. 
 
 ## Independent review of the trail
 
-Request a bounded read-only review through the orchestrator when the run's risk or breadth warrants it. The reviewer checks weak evidence, skipped proof, scope drift and unresolved risks. Another profile from the active router is optional under the active routing policy; independent framing does not require another provider or family. Report requested and observed model metadata separately and omit an unobserved model claim. Return a concise list of actionable flags or state that none were found in the reviewed scope. Do not invent an extra universal handoff gate.
+Request a bounded read-only review through the orchestrator when the run's risk or breadth warrants it. The reviewer checks weak evidence, skipped proof, scope drift and unresolved risks. Another profile from the active router is optional under the active routing policy; independent framing does not require another provider or family. Prefer another vendor's model when the router offers one within limits. Report requested and observed model metadata separately and omit an unobserved model claim. Return a concise list of actionable flags or state that none were found in the reviewed scope. Do not invent an extra universal handoff gate.
 
 ## Reviewing the trail
 

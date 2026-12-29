@@ -7,7 +7,7 @@ passed every quality test or that the running parent switched.
 ## Historical, proposed and validated configurations
 
 The unchanged historical analysis comprises 28 runs and 1,176 workers on 42 focuses.
-Its 40 matching-contract focuses exclude two pinned native GoalBuddy cases from
+Its 40 matching-contract focuses exclude two pinned cases from
 uniform-profile causal comparisons. Three main-owned roles have no isolated worker
 measurements. The frozen assignment-ledger SHA-256 is `6f1c57136d9edd2aa054e5c49f930c978717d927aef6d7b203c13964019154e2`.
 
@@ -26,12 +26,11 @@ normal workers. An accepted higher parent cannot enlarge the mode. An accepted
 lower parent may leave core worker dispatch unavailable; direct parent work does
 not satisfy an independent gate. Parent changes remain separately verified actions.
 
-The [45 × 5 mapping](role-mapping.md) is generated from the executable catalogue.
-Its [225-row evidence ledger](role-evidence.json) carries normal and fallback
+The [43 × 5 mapping](role-mapping.md) is generated from the executable catalogue.
+Its [215-row evidence ledger](role-evidence.json) carries normal and fallback
 profiles, individual historical assignment IDs, findings, raw tokens, estimated
 account credits, response rounds and duration. Default stays dynamic; its missing
-historical coverage is explicit. Main-owned and ordinary Goal roles are not
-assigned misleading native-worker historical measurements.
+historical coverage is explicit. Main-owned roles lack isolated worker measurements.
 
 ## Fresh controlled validation
 
@@ -115,9 +114,9 @@ that omission even when a more capable profile is available.
   valid non-contiguous-ID collision. Core review remains consequential work;
   lower cost alone does not justify reducing the parent's reasoning.
 
-Normal mapping evidence states: **31 newly verified**, **119 historical**,
+Original v3 mapping evidence states: **31 newly verified**, **119 historical**,
 **10 provisional**, **65 unavailable**. Unavailable includes the 45 dynamic Default
-rows, 12 preset parent-owned rows and eight ordinary Goal Scout/Judge rows.
+rows, 12 preset parent-owned rows and eight rows for two retired roles.
 Only covered profile/focus pairs receive new quality verification. Provisional
 rows retain the disclosed parent fallback with unresolved quality status.
 Supporting defaults use eligible historical criteria/checks, estimated account
@@ -133,14 +132,11 @@ the parent profile. No role-name-only ceiling escape is permitted.
   unguarded updating, whitespace updates, blank creation, duplicate retries,
   non-contiguous ID collisions and uniqueness without a replay-return branch.
 - All 14 fresh workers' effective models and efforts matched native metadata.
-  Catalogue tests cover every 225 role/mode combination, Default exactness,
+  The v3 tests covered all 225 original role/mode combinations, Default exactness,
   aliases, both ceilings, explicit limits, fallback binding, role requirements,
   preference migration, unsupported profiles and exact paired exceptions.
 - Ordinary Scout and Judge used Luna/medium through unpinned read-only agent types.
-  Native Scout used Terra/low and native Judge Terra/high, with their own
-  GoalBuddy JSON receipts. Judge rejected an unsupported completion claim.
-  These four one-shot probes establish routing/receipt behavior, not general
-  role quality. Incompatible mandatory pins are rejected before dispatch.
+  These one-shot probes only established routing and receipt behavior.
 - The independent router review found and verified fixes for missing-role bypass,
   malformed Default override fallback, parent-proposal limit bypass and rejected
   fallback when the desired model was unavailable.

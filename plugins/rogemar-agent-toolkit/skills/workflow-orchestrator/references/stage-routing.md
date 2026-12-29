@@ -1,8 +1,7 @@
 # Lifecycle stage routing
 
-Use this reference when work crosses planning, GoalBuddy preparation,
-implementation, review, or delivery. It defines entry packages, not additional
-permission. `workflow-orchestrator` remains the only skill that selects
+Use this reference when work crosses planning, implementation, review or delivery.
+It defines entry packages without granting additional permission. `workflow-orchestrator` remains the only skill that selects
 specialists or Workers.
 
 Apply the [task-handoff method contract](method-contract.md) within every execution
@@ -13,46 +12,22 @@ approved dependency-ready tasks within the existing delivery boundary.
 
 ## Entry packages
 
+`integrated-workflow` is the default entry for any task when installed.
+The other entries below are optional direct routes.
+
 | Stage | User-facing entry | Default internal contract | Output or handoff |
 | --- | --- | --- | --- |
 | Read-only planning | `create-plan` | `workflow-orchestrator`; in Codex when installed, add `plan-model-router` only for multi-PR, sprint, phased, materially mixed-risk, or explicitly routed work | An approved-plan candidate with a capability handoff |
-| Goal compilation | `goalbuddy:goal-prep` (standalone installs: `goal-prep`) | Goal Prep only; it records named capabilities without loading or executing them | `goal.md`, `state.yaml`, task scopes, verification, and stop conditions |
 | Approved programme execution | `integrated-workflow` | `workflow-orchestrator`, one matched native or portable engineering playbook, harness-specific profile selection, and `first-time-right-delivery` | Bounded implementation, evidence, PR handling, and exact-target proof within recorded authority |
-| Small direct implementation | `workflow-orchestrator` or the relevant specialist | Add `first-time-right-delivery` only when the change is non-trivial | The smallest coherent verified change |
+| Small direct implementation | `integrated-workflow` (light path) | Use `workflow-orchestrator` or the relevant specialist directly if needed. Add `first-time-right-delivery` only when the change is non-trivial | The smallest coherent verified change |
 | Standalone specialist work | The named specialist | That specialist only unless a real cross-surface dependency appears | Its documented focused artifact or evidence |
 
-Goal Prep must preserve an approved plan's capability handoff in task `inputs`
-or `constraints`; it does not execute those skills during preparation. During
-execution, the active task's scope and current evidence determine which listed
-specialists actually activate. A plan hint is not a command to load them all.
-
-### GoalBuddy context handoff
-
-Keep Goal Prep preparation-only and preserve its native board/receipt schema.
-Record essential source pointers, candidate identity and refresh conditions in
-existing task `inputs` or `constraints`; schedule source inspection for execution.
-Do not load implementation context merely to make the preparation prompt shorter.
-
-During execution, first read the charter and authoritative `state.yaml` as required
-by GoalBuddy. Then carry a focused view of the active task, oracle, authority,
-dependencies, relevant receipts, blockers and next action. Refresh it after board
-changes or uncertain recovery; retrieve historical detail when the task needs it.
-This view is transient context, not another board, persisted status schema or
-permission to skip full-board checks and final outcome coverage. Preserve native
-receipt fields and PM ownership. Apply [context efficiency](context-efficiency.md)
-within these boundaries; leave managed GoalBuddy plugin files unchanged.
-
+During execution, select specialists based on the active task and current evidence.
 When execution authorizes a new worker, follow
 [sub-agent naming](subagent-naming.md) through native naming controls or the
-handoff fallback. Keep GoalBuddy task
-IDs, native role contracts and board/receipt schemas unchanged; preparation does
-not spawn or rename agents.
-
-A task card's `harness:` field records an intended route, not permission to use
-another provider. External dispatch requires the user's existing explicit
-provider selection and compatible task/data authority. A PM-generated field or
-plan approval alone cannot grant that authority; use native authorized work or
-keep the dependent external step blocked.
+handoff fallback. External dispatch requires the user's explicit provider
+selection and compatible task and data authority. Plan approval alone cannot
+grant that authority.
 
 ## Capability preflight by stage
 
@@ -62,10 +37,6 @@ keep the dependent external step blocked.
   and any later authorization need. Inspect only capabilities installed or
   surfaced in the active harness; do not search the external marketplace. Do not install,
   authenticate, access private connector data, or perform the planned work.
-- **Goal compilation (`goalbuddy:goal-prep`):** copy the approved capability
-  handoff into task `inputs` or `constraints`. Goal Prep does not load skills,
-  call MCPs or connectors, test authentication, or activate fallbacks; schedule
-  those checks for execution.
 - **Execution (`integrated-workflow`):** revalidate the capabilities the
   active slice actually needs because surfacing and authentication may have
   changed since planning. Use the preferred route when usable and activate its
@@ -141,4 +112,3 @@ dispatch. Forge's panels, playbooks, and native agents return bounded hints to
 this same owner. Follow the router dispatch contract: named Forge modes govern
 worker profiles; the no-mode path retains parent defaults and ceilings. Saved
 preferences and parent suggestions do not change the running parent.
-Goal compilation only records these names; it does not execute Forge or routing.

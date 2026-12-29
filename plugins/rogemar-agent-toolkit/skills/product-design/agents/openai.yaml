@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Design"
+  short_description: "Take a screen from purpose to approved, built page"
+  default_prompt: "Use $product-design to design or check this screen, keeping one design record."

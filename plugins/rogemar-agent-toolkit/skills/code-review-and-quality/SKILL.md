@@ -15,7 +15,7 @@ Read applicable instructions and the requested requirements. Resolve the exact
 candidate and comparison baseline before reviewing. For a branch, compare the
 changes since its merge base with the intended base unless the user specifies
 another comparison. For local work, identify which staged, unstaged, and new
-files are in scope; preserve unrelated and private material.
+files are in scope; preserve unrelated and private material. `git diff` omits untracked files, so list them with `git ls-files --others --exclude-standard`.
 
 Discover repository and affected-subtree coding standards, including
 `CODING_STANDARDS.md` and `CONTRIBUTING.md` when present. Resolve scope and
@@ -70,7 +70,7 @@ An independent reviewer is useful for consequential ambiguity, unfamiliar
 boundaries, risky changes, or a required project gate. The selected orchestrator
 decides whether and how to dispatch through the active harness. Give a reviewer
 the requirements, baseline/candidate, bounded scope, relevant raw evidence, and
-finding format. Avoid priming it with the author's preferred verdict. Keep the
+finding format. Avoid priming it with the author's preferred verdict. Start it with a fresh context. Keep the
 reviewer read-only and the final reconciliation with the review owner.
 
 Do not require a different model, external provider, or multiple agents. A

@@ -12,6 +12,8 @@ description: Use for visual QA of web or mobile interfaces, screenshot review, s
 3. Check safe areas, clipping, scroll behavior, touch targets, icon clarity, loading/empty/error states, and dark/light theme contrast.
 4. For generated/exported images or share cards, verify aspect ratio, crop, text wrapping, theme treatment, and output quality.
 5. Compare against the product's intended feel, audience, and domain.
+6. When there is an approved drawing, compare part by part, not by eye alone: same colour space, sampled colour values, the code line and token or opacity behind each difference, every component state, and every theme the product has. A picture that looks alike is not a match.
+7. Also check what was approved but is not on the screen. Report each part as match, differs, or not checked.
 
 ## Review Heuristics
 

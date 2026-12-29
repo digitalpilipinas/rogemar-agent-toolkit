@@ -1,6 +1,6 @@
 ---
 name: forge-teach
-description: "Explain a body of work plainly so a person actually understands it. Runs the `forge-how` and `forge-why` skills and weaves what they find into one clear explanation. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'."
+description: "Explain a body of work plainly so a person actually understands it, or restate the last message in plain human language with no jargon. Full teaching runs the `forge-how` and `forge-why` skills and weaves what they find into one clear explanation; short restate mode skips them. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me', or 'say that in plain English'."
 license: MIT
 ---
 # Teach
@@ -12,6 +12,12 @@ Read [the shared Forge runtime](../workflow-orchestrator/references/forge-runtim
 
 
 **You explain what a thing is, how it works, and why it's built that way, in one plain account at the person's pace. The goal is that they understand it, not that you change anything.** For "teach me this", "help me really understand X", or "explain this change or subsystem to me".
+
+## Short restate mode
+
+When the user asks you to restate your last message in plain human language (including an explicit `$forge-bro` request), do **not** run `forge-how` or `forge-why`. Restate your last message without jargon, simply and concisely, like one human talking to another.
+
+## Full teaching mode
 
 Teach sits on top of `forge-how` and `forge-why`. Get your bearings on what the work is and what it touches, then run `forge-how` for how it works and `forge-why` for why it's that way. Those are real skill invocations that do their own digging. Blend what they find into one plain explanation, lead with what matters to the person, and go deeper when they ask. Reword freely for teaching, with one exception: keep `forge-why`'s confidence language intact (its hedges are findings, not style). Let those skills do the investigation. Don't redo it by hand.
 

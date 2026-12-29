@@ -1,11 +1,11 @@
 ---
 name: performance-profiler
-description: Use for performance investigations, profiling, or optimization involving React renders, Core Web Vitals, interaction latency, bundle size, images, virtualization, memory leaks, React Native frame drops, startup time, database/API latency, and measured evidence.
+description: Use for performance profiling and optimization. Measure and improve runtime speed and memory use. This includes React renders, Core Web Vitals, interaction latency, bundle size, images, virtualization, memory leaks, React Native frame drops, startup time, and database/API latency. Exclude build speed.
 ---
 
 # Performance Profiler
 
-Use this skill when performance matters to the task or the user reports slowness,
+Use this skill when runtime performance matters or the user reports a slow app,
 jank, high memory use, poor startup, slow queries, or bundle regressions.
 
 ## Workflow

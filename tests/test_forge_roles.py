@@ -52,8 +52,8 @@ class RoleEvidenceTests(unittest.TestCase):
     def test_evidence_covers_all_policies_and_roles(self):
         snapshot=json.loads((FILE.parents[1]/'references/role-evidence.json').read_text())
         evidence=snapshot['rows']
-        self.assertEqual(len(evidence),225)
-        self.assertEqual(len({(x['mode'],x['role']) for x in evidence}),225)
+        expected = {(mode, role) for mode in r.MODE_PROFILES for role in r.ROLES}
+        self.assertCountEqual([(x['mode'], x['role']) for x in evidence], expected)
         for x in evidence:
             self.assertTrue(x['playbook']['purpose'])
             self.assertTrue(x['qualification_scope'])
@@ -68,9 +68,6 @@ class RoleEvidenceTests(unittest.TestCase):
                 self.assertTrue(r.qualification(x['role'],x['normal'],x['role'] in r.ROUTING_CATALOG['coding_roles']))
                 self.assertIn(x['evidence_status'],('newly-verified','historically-verified'))
             elif x['kind']!='main-owned':self.assertEqual(x['evidence_status'],'provisional')
-            if x['role'] in ('goal-scout','goal-judge') and x['observation']:
-                self.assertEqual(x['observation']['contract'], 'ordinary-forge-worker')
-                self.assertFalse(x['observation']['native_goalbuddy_gate'])
 
     def test_shared_cursor_metadata_unchanged(self):
         path=ROOT/'plugins/rogemar-agent-toolkit/skills/cursor-forge-setup/references/roles.json'

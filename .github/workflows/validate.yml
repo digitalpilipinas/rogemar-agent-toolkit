@@ -1,6 +1,6 @@
 name: Validate toolkit
 
-# Hosted CI confirms; the local gate decides (docs/quality/ci-strategy.md).
+# A required hosted gate stays blocked until the owner accepts eligible local evidence.
 # Every check runs through scripts/ci.py, the same command local agents run.
 # No paths filter: release archives package docs/ and CHANGELOG.md.
 on:

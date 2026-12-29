@@ -15,6 +15,7 @@ Maintain durable, evidence-backed project lessons without turning unreviewed cha
 
 - Keep learning project-local. Never write harness memory (Codex, Cursor or other), global AGENTS.md, or another project's files unless the user explicitly requests adaptation into that target.
 - The store under `.codex/project-learning/` is the shared project location for every harness; the directory name is kept for compatibility with existing projects.
+- Product or scope decisions that change or replace work belong to decision-follow-through, not here.
 - Treat candidates as inactive. Entries in `docs/project-learning/lessons.md` are usable guidance when a person approved them or an enrolled workflow accepted them from a repository file, test file, or commit.
 - Current user instructions, repository contracts, tests, and verified current evidence override accepted lessons.
 - Never persist raw transcripts, hidden reasoning, tool output, secrets, credentials, personal data, or quoted conversation text.
@@ -86,7 +87,7 @@ approved coherent groups and recoverable application/rollback, read
 [lifecycle maintenance](references/lifecycle-maintenance.md). These extend the
 existing writer and do not automatically enroll a project or change old records.
 
-When the owner authorizes evaluating enrolled projects' accepted lessons for shared-skill improvements, inspect an accepted source entry and current canonical target skill. Prefer an existing type, lint, schema or small tested guard when it can prevent the mistake better than prose. Keep context-dependent rules as bounded guidance.
+When the owner authorizes evaluating enrolled projects' accepted lessons for shared-skill improvements, inspect an accepted source entry and current canonical target skill. Prefer an existing type, lint, schema or small tested guard when it can prevent the mistake better than prose. Check a test used this way with two imagined edits: break the behavior and it must fail; change only the internals and it must still pass. Keep context-dependent rules as bounded guidance.
 
 Capture a proposal in the toolkit repository's existing store using `proposal` metadata and `--source-root`; the CLI validates the accepted source ID/evidence strength and target path boundaries. Record the exact allowed files and required validation. This prepares an inactive proposal only, never edits another repository, installs a skill or promotes a lesson. Present the concrete target and patch intent for approval; apply an approved patch as a separately scoped task and validate it before synchronizing the installation. Approved proposals do not grant blanket global authority.
 

@@ -20,3 +20,7 @@ Before planning, resuming, or switching harnesses, check
 Reconcile the record with current Git state and instructions, then briefly state
 what was loaded and the next action. Keep records current at meaningful task
 transitions; they do not override this file or authorize commits/publication.
+
+## Start of a task
+
+At the start or resume of any task in this repository, run the `project-readiness` skill before planning or execution.

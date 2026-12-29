@@ -1,6 +1,0 @@
-interface:
-  display_name: "Integrated Workflow (legacy name)"
-  short_description: "Compatibility entry for Integrated Workflow"
-  default_prompt: "Use $deliver-approved-programme to continue my approved work through Integrated Workflow."
-policy:
-  allow_implicit_invocation: false

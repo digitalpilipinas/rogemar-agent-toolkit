@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { WatcherQueryError } from "./github.ts";
+import { GhGitHubReader, parseFastCheck, WatcherQueryError } from "./github.ts";
 import {
   applyQueueSnapshot,
   assessGitHubMerge,
@@ -197,6 +197,36 @@ it("attributes a stack wait to the PR whose checks are pending, not the bottom",
     frontier: { number: 21 },
     pending: [{ name: "upstack-build" }],
   });
+});
+
+it("blocks on an unresolved thread after 100 resolved threads", async () => {
+  const gh = new GhGitHubReader(async args => {
+    if (args.some(arg => arg.includes("query ThreadComments(")))
+      return { data: { node: { comments: { nodes: [], pageInfo: { hasNextPage: false } } } } };
+    const next = args.includes("after=page2");
+    const nodes = next ? [{ id: "late", isResolved: false }]
+      : Array.from({ length: 100 }, (_, i) => ({ id: String(i), isResolved: true }));
+    const reviewThreads = { nodes, pageInfo: { hasNextPage: !next, endCursor: next ? null : "page2" } };
+    return { data: { repository: { pullRequest: { reviewThreads } } } };
+  });
+  const reader = { ...fakeReader(), reviewThreads: gh.reviewThreads.bind(gh) };
+  const row = await readSnapshot({ reader, context: context(1), pendingHistory: "include", allowDraft: false });
+  expect(classifyPr(row)).toMatchObject({ blocker: { kind: "review-threads", threads: [{ id: "late" }] } });
+});
+
+it("reports owner action as a merge gate even on a green head, without masking CI failures", async () => {
+  const gate = parseFastCheck({ name: "Code Review Gate", state: "ACTION_REQUIRED", bucket: "fail" });
+  const approval = { kind: "merge-gate", reason: "owner-approval-required" };
+  for (const [checks, blocker] of [
+    [[gate], approval],
+    [[gate, pendingCheck()], approval],
+    [[gate, failedCheck()], { kind: "failing-checks" }],
+  ] as const) {
+    const reader = fakeReader({ rollupPages: [{ checks, endCursor: null }] });
+    const row = await readSnapshot({ reader, context: context(1), pendingHistory: "omit", allowDraft: false });
+    expect(classifyPr(row)).toMatchObject({ blocker });
+    expect(selectTierMajorStackDecision([row])).toMatchObject({ blocker });
+  }
 });
 
 it("waits on a draft while checks are pending, then reports the draft gate", async () => {

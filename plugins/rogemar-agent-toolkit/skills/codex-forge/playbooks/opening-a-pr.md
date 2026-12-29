@@ -3,7 +3,7 @@
 Prepare a reviewable change; publish only with commit, push and PR authority appropriate to the current request. Routine local implementation does not imply publication.
 
 1. Inspect repository instructions, branch, remotes, status, diff and existing PR. Preserve unrelated work. Use a separate worktree when isolation is needed; do not reset a dirty checkout or move other work without authority.
-2. Review the actual diff and run relevant checks. Apply `forge-no-comments` only where comment cleanup helps and preserve necessary comments and suppressions. Use `forge-technical-writing` and `forge-unslop` for the description without imposing prose rules over the repository template.
+2. Review the actual diff and run relevant checks. Keep necessary comments and suppressions; run `forge-no-comments` only when the owner asks for comment cleanup. Use `forge-technical-writing` and `forge-unslop` for the description without imposing prose rules over the repository template.
    Use concise before/after evidence when it makes the behavior clear, and name
    material reversal limits. Handoffs link the accepted plan, candidate, findings
    and next action; carry applicable methods and refresh conditions rather than

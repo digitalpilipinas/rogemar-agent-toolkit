@@ -1,20 +1,25 @@
 ---
 name: "playwright"
-description: "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script."
+description: "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script. Use the host's browser tool instead when it can provide the required evidence and the CLI is optional."
 ---
 
 
 # Playwright CLI Skill
 
-Drive a real browser from the terminal using `playwright-cli`. Prefer the bundled wrapper script so the CLI works even when it is not globally installed.
-Treat this skill as CLI-first automation. Do not pivot to `@playwright/test` unless the user explicitly asks for test files.
+For a page check that does not require the CLI, use the host's browser tool if
+it can perform the interactions and capture the required evidence. Skip CLI
+setup in that case.
+
+If the task requires terminal automation or the host tool falls short, drive a
+real browser with `playwright-cli`. Prefer the bundled wrapper script so the CLI works even when it is not globally installed.
+Do not pivot to `@playwright/test` unless the user explicitly asks for test files.
 
 ## Prerequisite check (required)
 
 This check applies to the CLI route. If the active host already provides a suitable
-browser tool, it may perform the same snapshot, interaction and evidence loop when
-the CLI is unavailable. Keep the existing wrapper as the CLI fallback. Loading this
-skill does not authorize a new global installation or a permission bypass.
+browser tool, it may perform the same snapshot, interaction and evidence loop.
+Keep the existing wrapper as the CLI fallback. Loading this skill does not
+authorize a new global installation or a permission bypass.
 
 Before proposing commands, check whether `npx` is available (the wrapper depends on it):
 

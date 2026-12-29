@@ -36,6 +36,7 @@ Prefer no new test over a bad test. A bad test is one that mostly tests mocks, e
 - Do not change tests merely to match a wrong implementation.
 - Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear.
 - Keep the regression test focused on the bug; avoid broad fixture churn or unrelated coverage expansion.
+- **Mock drift.** A boundary mock must not return, raise or write what the real dependency never would. Take its behavior from a recorded response, the dependency's docs or types, or a contract test.
 - Do not add tests when the practical signal is weak; use manual or scripted verification and say why.
 - If the bug is flaky, make the test deterministic where possible and document the signal being locked down.
 - If the bug exposes a broader class of failures, first land the focused regression path, then consider additional sibling coverage.

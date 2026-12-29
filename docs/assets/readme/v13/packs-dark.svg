@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
 <title id="t">Core and optional packs</title>
-<desc id="d">A fresh install is the seven-skill core: workflow-orchestrator, create-plan, first-time-right-delivery, bug-triage, code-review-and-quality, code-review-tests and project-readiness. Optional packs add engineering, design, web, mobile, data and security, content, release and research work.</desc>
+<desc id="d">A fresh install is the fourteen-skill core: workflow-orchestrator, create-plan, first-time-right-delivery, bug-triage, code-review-and-quality, code-review-tests, project-readiness, ask-the-owner, decision-follow-through, forge-ketchup, forge-reframe, design-principles, project-goals and empirical-research. Optional packs add engineering, design, web, mobile, data and security, content, release and research work.</desc>
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#22D3EE" stroke-opacity="0.07" stroke-width="1"/></pattern>
 <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
@@ -22,24 +22,38 @@
 <path d="M1080,680 L1080,656 L1110,626 L1190,626 L1220,596 L1280,596" fill="none" stroke="#22D3EE" stroke-width="1.4" stroke-opacity="0.38" stroke-linejoin="round"/>
 <circle cx="1280" cy="596" r="3.5" fill="none" stroke="#22D3EE" stroke-opacity="0.38" stroke-width="1.4"/>
 </g>
-<text x="50" y="58" font-size="26" font-weight="700" fill="#EAF0FA" text-anchor="start">Start with seven. Add packs when the project needs them.</text>
+<text x="50" y="58" font-size="26" font-weight="700" fill="#EAF0FA" text-anchor="start">Start with fourteen. Add packs when the project needs them.</text>
 <rect x="50" y="96" width="470" height="540" rx="18" fill="#172350" stroke="url(#beam)" stroke-width="2.4"/>
 <text x="78" y="146" font-size="30" font-weight="700" fill="#EAF0FA" text-anchor="start">Core</text>
-<text x="78" y="176" font-size="15" font-weight="400" fill="#B4C0DA" text-anchor="start">Installed by default, 7 skills</text>
-<rect x="74" y="206" width="422" height="42" rx="21" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
-<text x="98" y="233" font-size="17" font-weight="600" fill="#67E8F9" text-anchor="start">workflow-orchestrator</text>
-<rect x="74" y="260" width="422" height="42" rx="21" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
-<text x="98" y="287" font-size="17" font-weight="600" fill="#67E8F9" text-anchor="start">create-plan</text>
-<rect x="74" y="314" width="422" height="42" rx="21" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
-<text x="98" y="341" font-size="17" font-weight="600" fill="#67E8F9" text-anchor="start">first-time-right-delivery</text>
-<rect x="74" y="368" width="422" height="42" rx="21" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
-<text x="98" y="395" font-size="17" font-weight="600" fill="#67E8F9" text-anchor="start">bug-triage</text>
-<rect x="74" y="422" width="422" height="42" rx="21" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
-<text x="98" y="449" font-size="17" font-weight="600" fill="#67E8F9" text-anchor="start">code-review-and-quality</text>
-<rect x="74" y="476" width="422" height="42" rx="21" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
-<text x="98" y="503" font-size="17" font-weight="600" fill="#67E8F9" text-anchor="start">code-review-tests</text>
-<rect x="74" y="530" width="422" height="42" rx="21" fill="#111A33" stroke="#8B5CF6" stroke-width="1.5"/>
-<text x="98" y="557" font-size="17" font-weight="600" fill="#C4B5FD" text-anchor="start">project-readiness</text>
+<text x="78" y="176" font-size="15" font-weight="400" fill="#B4C0DA" text-anchor="start">Installed by default, 14 skills</text>
+<rect x="74" y="194" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="213" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">workflow-orchestrator</text>
+<rect x="74" y="225" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="244" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">create-plan</text>
+<rect x="74" y="256" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="275" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">first-time-right-delivery</text>
+<rect x="74" y="287" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="306" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">bug-triage</text>
+<rect x="74" y="318" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="337" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">code-review-and-quality</text>
+<rect x="74" y="349" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="368" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">code-review-tests</text>
+<rect x="74" y="380" width="422" height="27" rx="13.5" fill="#111A33" stroke="#8B5CF6" stroke-width="1.5"/>
+<text x="98" y="399" font-size="15" font-weight="600" fill="#C4B5FD" text-anchor="start">project-readiness</text>
+<rect x="74" y="411" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="430" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">ask-the-owner</text>
+<rect x="74" y="442" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="461" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">decision-follow-through</text>
+<rect x="74" y="473" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="492" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">forge-ketchup</text>
+<rect x="74" y="504" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="523" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">forge-reframe</text>
+<rect x="74" y="535" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="554" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">design-principles</text>
+<rect x="74" y="566" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="585" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">project-goals</text>
+<rect x="74" y="597" width="422" height="27" rx="13.5" fill="#111A33" stroke="#22D3EE" stroke-width="1.5"/>
+<text x="98" y="616" font-size="15" font-weight="600" fill="#67E8F9" text-anchor="start">empirical-research</text>
 <path d="M520,366.0 L568,366.0" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
 <circle cx="568" cy="366.0" r="5" fill="#8B5CF6"/>
 <text x="590" y="120" font-size="14" font-weight="700" fill="#67E8F9" text-anchor="start" letter-spacing="1.5">OPTIONAL PACKS</text>

@@ -52,8 +52,8 @@ a new installation or plugin activation.
 
 - `ponytail`: challenge speculation, trace callers and prefer existing code,
   standard-library or native features before new custom abstractions/dependencies.
-- `ponytail-review`: scoped complexity evidence in the same finding ledger, not
-  correctness/security/merge approval.
+- `ponytail-review` and `ponytail-audit`: scoped complexity evidence in the same
+  finding ledger, not correctness/security/merge approval.
 - `ponytail-debt`: on an explicit debt-report request, collect existing shortcut
   markers and revisit triggers. Reuse existing records; do not insert markers
   merely to populate a new ledger.
@@ -123,7 +123,8 @@ assigned scope and feeds the same consolidated finding and convergence process.
 
 ## PR helper skills
 
-When `autopilot` or `autofix` assists an active ready-PR cloud wave, it consumes the same
+When `autopilot` or `coderabbit-autofix` assists an active ready-PR cloud wave,
+it consumes the same
 [cloud barrier and allowance](coderabbit-review.md#ready-pr-coderabbit-and-codex).
 Its polling or comment-processing loop cannot launch a separate review cycle,
 reset counts, or validate/fix one cloud provider's feedback while the other is

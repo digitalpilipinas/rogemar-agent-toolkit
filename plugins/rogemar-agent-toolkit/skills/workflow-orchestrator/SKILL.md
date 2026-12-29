@@ -5,411 +5,188 @@ description: Use for non-trivial coding work that spans brainstorming, research,
 
 # Workflow Orchestrator
 
-Follow the [applicable method contract](references/method-contract.md) at entry, every task handoff and delegation,
-material changes, resume and acceptance. Select relevant methods automatically; preserve one owner,
-required evidence and the original working fallback. Query the routing index only
-for the current task; do not load or activate the whole catalog.
+Use this skill to decide what work to do, which methods to use and what evidence is enough.
+The main agent runs this workflow and alone dispatches specialists and workers.
+It owns the goal and can write code.
+This skill has no default model or separate coordinator.
+Keep decisions, integration and final validation with that agent.
 
-For material assignments, retries, action binding or intent ambiguity, apply
-[the operating contract](references/operating-contracts.md) within the existing
-plan and receipts. Use its read-only helper for declared-state checks when useful;
-it is not another dispatcher, sandbox, approval system or mandatory small-task gate.
+1. At entry, resume or a host change, run read-only [project-readiness](../project-readiness/SKILL.md) once, then use [task handoff discovery](references/task-handoff-discovery.md) before choosing a plan.
+2. Tell the user which record you loaded and the next action, or where you looked and what is missing.
+3. [Classify the request and risks](references/task-checks.md#classify-work) against repository rules, current files and user constraints.
+4. Define the outcome, scope, evidence and [open decisions](references/task-checks.md#define-the-outcome).
+5. Automatically select the smallest useful set of installed methods and verify the tools they need.
+6. Choose one execution strategy and assign only authorized work.
+7. Verify the integrated change and hand off the result with evidence.
 
-At task start/resume, before acceptance and at verified completion, apply the shared
-automatic checkpoints in the installed `engineering-playbooks/references/agent-friendly-workflow.md` when a project verification map or learning enrollment exists. Select the actions without waiting for skill names; preserve task authority and required evidence. If that optional pack is absent, inspect the project’s recipes and existing gate record directly; do not install a pack implicitly.
+Follow the [method contract](references/method-contract.md) at entry, handoff, delegation, material changes, resume and acceptance.
+Query [skill-routing.json](references/skill-routing.json) for this task alone. Do not load or activate the whole catalog.
+Preserve one owner, required evidence and the original working fallback.
+Separate facts, assumptions, decisions and open questions.
+If a missing decision changes implementation, pause the affected work and ask a focused question or offer bounded options.
 
-Only when a Codex, Cursor, Claude, or Universal Forge route is active, follow the shared [Forge mode and status contract](references/forge-mode-status.md) at entry,
-resume and dispatch: explicit request → task mode → saved preference; ask once
-if none exists. Show role, model, effort, mode and evidence status without
-repeated introductions. Setup inspection alone does not require a mode choice
-or write preferences; apply the prompt when beginning a Forge execution task.
-Generic/core-only workflows do not prompt for a Forge mode or emit Forge labels.
+## Open what the situation needs
 
+| Situation | Open |
+| --- | --- |
+| Work pauses, the owner returns or asks for status, or a batch ends | [forge-ketchup](../forge-ketchup/SKILL.md) if installed, for a read-only update that lists decisions waiting for the owner |
+| New feature, project or plan in everyday words, or planning in an unfamiliar domain | [forge-reframe](../forge-reframe/SKILL.md) if installed, once per feature |
+| "Should we build, adopt or change X?" | [empirical-research](../empirical-research/SKILL.md) if installed, before planning it |
+| A durable owner preference, a repeated decision or no principles to decide by | [design-principles](../design-principles/SKILL.md) if installed |
+| Success of the project or a subsystem needs a measure | [project-goals](../project-goals/SKILL.md) if installed |
+| Material assignment, retry, checking an action against its approval or unclear intent | [Operating contracts](references/operating-contracts.md) and [when to check assignment records with `workflow_contracts.py`](references/dispatch-details.md#operating-checks) |
+| Project verification map or learning enrollment | [Automatic checkpoints](references/dispatch-details.md#operating-checks) at start or resume, acceptance and verified completion |
+| Authorized global or project instruction alignment | [Shared core and host templates](references/task-checks.md#shared-instructions) |
+| Planning, implementation or PR delivery | [Stage routing](references/stage-routing.md) |
+| Broad audit, independent migrations or a backlog of failing checks | [Bounded dynamic workflows](references/dynamic-workflows.md) only when repeated coordination pays off |
+| Large outputs, repeated reads or long handoffs | [Context efficiency](references/context-efficiency.md) |
+| Specialist suggests delegation | [Skill collaboration](references/skill-collaboration.md) |
+| Checks, repeated failures or reuse of evidence | [Verification efficiency](references/verification-efficiency.md) |
+| Review providers overlap | [Provider routing](references/provider-routing.md) |
 
-Coordinate a coding task across its lifecycle without duplicating specialist
-skills. Use this skill to decide what kind of work is needed, what evidence is
-required, which installed capabilities apply, and when the task should pause.
+Keep small or coupled tasks on the ordinary route.
+Preserve decisive evidence and freshness without starting a second acceptance cycle.
+When installed, `integrated-workflow` is the default entry for any task and maintains task records.
+Otherwise follow the approved plan and required checks directly.
+`create-plan` and Forge remain optional direct entries.
+When the host runs assigned work, the same model, authority and review limits apply.
+Discovery alone starts no programme and grants no publication rights.
 
-## Automatic Codex Forge dispatch
+## Authority and delivery limits
 
-When Codex Forge is active, automatically use the installed `plan-model-router` for
-EVERY justified new worker assignment. Follow its
-`plan-model-router/references/dispatch-contract.md` contract:
-read saved preferences and current runtime capabilities, select the task role,
-run the resolver, and copy its qualified model/effort into the actual native
-spawn arguments. Do not stop at a mapping table or recommendation. Re-resolve
-after mode changes; a changed profile requires a fresh compatible assignment.
-
-Codex Default, Peak, Balanced, Lean and Economy share one executable catalogue
-owned by the router. Normal workers obey both mode and accepted actual-parent
-ceilings; only verified exact hard-role exceptions may exceed either ceiling. Default
-uses the exact selected profile. The no-mode route retains parent ceilings.
-Main-owned coordination and integration remain with the current main agent.
-A desired parent profile is advisory unless a supported live control applies it.
-Never recursively activate Forge or start a second coordinator when one is active.
-
-## Cursor Forge dispatch
-
-Cursor Forge uses `cursor-forge-setup` as the primary role/profile resolver.
-Read its saved native mappings, qualify task fit and pins, then apply exact
-supported settings to the native worker call. The universal router is fallback
-only for unavailable adapter/mappings; it cannot bypass owner limits, rejected
-configuration or required evidence. Keep this same orchestrator as sole dispatcher.
-
-## Claude Forge dispatch
-
-Claude Forge uses `claude-forge-setup` as the primary role/profile resolver.
-Read its saved Claude mappings, qualify them against the live Claude worker
-tool, then apply only settings that tool accepts. The universal router is
-fallback only for an unavailable adapter or mapping. It cannot bypass owner
-limits, a rejected configuration, or required evidence. Do not import Codex or
-Cursor model IDs. Keep this same orchestrator as sole dispatcher.
-
-## Shared instruction maintenance
-
-For an authorized global/project instruction alignment task, use the
-[shared working core](references/global-working-instructions.md) and the matching
-[Codex](references/harness-instructions/codex.md), [Cursor](references/harness-instructions/cursor.md),
-[Claude](references/harness-instructions/claude.md), [Bitrig](references/harness-instructions/bitrig.md)
-or [Devin](references/harness-instructions/devin.md) adapter. They are opt-in
-source templates for supported instruction surfaces, not automatically applied
-settings or authority to overwrite existing guidance. Keep project policy in its
-repository; preserve local differences and verify loading separately from copying.
-
-## Core routing
-
-1. Classify the request as answering, research, brainstorming, planning,
-   design, implementation, diagnosis, review, release, or monitoring.
-2. Inspect repository instructions, current state, relevant files, constraints,
-   and available tools before making repository-specific claims.
-3. Identify the affected surfaces and risk lenses: UX, data, authorization,
-   privacy, security, compatibility, performance, accessibility, operations,
-   or documentation.
-4. Select the smallest effective specialist set. Use sub-agents for independent,
-   naturally parallel work and for bounded implementation slices when the task,
-   approved plan, or Rogemar explicitly authorizes delegation. Do not force the
-   main agent to repeat work that an authorized worker can complete safely.
-5. Separate facts, assumptions, decisions, open questions, and evidence.
-
-At task entry or a harness switch, apply [task handoff discovery](references/task-handoff-discovery.md)
-before selecting a new plan. Briefly identify the loaded task record and next
-action, or the bounded search and remaining gap. Integrated Workflow owns updates
-to those records; discovery alone starts no programme or publication.
-
-## Shared methods and native harness bindings
-
-For check cadence, repeated-failure discipline and evidence reuse, see
-[verification efficiency](references/verification-efficiency.md).
-
-Use the shared `engineering-playbooks` method for substantive engineering work when installed. In Codex, prefer the complete installed `codex-forge` implementation of that method. In Cursor, prefer installed `cursor-forge`, otherwise native PStack with reconciled dispatch ownership. On Claude, prefer installed `claude-forge` with `claude-forge-setup`. Elsewhere prefer `universal-forge` with `universal-plan-model-router`, falling back to the shared method if absent. Honor an explicit compatible entry choice and a declared `Harness: <name>`; a name does not prove live capabilities. Other harnesses use their own exposed models and tools. Select one execution owner; do not run the native and portable workflows twice.
-
-This orchestrator alone dispatches specialists and workers. For Codex, classify
-each assignment before resolving: set `implementation: true` for code-producing
-work and `consequential: true` for security or architectural judgment. Protected
-roles cannot opt out. Routine work may use paired-qualified lower profiles; a
-parent fallback cannot replace required independence or hide a quality failure.
-For Codex, preserve exact-generation IDs in dispatch and receipts. Read support
-profiles from the router catalogue; do not rewrite saved pins or transfer old
-qualifications when a new generation becomes available.
- Each playbook supplies methods and bounded hints. For Codex workers, use installed `plan-model-router` at materially different packages or dispatch boundaries, preserving its runtime contract: Codex modes enforce both normal ceilings, verified role exceptions and exact Default profiles; the no-mode route retains parent ceilings. Other harnesses use their actual model controls and inherit the parent when controls or identity are unavailable. Never import Codex or Cursor model names into another harness or invent a selector. Record requested and observed profiles only when delegation is material; unavailable identity remains Unverified.
-
-`create-plan` owns planning. `code-review-and-quality` owns the independent review and may request focused `code-review-tests` evidence. CodeRabbit and harness-native reviewers are separate evidence providers; consolidate findings by root cause without relabeling their verdicts. They are required only when the approved acceptance contract requires them.
-When CodeRabbit is selected, invoke its own installed skill for a full review of
-the agreed candidate. Keep its procedure and verdict independent; do not replace
-it with a shortened shared review or a sample of the diff. See
-[provider routing](references/provider-routing.md) for overlapping installations.
-
-When Integrated Workflow is installed and owns an active ready-PR cloud review
-wave, carry existing per-provider counts, candidate coverage and pending states
-through handoffs. Follow [delivery review routing](references/provider-routing.md#delivery-review-cadence)
-before consolidating, validating cloud findings or dispatching cloud-review fixes;
-do not create a second review loop. Selected local providers retain full agreed
-coverage and local reconciliation at the existing cadence. Outside that lifecycle, retain the task's
-own acceptance requirements rather than mandating both cloud providers.
-Follow the [review support/decision handoff](references/provider-routing.md#review-support-and-decision-roles)
-locally and in the cloud: Luna collection and consolidation do not validate findings
-or make minimum-scope or implementation decisions. Preserve the active delivery
-workflow's review cadence and acceptance requirements.
-
-For a programme, use `integrated-workflow` if installed; otherwise preserve the approved plan and gates directly. Missing optional packs do not block adequate in-scope work. Keep trivial direct work proportional.
+- Keep planning read-only.
+- Delegate only when the task, approved plan or owner authorizes it.
+- A worker cannot expand the user's authority.
+- Obtain authority before installing, enabling, authenticating, spending credits, accessing private data, exposing files or changing external or shared state.
+- Never expose secret values.
+- Require applicable approval for deletion, destructive actions, production changes, publication, merge and deployment.
+- Preserve repository protections, required reviews, owner approvals and the approved delivery limit.
+- A plan, tool, template, role or strategy grants no extra permission.
+- Never install a missing pack implicitly.
+- Missing optional capabilities do not block adequate in-scope work.
+- Report any missing required evidence at the step it blocks.
 
 ## Capability preflight
 
-For non-trivial work—and always before choosing a manual, CLI, or other
-workaround—derive the capabilities needed from the task, repository, affected
-surfaces, and risk. Inspect the capability catalog exposed in the current
-environment for relevant skills and surfaced plugin, MCP, connector, app, or
-tool routes. The user does not need to name ordinary helpful capabilities.
+For non-trivial work and before any workaround, [check available capabilities](references/dispatch-details.md#discover-capabilities).
+Do not assume a stack or tool.
+Infer technology, tools and risks from the project and explicit constraints.
+Inspect relevant installed skill descriptions and the live tool registry separately.
+Check actual access before relying on a service.
+Limit discovery to installed or surfaced options unless the owner requests a marketplace search.
+Use one primary route.
+Use a fallback only if the primary cannot meet the task or evidence requirements.
+Run both only for required independent evidence or at the owner's request.
+If inspection fails, mark that layer Unverified and explain the limits of the safest local fallback.
+Skip broad discovery for known files with a sufficient local route.
+Refresh only when the next phase needs different capabilities.
 
-- Discover in layers: inspect skill names and descriptions, expand only the
-  relevant members of any namespaced or specialist family, and inspect the
-  surfaced live tool/MCP/app/connector registry separately. A live tool may be
-  available without a matching skill, while an installed plugin may expose no
-  callable tool. Do not load an entire family or activate overlapping routes.
-- Limit automatic discovery to capabilities already installed or surfaced in
-  the active harness environment. Installed marketplace plugins participate like
-  any other installed plugin; do not search the external marketplace or suggest
-  a new installation unless the owner separately asks for that discovery.
-- Distinguish installed or advertised from usable. Before relying on a live
-  route, verify that its underlying tool is surfaced and, when material,
-  enabled and authenticated. A skill or plugin name alone is not proof of
-  callable access.
-- Choose one primary route and only the fallback needed if that route is
-  unavailable, unsuitable, or outside the approved evidence boundary. Do not
-  run a fallback alongside a healthy primary unless independent evidence is
-  required or the owner asks for both.
-- Discovery does not grant authority. Do not install, enable, authenticate,
-  spend credits, access private connector data, expose new files, or perform an
-  external mutation unless the task or owner authorizes that action.
-- If an installed capability layer cannot be inspected, record that layer as
-  Unverified and use the smallest safe repository-local fallback. State the
-  resulting evidence limitation instead of implying integration success.
+## Harness and engineering methods
 
-Skip broad capability discovery for a simple known-file task whose existing
-local route is sufficient. Re-run the targeted preflight at a phase boundary
-when the next phase needs materially different live capabilities.
+A harness is the host running the agent.
+A profile specifies the model and reasoning effort.
+Honor a compatible explicit entry or `Harness: <name>`. A name does not prove live capabilities.
+Use installed `engineering-playbooks` for substantive engineering work through one compatible entry.
+Do not run native and portable workflows twice.
+
+| Harness | Preferred entry | Worker profile |
+| --- | --- | --- |
+| Codex | `codex-forge` | [Codex workers](references/dispatch-details.md#codex-workers) via `plan-model-router` |
+| Cursor | `cursor-forge`, otherwise native PStack under this dispatcher | [Cursor workers](references/dispatch-details.md#cursor-workers) via `cursor-forge-setup` |
+| Claude | `claude-forge` | [Claude workers](references/dispatch-details.md#claude-workers) via `claude-forge-setup` |
+| Devin | `devin-forge` | Use the saved mode and `devin_mode` table in `devin-forge` |
+| Antigravity CLI | `agy-forge` | [Antigravity workers](references/dispatch-details.md#antigravity-workers) via the saved role table and overrides |
+| Other hosts | `universal-forge`, otherwise the shared method | `universal-plan-model-router` with actual native controls |
+
+For Codex, Cursor, Claude, Antigravity, Devin and Universal Forge, follow [mode and status](references/forge-mode-status.md) at entry, resume and dispatch.
+Resolve [Forge profiles](references/dispatch-details.md#forge-profiles) from the explicit request, then task mode, then saved preference.
+Ask once if none exists for Forge execution.
+Skip mode prompts for setup inspection and generic or core-only work.
+Keep Forge labels out of generic work.
+Show role, model, effort, mode and evidence status without repeated introductions.
+
+Never import another host's model IDs or invent controls.
+If controls or identity are unavailable, inherit the parent only when host rules and owner limits allow it.
+Verify parent changes through supported live controls.
+For a refused or unavailable helper, use the [helper fallback](references/forge-mode-status.md#helper-fallback).
+On Antigravity, also apply `agy-forge/SKILL.md` under “Helper fallback” before inheriting a model.
+Cursor and Claude may use the universal router only for an unavailable adapter or mapping.
+Never bypass rejected configuration, owner limits or required evidence.
 
 ## Delegation policy
 
-For an authorized broad audit, independent migration packages or an actual backlog
-of failing checks, select [bounded dynamic workflows](references/dynamic-workflows.md)
-when repeatable coordination earns its cost. Keep small or coupled work on the
-ordinary route. The native executor implements this owner's approved assignments;
-it is not a second coordinator. Preserve existing model, authority and review gates.
+The main agent remains a writer and owns requirements and synthesis.
+Use [worker selection](references/dispatch-details.md#choose-workers) only when a separate context improves the result enough to justify coordination and validation.
+Keep trivial work proportional.
+Use no workers for trivial or serial work.
+Default to at most three workers and one nesting level.
+Treat specialist hints as advice.
+Never recursively start Forge or a second coordinator.
 
-For every justified new sub-agent, in default operation or any Forge route,
-follow [sub-agent naming](references/subagent-naming.md) after native profile
-qualification: role, task, model and native reasoning in the supported naming
-field, or the ordinary handoff when unavailable; keep mode in status and receipts.
+Capture parent model and reasoning before dispatch.
+Apply [profile limits](references/dispatch-details.md#profile-limits) and native policy.
+Record requested and observed profiles for material delegations.
+If unverified, say so and never claim enforcement.
+Use the host's role and permission contract when choosing a worker type.
+After qualification, apply [sub-agent naming](references/subagent-naming.md) in every mode.
+Record role, task, model and native reasoning in the supported name or handoff.
+Keep mode in status and receipts.
 
-The main agent owns the goal, final decisions, synthesis, and validation. This
-skill owns delegation policy and should be the only orchestration layer that
-decides whether a worker is needed.
-
-The current main agent performs the orchestrator role and remains an
-implementation-capable owner of integration, synthesis and final validation.
-This skill has no separate default AI model and does not spawn a coordinator.
-The selected harness's Forge adapter and router qualify worker profiles; any
-requested parent-model change requires supported controls and verified effect.
-
-Before delegating, decide whether a fresh context materially earns its cost.
-Delegate only when independent investigation, a bounded specialist lens, an
-independent counterexample, or a safely partitioned package will improve the
-outcome more than its coordination, context, and validation cost. Keep
-synthesis, requirements, integration, and final judgment with the main agent.
-
-For large outputs, repeated reads or long handoffs, apply
-[context efficiency](references/context-efficiency.md). Preserve decisive evidence
-and freshness while reducing repeated work; do not add another acceptance cycle.
-
-Choose a surfaced custom-agent type for its behavioral and permission contract,
-not as a permanent model assignment. Role intent may be explorer, investigator,
-implementation worker, debugger, reviewer, architect, or bounded experiment
-worker; the main agent normally synthesizes. Use the role guidance in
-the active harness's profile controls when a profile is needed; Codex uses installed `plan-model-router`.
-
-- Delegate safe, independent, read-heavy work when authorized and useful.
-  Delegated writes require existing user-authorized execution and a bounded
-  worker scope; approval of a planning-only artifact does not authorize writes.
-- The main agent may delegate only authority already granted by the user.
-  External actions, destructive operations and shared-state writes retain their
-  applicable user authorization; a worker assignment cannot expand it.
-- Limit default concurrency to three workers and nested delegation to one
-  level. Use zero workers for trivial or serial work, one for one independent
-  stream, and two or three only for proven-disjoint evidence or write scopes.
-- Give each worker one bounded role, one owned surface or file set, explicit
-  non-goals, acceptance criteria, required verification, stop conditions, and a
-  structured evidence contract. Include `allowed_files` (or an equivalent
-  exact scope) for write workers.
-- Assign search, QA, build, and test work to workers when a separate context
-  helps. Those workers may read and write inside `allowed_files`. A worker that
-  only looks, or only judges a diff, stays read-only. The parent supervises,
-  integrates, and remains a writer. Apply the shared writer policy, permit
-  sequential workers when dependencies require them, and never allow two writers
-  to edit the same file or surface at the same time.
-- Follow [writer isolation](references/writer-isolation.md) for shared-worktree
-  eligibility, isolated worktrees and serialization. Account for the main agent
-  and shared databases, generated outputs and runtime resources.
-  Preserve unrelated work in every lane. Report conflicts rather than reverting
-  others' edits. The main agent inspects and reconciles the combined diff and
-  performs or directs final integrated validation.
-- Capture the parent model and reasoning effort before spawning. In a Codex
-  mode, enforce both normal ceilings or its verified exact hard-role exception.
-  Other harnesses retain their native policy. Without a mode, enforce both ceilings.
-- Treat a role's stated model or effort as a desired profile, never a bypass of
-  mode membership, either normal ceiling, or an explicit limit. Record requested and observed profiles. Requalify a sufficient permitted
-  profile or report the constraint; never silently clamp or drop overrides.
-- Without a named mode, if a worker needs more capability than the parent ceiling permits, mark the
-  handoff `ceiling-constrained` and return the unresolved work to the main
-  agent or Rogemar.
-- If worker model or effort cannot be verified, report it as Unverified and do
-  not claim the ceiling was enforced.
-- Gather concise worker receipts rather than raw intermediate output. Preserve
-  independent evidence long enough for reconciliation, then make one main-agent
-  decision against the actual diff and validation.
-
-Specialist skills may declare delegation hints, recommended roles, evidence,
-and escalation conditions. They must not create unrestricted or recursive
-spawning rules.
-
-Use [skill-collaboration.md](references/skill-collaboration.md) as the shared
-contract for specialist-to-orchestrator handoffs. A specialist skill may
-describe a collaboration hint using that contract, but the hint is advisory;
-the orchestrator decides whether and when to activate it.
-
-For work that moves through planning, GoalBuddy preparation, implementation,
-and pull-request delivery, read
-[stage-routing.md](references/stage-routing.md). The user should normally need
-only the entry skill for the current stage; specialists remain independently
-invocable and are activated only when their evidence or implementation surface
-is actually present.
-
-Do not assume a language, framework, database, hosting provider, deployment
-system, test runner, or integration. Derive those from the repository or the
-user's explicit constraints.
+Include [worker handoff details](references/dispatch-details.md#worker-handoffs) and exact `allowed_files` or equivalent for writers.
+Keep inspection and review read-only.
+Only authorized execution permits scoped edits, builds or test changes.
+Approval of a planning document alone never permits edits.
+Follow [writer isolation](references/writer-isolation.md) for all writers, shared outputs, databases and runtime resources.
+Never let two writers edit the same file or area at once.
+Preserve unrelated work and report conflicts.
+Reconcile worker evidence with the combined diff and validate the result.
 
 ## Automatic execution strategy
 
-Default to `AGILE_FOCUSED`. One vertical slice, or one task inside that slice,
-is active in the sprint. The parent and its supervised workers finish that
-slice or task before starting another. Workers may search, build, test, and
-edit the files they own. A slice may continue into a later sprint on the same
-branch. At a new implementation package or a material change in dependencies,
-scope, or overlap, assess the actual repository and approved authority. Do not
-continuously poll or create a detector. An explicit strategy and repository
-restrictions take precedence.
+Follow explicit strategy and repository restrictions first.
+Assess [sprint choices](references/dispatch-details.md#sprint-choices) at a new package or material change in scope, overlap or dependencies.
+Keep the main agent responsible for integrating the slices.
+Record the choice and reason in the existing receipt.
 
-Select `AGILE_CONTROLLED_PARALLEL` automatically only when delegation is already
-permitted and the sprint can hold more than one vertical slice or task without
-conflict. Conflict means shared files, contracts, dependency order, generated
-outputs, databases, or runtime resources. Different filenames alone are not
-enough. Use separate branches or worktrees when the slices need them, and run
-them together only when that coordination is worthwhile. Assign acceptance
-checks, stop conditions, and the parent as integration owner before dispatch.
-Selection grants no additional authority.
-
-When independence is unclear, stay focused. Search and review may still run on
-the active slice. Briefly record the chosen strategy and reason in the existing
-receipt, without a new board or a routine owner confirmation. Ask only when a
-material scope or authority decision is missing and cannot be resolved within
-the approved task.
-
-If overlap or a shared dependency emerges, pause the affected slices or tasks
-at a safe checkpoint, retain their edits and receipts, and continue those
-packages one at a time. Keep unaffected slices or tasks running only while
-their independence remains established. Do not reset, discard work, or switch
-strategy merely because a task is taking longer than expected. Reassess
-parallel eligibility when the dependency is resolved. Validate the final
-integrated candidate.
+- Default to `AGILE_FOCUSED`.
+  One vertical slice, or one task inside that slice, is active at a time.
+- Finish it before starting another.
+  A slice can span sprints on the same branch.
+- Select `AGILE_CONTROLLED_PARALLEL` only for more than one vertical slice or task when delegation is authorized and the benefit warrants coordination.
+- Check files, contracts, dependency order, generated outputs, databases and runtime resources for conflicts.
+- Stay focused if independence is unclear.
+- Pause conflicting work safely, preserve edits and receipts, then resume affected work in sequence.
+- Continue unaffected work only while it remains independent.
 
 ## Lifecycle
 
-### 1. Discover and define
+Keep specialists independently callable and activate them only for the current task.
+Use `create-plan` for [design and planning](references/task-checks.md#design-and-planning).
+Once execution is authorized, use `first-time-right-delivery` for [non-trivial implementation](references/task-checks.md#implementation).
+Choose the cheapest [verification](references/task-checks.md#verification) that can expose the actual risk.
+Check positive and negative cases.
+Keep manual and device QA separate from automated checks.
 
-Record:
+Use [review responsibilities](references/task-checks.md#review-responsibilities) for independent review.
+`code-review-and-quality` owns the review.
+Use `code-review-tests` for focused test evidence.
+When selected, use CodeRabbit's installed skill for the full agreed candidate.
+Keep provider verdicts separate.
+For an active Integrated Workflow ready-PR round, carry counts, coverage and pending states through handoffs.
+Follow [delivery review cadence](references/provider-routing.md#delivery-review-cadence) before consolidating, validating or fixing.
+Keep [collection and decision roles](references/provider-routing.md#review-support-and-decision-roles) separate.
+Outside that workflow, follow the task's acceptance requirements.
+Record [findings](references/task-checks.md#findings) in the existing tracker where possible.
 
-- User goal, audience, and desired outcome.
-- In scope, out of scope, constraints, and success criteria.
-- Relevant evidence and source boundary.
-- Locked decisions, assumptions, and open decisions.
-
-If an unresolved decision would materially change the implementation, pause and
-ask one focused question or produce bounded options.
-
-### 2. Design the contract
-
-As applicable, define:
-
-- User journey and complete state set: initial, loading, empty, success, error,
-  retry, disabled, permission-denied, offline, and destructive states.
-- Public interfaces, data ownership, authorization, validation, and error
-  behavior.
-- Compatibility with existing inputs, persisted data, APIs, and clients.
-- Accessibility, privacy, performance, observability, and rollback needs.
-
-Use `create-plan` for the plan artifact. In Codex, use installed `plan-model-router` only for
-multi-PR, sprint, phased, materially mixed-risk work, or an explicit routing
-request. Planning remains read-only.
-
-### 3. Implement in increments
-
-Use `first-time-right-delivery` for non-trivial implementation. Preserve
-repository-native abstractions and keep each increment small enough to verify.
-Use the relevant specialist skills for the actual repository technology or
-domain, rather than adding generic stack assumptions here. After the plan is
-approved, assign each increment to the main agent or an authorized worker with
-an explicit scope. Sequence dependent increments and parallelize only disjoint
-ones; do not duplicate implementation that an assigned worker is completing.
-
-### 4. Verify with risk-based evidence
-
-Use the cheapest check that can fail for the right reason. Route to:
-
-- `bug-triage` for ranked hypotheses and reproduction.
-- `code-review-and-quality` for diff or pull-request review; add `code-review-tests` only for focused test evidence.
-- `test-architecture-engineer` when deciding sufficient test layers.
-- `accessibility-auditor`, `visual-qa`, or `performance-profiler` when those
-  risks are applicable.
-- `privacy-safety-review` or `security-best-practices` for relevant sensitive
-  behavior.
-
-Include positive and negative cases as applicable: malformed, unauthorized,
-legacy, duplicate, concurrent, offline, disabled, private, boundary, and
-rollback inputs. Do not treat automated checks as proof of manual or device QA.
-
-When findings arise, reuse the project's tracker. If none is suitable, keep one
-`docs/quality/findings.md` when repository writes are authorized, otherwise use
-an existing authorized task receipt and report the durable-record gap. Preserve
-stable IDs, source links, evidence, status, disposition and next action; count
-distinct reports, observed failures and verified post-fix recurrences separately.
-Do not equate duplicate reports with failures or make an unknown count zero.
-When installed, Integrated Workflow's `references/findings-tracking.md` owns the
-full contract, including its ready-PR cloud review barrier. Otherwise this core
-fallback applies without installing a skill or creating an external issue.
-
-### 5. Release and operate
-
-Use `deploy-checklist` and any target-specific release skill only when release
-is in scope. Confirm:
-
-- Validation against the actual final diff or commit.
-- Migration, compatibility, rollout, and rollback posture.
-- Environment and secret requirements without exposing values.
-- Monitoring, alerts, support, and post-release checks.
-- Local, CI, staging, production, simulator, device, and deferred evidence as
-  separate statuses.
-
-Do not claim deployment, CI, monitoring, or external-tool success unless it was
-actually observed.
+Only for authorized release, use `deploy-checklist`, target-specific skills and [release checks](references/task-checks.md#release-checks).
+Report local, CI, staging, production, simulator, device and deferred evidence separately.
+Claim external results only when observed.
 
 ## Handoff contract
 
-Every phase handoff should carry:
-
-- Goal and user behavior.
-- Evidence and source boundary.
-- Decisions, invariants, and non-goals.
-- Affected surfaces and dependencies.
-- Acceptance criteria and required validation.
-- Risks, rollback or disable path, and unresolved questions.
-- Next action and owner or responsible capability.
-- Required capability, preferred route, observed availability, fallback, and
-  any authorization still needed when a live integration affects the next
-  phase.
-
-For a catch-up or decision handoff, include every pending human decision in the
-current authorized scope. For each, give the recommendation, alternatives, relevant
-evidence, consequence of delay and the work it blocks. Group duplicates without
-losing distinct decisions. Separate agent-owned next actions from owner decisions;
-do not turn routine reversible work into a question. If none remain, say so.
-
-Every worker handoff must additionally carry:
-
-- Observed parent profile, selected mode, and applicable limits.
-- Assigned model and reasoning effort.
-- Permissions, tools, isolation, and budget.
-- Owned files or surfaces and explicit non-goals.
-- Required output, evidence, stop conditions, and escalation triggers.
+At each transition, give the next owner the [phase handoff](references/task-checks.md#phase-handoffs).
+For catch-up or decision handoffs, include [all pending human decisions](references/task-checks.md#pending-decisions) and separate the agent's next actions.
+If none remain, say so.
 
 ## Output
 
@@ -424,29 +201,3 @@ to the task. Use these evidence statuses:
 
 Never invent quality scores, progress percentages, costs, timelines,
 performance results, test results, CI status, deployment status, or tool access.
-
-## Codex Economy and native role boundaries
-
-Economy optimizes estimated account usage after required checks: keep sufficient
-serial work with the parent, supply compact bounded handoffs, reuse valid evidence
-and avoid redundant reviewers. Token counts, dollar estimates and account credits
-are separate measurements; a cheaper model does not guarantee fewer tokens.
-
-Use the Codex resolver’s `dispatch_agent_type` for ordinary Forge Scout/Judge
-assignments. When GoalBuddy is actually required, pass `goalbuddy_required: true`,
-inspect native pins and preserve the native read-only/independence/receipt contract.
-Detect incompatibility before spawning, explain it once and keep that gate visible.
-Never relabel an ordinary review or parent takeover as independent native evidence.
-
-For Forge dispatch, apply the router’s playbook-step qualification contract.
-Classify actual function before model selection; supply `assignment_role` for
-Swarm/Arena wrappers. Readiness prose is not runtime qualification. Budget the
-whole bounded job, including fan-out, reconciliation and retries. Keep analytical
-synthesis distinct from clerical findings consolidation.
-Pass through the resolver's actual `qualification_scope` and known failures.
-A read-only readiness answer cannot establish operational QA capability, and a
-SQLite implementation pass cannot establish UI implementation capability. Apply
-the actual playbook, tools and required evidence before assigning broader work.
-For Codex alternate implementation or hard-task consultation, declare the router's
-matching `evidence_contract` from the actual work. Do not copy a convenient contract
-ID to bypass a failed qualification; retain unsupported work with the main agent.

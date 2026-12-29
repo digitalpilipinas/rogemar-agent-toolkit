@@ -20,6 +20,8 @@ def expected_index(root):
     catalog = json.loads((root / 'catalog/skills.yaml').read_text())
     routes = {}
     for item in catalog['vendored']:
+        if item['name'] in routes:
+            raise ValueError('Duplicate vendored route: ' + item['name'])
         route = dict(item['routing'])
         route['source'] = item['name'] + '/SKILL.md'
         route['kind'] = 'vendored'
@@ -27,6 +29,23 @@ def expected_index(root):
         route['required_skills'] = item.get('requires', [])
         route['targets'] = item.get('targets', [])
         routes[item['name']] = route
+        for sub in item.get('reference_routes', []):
+            sub_name = sub['name']
+            if sub_name in routes:
+                raise ValueError('Duplicate reference route: ' + sub_name)
+            sub_source = Path(sub['source'])
+            if sub_source.is_absolute() or '..' in sub_source.parts:
+                raise ValueError(sub_name + ': unsafe reference route source')
+            for resource in sub.get('required_resources', []):
+                if not isinstance(resource, str) or Path(resource).is_absolute() or '..' in Path(resource).parts:
+                    raise ValueError(sub_name + ': unsafe required resource')
+            sub_route = dict(sub['routing'])
+            sub_route['source'] = item['name'] + '/' + sub['source']
+            sub_route['kind'] = 'vendored-reference'
+            sub_route['required_resources'] = sub.get('required_resources', [])
+            sub_route['required_skills'] = list(dict.fromkeys([item['name'], *item.get('requires', []), *sub.get('requires', [])]))
+            sub_route['targets'] = item.get('targets', [])
+            routes[sub_name] = sub_route
     for dependency, item in catalog['dependencies'].items():
         recipe = item.get('auto_install', {})
         if not recipe:
@@ -129,6 +148,13 @@ def verify(root=ROOT):
                     errors.append(name + ': missing or unsafe ' + field + ': ' + value)
                 elif anchor and ('## ' + anchor.replace('-', ' ')).lower() not in path.read_text().lower():
                     errors.append(name + ': missing method anchor: ' + value)
+            if route.get('kind') == 'vendored-reference':
+                source_parent = (root / SKILLS / route['source'].partition('#')[0]).parent
+                for resource in route.get('required_resources', []):
+                    rpath = source_parent / resource
+                    if (Path(resource).is_absolute() or '..' in Path(resource).parts
+                            or not rpath.is_file() or not rpath.resolve().is_relative_to(source_parent.resolve())):
+                        errors.append(name + ': missing or unsafe required resource: ' + resource)
         actual = json.loads((root / OUTPUT).read_text())
         selected = json.loads((root / 'catalog/skills.yaml').read_text()).get('package', {}).get('distribution_selection')
         if selected:

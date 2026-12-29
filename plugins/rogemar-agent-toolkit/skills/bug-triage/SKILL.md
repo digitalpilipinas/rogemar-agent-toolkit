@@ -1,6 +1,6 @@
 ---
 name: bug-triage
-description: Use when investigating errors, logs, failed tests, crashes, CI failures, production incidents, bug reports, correlated incoming reports, or confusing runtime behavior that needs hypotheses, reproduction steps, and prioritized fixes.
+description: Use when investigating errors (including compile errors), logs, failed tests, crashes, CI failures, production incidents, bug reports, correlated incoming reports, or confusing runtime behavior that needs hypotheses, reproduction steps, and prioritized fixes.
 ---
 
 # Bug Triage
@@ -15,7 +15,8 @@ description: Use when investigating errors, logs, failed tests, crashes, CI fail
    provisional. Redact captured credentials and personal data.
 3. Form a small ranked set of hypotheses with evidence for and against each.
 4. Test the highest-signal hypothesis first using the repo's normal commands.
-5. Implement the smallest safe fix when the user wants action, then verify.
+5. For an authorized fix, follow the Bug fix playbook next if available.
+   Implement the smallest safe fix when the user wants action, then verify.
    Rerun the original scenario as well as the narrowed regression, and remove
    task-owned diagnostic instrumentation. A performance fix needs measurements.
 
@@ -81,7 +82,7 @@ background buffering and external backlog writes need their own actual authority
 
 When testing a deliberately broken variant, follow the shared
 [mutation evidence method](../code-review-tests/references/mutation-evidence.md).
-An edit command succeeding is not evidence that the intended mutation landed.
+An edit command succeeding is not evidence that the intended mutation landed. `diff` against a pristine copy before trusting the failure.
 
 After an expensive diagnosis, propose the cheapest useful signal for recurrence:
 a metric, structured log, trace field or invariant check. Name the failure it

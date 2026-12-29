@@ -17,7 +17,8 @@ Use the smallest sufficient selection and retain the active delivery owner.
 - Xcode performance: select only the applicable analysis, benchmark or fix method
   from the six-skill family. The specialist orchestrator remains subordinate to this
   dispatcher. Retain optimization changes only with a measured, explained benefit.
-- Architecture/module/interface reasoning: `codebase-design` when useful, without
+- Architecture/module/interface reasoning: select `forge-architect/module-design`
+  and read `../../forge-architect/references/module-design.md` when useful, without
   imposing its vocabulary or launching an automatic panel.
 - Supported browser/iOS/Android E2E: prefer `e2e` for relevant new journeys when the
   project already pins it or the owner authorizes adding the dependency; otherwise

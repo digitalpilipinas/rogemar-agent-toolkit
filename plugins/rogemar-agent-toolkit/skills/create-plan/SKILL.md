@@ -10,9 +10,10 @@ metadata:
 
 At task start or resume, run [`project-readiness`](../project-readiness/SKILL.md) before planning or execution. It is read-only and quick when the project is ready.
 
-For intent, source-mode or approval ambiguity, or an explicit grilling request, apply the bounded
-[task-framing method](references/task-framing.md). Reuse accepted framing; do not
-start a new prompt-approval loop inside authorized execution.
+Apply the [task-framing method](references/task-framing.md) when a new feature,
+project or plan starts in everyday words, when the domain is unfamiliar,
+when intent, source mode or approval is unclear, or on an explicit grilling request.
+Reuse accepted framing. Do not restart prompt approval during authorized execution.
 
 Produce one actionable plan that another capable implementer can use without
 reconstructing the conversation. Reuse an existing approved plan and its task
@@ -28,6 +29,7 @@ source and authority; briefly communicate what continuity record was loaded.
   short statement of the change and its check is enough.
 - For a bounded change, use a short outcome, scope, ordered steps, and acceptance.
   The [concise template](references/concise-plan-template.md) is an optional shape.
+- For a new feature, architecture or dependency choice that is still a "should we", run empirical-research (when installed) first, within planning authority: read-only checks now, and any needed experiment as a plan step.
 - For multiple dependent increments, a migration, or material operational risk,
   add the relevant parts of the
   [programme template](references/programme-plan-template.md). Complexity or
@@ -41,7 +43,7 @@ source and authority; briefly communicate what continuity record was loaded.
    what can change the plan; do not load every installed skill or every document.
 2. **Define the outcome and boundary.** State observable success, affected paths
    or systems, non-goals, and locked requirements. Separate verified facts from
-   assumptions. Preserve the user's product choices and authorized scope.
+   assumptions. Preserve the user's product choices and authorized scope. Check that you can say in your own words what the user wants and what problem it solves.
 3. **Resolve consequential uncertainty.** Discover repository and environment
    facts before asking the user. Ask only for an unresolved decision that would
    materially change scope, behavior, authority, risk, or acceptance; include a
@@ -66,6 +68,27 @@ source and authority; briefly communicate what continuity record was loaded.
    An already selected orchestrator keeps coordination; model, tool, and agent
    bindings come from the installed adapter for the active harness. A runtime
    with one model or no delegation can still use this plan.
+
+## End with the start prompt
+
+Once the owner approves a plan, give a ready-to-copy prompt as a separate part of the reply (never append it to an approved plan file):
+
+```text
+Use $integrated-workflow to implement the approved plan at <path, or the approved plan in this conversation>.
+Harness: <name, or infer>
+Delivery to main: [LOCAL ONLY | DIRECT COMMIT AUTHORIZED | BRANCH + PR, STOP BEFORE MERGE | BRANCH + PR + MERGE AUTHORIZED]
+```
+
+Leave out skill lists: integrated-workflow picks the Forge and skills per step.
+Always show the delivery line with every option in brackets, as above, and
+never fill it in or pick one: the owner deletes the options they do not want
+before pasting. Under the prompt, say in one plain line what each option does. A line pasted
+with more than one option left is an unmade choice: ask which one before
+starting. Add another optional control only for a choice the owner already
+made in the plan.
+If integrated-workflow is not installed, say to follow the plan directly with
+the harness's Forge entry, or with the plan alone on a core-only install.
+Offering the prompt starts nothing.
 
 ## Keep the boundary clear
 

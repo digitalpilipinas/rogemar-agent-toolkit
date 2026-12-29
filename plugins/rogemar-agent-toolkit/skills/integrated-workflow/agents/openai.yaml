@@ -1,4 +1,4 @@
 interface:
   display_name: "Integrated Workflow"
-  short_description: "Execute approved programmes through verified merge"
-  default_prompt: "Use $integrated-workflow with my approved plan and compact controls for database scope, main delivery, external review, simulator QA, and physical-device QA."
+  short_description: "Choose checks for each task and deliver approved slices"
+  default_prompt: "Use $integrated-workflow as the default for any task, with light checks for small corrections and verified delivery for approved slices within scope."

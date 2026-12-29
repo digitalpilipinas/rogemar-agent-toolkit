@@ -66,6 +66,6 @@
 <rect x="400" y="268" width="480" height="82" rx="16" fill="#EEF2FF" stroke="url(#beam)" stroke-width="2"/>
 <text x="640" y="302" font-size="19" font-weight="700" fill="#0F172A" text-anchor="middle">One acceptance record</text>
 <text x="640" y="328" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">Valid evidence is carried forward, not redone.</text>
-<text x="640" y="566" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">You choose the delivery route: local only, branch and pull request, or stop before merge.</text>
+<text x="640" y="566" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">It merges or stops at the delivery option you kept in the start prompt.</text>
 <text x="640" y="592" font-size="15" font-weight="600" fill="#0E7490" text-anchor="middle">Skipping the independent review still blocks acceptance.</text>
 </svg>

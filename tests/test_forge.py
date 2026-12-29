@@ -74,3 +74,19 @@ class WorktreeTests(unittest.TestCase):
             self.assertTrue(all(not r['deletion_authorized'] for r in result['worktrees']))
             self.assertTrue((paths['private']/'private.txt').exists())
             self.assertTrue(all(r['classification']=='hold' for r in audit.audit(repo)['worktrees']))
+
+            git('remote','add','upstream','.')
+            git('update-ref','refs/remotes/upstream/main','main')
+            git('symbolic-ref','refs/remotes/upstream/HEAD','refs/remotes/upstream/main')
+            self.assertEqual(audit.target_ref(repo),git('rev-parse','main'))
+            git('remote','add','origin','.')
+            self.assertIsNone(audit.target_ref(repo))
+            other=git('-C',str(paths['unmerged']),'rev-parse','HEAD')
+            git('update-ref','refs/remotes/origin/trunk',other)
+            git('symbolic-ref','refs/remotes/origin/HEAD','refs/remotes/origin/trunk')
+            self.assertEqual(audit.target_ref(repo),other)
+            for invalid in ('missing',''):
+                self.assertIsNone(audit.target_ref(repo,invalid))
+            for flag in ('-b','--base','--target'):
+                command=[str(SKILLS/'codex-forge/scripts/worktree-audit.sh'),'--repo',str(repo),flag,'main']
+                self.assertEqual(json.loads(subprocess.check_output(command)),result)

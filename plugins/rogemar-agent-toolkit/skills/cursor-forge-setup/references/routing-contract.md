@@ -44,7 +44,6 @@ acceptance requirements. Owner-specified pools and limits remain binding.
    owner restrictions; do not silently replace a configured profile.
 3. Inspect native role model/settings pins, tool access, scope and independent
    context support. Qualify the exact effective profile and task evidence.
-   Required native GoalBuddy contracts cannot be relabeled to escape pins.
 4. Return the selected mode, role, source (Cursor mapping or fallback), model,
    supported settings, selected skills, task-fit reason and verification needs.
    The existing orchestrator copies the qualified arguments into the actual

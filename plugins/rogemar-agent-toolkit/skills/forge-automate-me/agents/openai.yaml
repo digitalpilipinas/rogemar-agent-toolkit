@@ -3,4 +3,4 @@ interface:
   short_description: "Codex engineering: automate me"
   default_prompt: "Use $forge-automate-me for the requested task."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

@@ -8,7 +8,7 @@ Default, parent targets, legacy aliases and saved preferences are unchanged.
 
 This report describes the v4 candidate and evidence. The earlier
 [validation-v3 report](validation-v3.md) documents the superseded release, not
-current routing. [All 225 decisions](role-evidence.json), [readable mapping](role-mapping.md)
+current routing. [Retained decisions](role-evidence.json), [readable mapping](role-mapping.md)
 and [new evidence](https://github.com/digitalpilipinas/rogemar-agent-toolkit/blob/main/docs/evidence/plan-model-router/validation-v4.json) are the reviewable sources.
 
 ## What changed in the mappings
@@ -89,7 +89,7 @@ effort alone cannot remedy a demonstrated defect. Max/Ultra remain available for
 Default or future qualified exceptions, but lack new paired promotion proof here.
 
 The following sums replay one historical observation for each of 40 comparable roles
-(excluding native-pinned Scout/Judge and main-owned roles). They are synthetic worker
+(excluding two pinned roles and main-owned roles). They are synthetic worker
 cost proxies, not measured mode totals or complete delivered-task savings. No claim
 is made about avoided rework, reviewer cost or actual account reduction in an app.
 
@@ -118,13 +118,10 @@ is made about avoided rework, reviewer cost or actual account reduction in an ap
 - Hardest-tasks/hillclimb normally inherit the actual parent within mode limits. Exact
   qualified exceptions can cross families and reasoning in Lean/Economy only with a
   concrete need; passing at a higher profile does not establish that need.
-- Native GoalBuddy Scout/Low and Judge/High remain independent read-only contracts.
-  Their pin exemption applies only within the actual parent family, not arbitrary
-  lower-family routing. Ordinary Forge assignments cannot replace a mandatory gate.
 
 ## Verification and usage accounting
 
-The policy suite covers all 225 mappings, actual-parent/mode ceilings, preferences,
+The v4 policy suite covered all 225 original mappings, actual-parent/mode ceilings, preferences,
 aliases, consequential flags, executable evidence, exact Default, known failures,
 qualified escalation and native pins. Independent review found and fixed two escapes:
 an unqualified desired-target fallback and a broad native-role exemption. The new

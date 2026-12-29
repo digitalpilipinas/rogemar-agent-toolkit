@@ -5,6 +5,8 @@ function ciCell(row: T.PrSnapshot): string {
   if (row.kind !== "open") return "\u2014";
   const was = row.ci.hadPreviousPassingCi ? ", was ✅" : "";
   switch (row.ci.kind) {
+    case "ci-owner-approval":
+      return "⏸ owner approval required";
     case "ci-clean":
       return "✅";
     case "ci-pending":
@@ -34,6 +36,7 @@ function mergeCell(row: T.PrSnapshot): string {
   if (row.kind === "merged") return "✅ merged";
   if (row.kind === "closed") return "❌ closed";
   if (row.facts.isDraft) return "⏸ draft";
+  if (row.kind === "open" && row.ci.kind === "ci-owner-approval") return "⏸ approval required";
   if (row.facts.reviewDecision === "CHANGES_REQUESTED")
     return "⚠️ changes requested";
   return row.facts.mergeable === "CONFLICTING" ||
@@ -110,7 +113,9 @@ function renderBlocker(blocker: T.MergeBlocker | StatusQueryBlocker): string {
           ? "restore or remove the closed PR from the queued stack"
           : blocker.reason === "draft-pr"
             ? "mark the PR ready for review before waiting for the merge queue"
-            : "resolve the changes-requested review before waiting for the merge queue";
+            : blocker.reason === "owner-approval-required"
+              ? "the Code Review Gate requires owner approval"
+              : "resolve the changes-requested review before waiting for the merge queue";
       return [
         `BLOCKER: ${blocker.reason}`,
         `pr=${blocker.pr.number}`,

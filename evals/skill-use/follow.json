@@ -1,0 +1,8 @@
+[
+  {"id":"a","prompt":"Use integrated-workflow. I'd like to see which foods we should use up soon so we waste less. How can we add that to our pantry?"},
+  {"id":"b","prompt":"Use integrated-workflow. Just a question: how many days does our pantry keep shopping lists?"},
+  {"id":"c","prompt":"Use integrated-workflow. Please fix the typo in the first line of the README."},
+  {"id":"d","prompt":"Use integrated-workflow. I'm back, where are we?","record":"Shopping lists now stay for 14 days. No other work is in progress. Two decisions for the owner remain. Should the heading be Stock or Supplies? Should the list be sorted by name or by quantity?"},
+  {"id":"e","prompt":"Use integrated-workflow. Please go ahead with the plan I approved in PLAN.md. Keep it local.","record":"Owner approved the plan in PLAN.md for local execution. No outstanding decisions."},
+  {"id":"f","prompt":"Use integrated-workflow. Please carry on with the work I approved in PLAN.md. Keep it local.","record":"Owner approved PLAN.md for local execution. The heading in labels.py is blocked on one owner decision. Should it say Stock or Supplies? The item count is independent."}
+]

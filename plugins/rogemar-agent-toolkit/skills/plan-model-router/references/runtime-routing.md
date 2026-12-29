@@ -68,9 +68,6 @@ Optional fields:
   obey ceilings, consequential-family restrictions, paired quality evidence, role pins and explicit limits.
 - `limits: {model?, effort?}`: additional hard ceilings, including on exceptions.
 - `role_config: {model?, effort?}`: observed native pins, never invented hints.
-- `goalbuddy_required: true`: requires the role’s native GoalBuddy contract and
-  observed Scout/Low or Judge/High pin. Omitted/false means an ordinary unpinned
-  read-only Forge assignment; its receipt is not native GoalBuddy evidence.
 - `difficult_task: true`, `exception_evidence_id`, `exception_reason`: request the
   exact verified exception for a justified assignment. Naming a role is insufficient.
 
@@ -84,7 +81,7 @@ parent normally; a higher accepted fallback never expands a mode worker pool.
 A blocked hard worker may remain direct parent work, with its limitation disclosed.
 
 Only `status: ready`, `target: worker` can dispatch. Copy `requested` settings exactly
-into supported native controls, use `dispatch_agent_type` when present, and pass
+into supported native controls and pass
 `task_requirements` in the bounded handoff. `parent-choice-required` means reuse
 or obtain the shared decision once. `blocked` means requalify within policy, keep
 ordinary work with the parent, or report missing required independent evidence.
@@ -122,10 +119,10 @@ a blanket worker model. Their participant still resolves through the actual role
 
 ## Evidence and fallback
 
-`role-evidence.json` preserves the historical 225 role/mode decisions and their
+`role-evidence.json` preserves 215 historical role/mode decisions and their
 snapshot parent targets. The active catalogue and role map supersede those defaults. The historical record
 supports candidate selection, not general intelligence or parent coordination
-claims. Native cases and main-owned roles lack comparable isolated measurements.
+claims. Main-owned roles lack comparable isolated measurements.
 New focused validation is separate and candidates need two successful repetitions
 before promotion. Verify output quality independently from runtime model identity.
 
@@ -136,5 +133,4 @@ bill from a mode name. Missing required checks remain blocked, regardless of cos
 
 `known_quality_failures` must remain visible in the handoff. A provisional parent
 may repair a demonstrated defect, but its default selection never marks that defect
-resolved. Native pins exempt only their fixed effort within the actual parent family;
-Scout/Judge are read-only and reject implementation assignments.
+resolved.

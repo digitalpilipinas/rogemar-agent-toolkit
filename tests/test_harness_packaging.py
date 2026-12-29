@@ -11,7 +11,7 @@ spec = importlib.util.spec_from_file_location('toolkit_packaging', ROOT / 'scrip
 toolkit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(toolkit)
 LINK = re.compile(r'\]\((\.\./(?:\.\./)?([a-z0-9-]+)/[^)#\s]*)')
-HARNESS_ONLY = {'codex-forge', 'cursor-forge', 'devin-forge', 'plan-model-router', 'hatch-pet',
+HARNESS_ONLY = {'codex-forge', 'cursor-forge', 'devin-forge', 'agy-forge', 'plan-model-router', 'hatch-pet',
                 'forge-setup', 'cursor-forge-setup'}
 
 
@@ -28,8 +28,9 @@ class HarnessPackagingTests(unittest.TestCase):
             (SKILLS.parent / '.claude-plugin/plugin.json').read_text())['version'])
 
     def test_links_stay_inside_each_harness_selection(self):
-        for harness in ('claude', 'cursor', 'codex', 'agent-skills'):
+        for harness in ('claude', 'cursor', 'codex', 'agent-skills', 'antigravity'):
             selected = set(toolkit.resolve_selection(harness, 'all', [])['skills'])
+            self.assertEqual('agy-forge' in selected, harness == 'antigravity', harness)
             for name in selected:
                 for page in (SKILLS / name).rglob('*.md'):
                     for _target, skill in LINK.findall(page.read_text(errors='ignore')):
