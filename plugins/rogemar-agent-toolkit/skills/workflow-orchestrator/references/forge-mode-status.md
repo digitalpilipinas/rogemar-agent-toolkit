@@ -22,7 +22,9 @@ mode-dependent worker dispatch pending. Elapsed time or silence is not a choice.
 Record `mode: pending` and whether the question was already asked. On resume,
 restore that state rather than asking again. If the host cannot ask, disclose
 that limitation and use native defaults for permitted direct work; do not claim
-a named mode or its restrictions were applied.
+a named mode or its restrictions were applied. In Codex, an explicit no-mode
+choice, or a host that cannot ask, routes named roles by the Balanced table
+(`mode: null`); say so once.
 
 Read only this harness's saved configuration. A malformed preference is an
 explicit configuration problem, not absence: preserve it and report the issue.
@@ -68,6 +70,12 @@ its harness router and compare both model and reasoning effort with authoritativ
 current-parent metadata. In Codex, use `parent-coordinator`, `target: parent`.
 A desired profile is a recommendation, not an observed switch.
 
+**Codex presets (Peak, Balanced, Lean, Economy): advisory only.** If the running
+parent differs from the recommendation, or the recommended parent is unavailable,
+say so once and continue. Do not ask or hold implementation or worker dispatch:
+workers follow the router's difficulty table whatever parent is running. The rest
+of this section applies to Codex Default and to other harnesses.
+
 If either setting differs, show the mode, desired profile, and actual profile,
 then ask once: “This mode recommends <desired model / effort>; your current
 parent is <actual model / effort>. Keep the current parent for this task, or
@@ -78,9 +86,9 @@ prior instruction to keep that parent already answers the question.
 Keep implementation and mode-dependent worker dispatch pending until the user
 chooses. Safe read-only inspection may continue. Silence is not acceptance.
 If the user keeps the parent, record an accepted fallback for this task; requalify
-workers under the selected harness policy. Codex normal workers obey both the
-mode and accepted parent's model and reasoning ceilings; a higher fallback
-parent does not expand the mode. If the
+workers under the selected harness policy. Codex named-mode workers follow the
+mode's difficulty table whatever the parent is, and a different parent does not
+expand the mode pool; the Codex router asks for this choice only in Default. If the
 user chooses a manual switch, wait and verify fresh runtime metadata before
 proceeding; a claim of switching or a settings update alone is not verification.
 Never apply a parent change silently.
@@ -89,8 +97,9 @@ Carry the decision and compared mode/desired/actual profiles through handoffs.
 Do not ask again for the same accepted combination on follow-ups or resume.
 Recheck when the mode, desired profile, or observed parent changes. Matching
 profiles need no clarification. If identity or the desired profile is unavailable,
-state that it is unverified rather than inventing a mismatch; ask whether to
-continue with the unverified current parent before mode-dependent execution.
+state that it is unverified rather than inventing a mismatch; outside the Codex
+presets, ask whether to continue with the unverified current parent before
+mode-dependent execution.
 Inspection-only setup, routing diagnostics, and skill maintenance do not require
 this execution question. Do not persist a fallback preference unless requested.
 
@@ -105,6 +114,9 @@ models, and required native pins. If allowed, omit the model override and
 run the helper on the native default. On success, report
 `model X unavailable, used default` in both the reply and receipt, replacing
 X with the requested ID. Never claim the requested model ran.
+In Codex, a named role in a preset or in no-mode Balanced routing does not fall
+back to the native default (that would copy the lead): requalify another table
+profile through the router, or keep the work with the main agent and report it.
 
 If the default would break a limit, a required restriction cannot be checked,
 or the fallback fails, keep ordinary work with the main agent. Name the
@@ -156,13 +168,13 @@ supported current-task control and runtime evidence establish it.
 
 ## Codex five-mode policy
 
-The Codex router is authoritative for targets, Default profiles, normal ceilings
-and verified exceptions. Shared labels do not rewrite Cursor or Universal pools.
-For an accepted parent fallback, carry the exact mode, desired and actual profiles
-plus the affirmative choice; refresh the choice if any changes. Pass them as
-`parent_fallback: {mode, desired, actual, accepted: true}`. Normal worker limits
-are the stricter mode target and actual-parent limits. A higher actual parent
-cannot expand a preset. Default remains exact and needs an explicitly matching
+The Codex router is authoritative for targets, Default profiles, the difficulty
+table, mode pools and verified exceptions. Shared labels do not rewrite Cursor or Universal pools.
+Codex presets need no parent fallback: workers follow the difficulty table, the
+running parent neither caps nor expands a preset, and the parent target is advice.
+Default remains exact: for an accepted choice, carry the exact mode, desired and
+actual profiles as `parent_fallback: {mode, desired, actual, accepted: true}`,
+refreshed if any changes. Default and needs an explicitly matching
 task `default_profile` if the owner chooses a different parent.
 
 Carry explicit limits and any qualified exception evidence

@@ -29,27 +29,29 @@ assignment. Keep simple direct work with the main agent; never spawn merely to
 exercise a role or change the model.
 
 The executable source is `scripts/routing_catalog.json`: five policies, parent
-targets, exact-generation model tiers and supported efforts, group defaults, role overrides and verified exceptions. Use `--list-modes`
+targets, the difficulty table and role levels, exact-generation model tiers and supported efforts, group defaults, role overrides and verified exceptions. Use `--list-modes`
 and `--role-map` to inspect it. `references/role-evidence.json` records 215 historical
 role/mode decisions, findings and focused validation; the executable catalogue
 and role map define current presets. Read
 [role-mapping.md](references/role-mapping.md) for contracts and evidence limits.
 
-Normal assignments obey both parent model-tier and reasoning ceilings, using
-the stricter mode target and accepted actual parent. Qualified routine work,
-including implementation, may use lower families and reasoning. Consequential
-judgment retains the actual parent family; lower reasoning still needs validation.
-Default preserves one exact user-selected profile; no-mode
-retains the legacy parent ceilings. Explicit limits and actual availability
+In a named mode, each helper follows its row of the mode's difficulty table
+(Hardest, Core work, Routine, Chores), whatever lead was launched. The lead does
+not cap a helper, and a research-based default does not need paired evidence; it
+reports `research-default-provisional`. Consequential judgment uses at least the
+Hardest row. A recorded failure moves the job up one row. Only current models are
+assigned; retired models are rejected. Default preserves one exact user-selected
+profile. Without a mode, named roles use the Balanced table exactly as in Balanced
+mode: no lead copying, no lead ceiling and no paired-evidence rule. Explicit limits and actual availability
 always apply. Never rename qualifications or explicit preferences across model generations;
-retired preset profiles remain available only where policy and native support permit them.
+old records stay as history, and retired models are never assigned.
 Normalize Light to `low` and Extra High to `xhigh`.
 
-Only an exact verified `hillclimb` or `hardest-tasks` exception can exceed either
-model family or reasoning ceilings, including Lean and Economy. The request must cite its evidence and explain the
+Only an exact verified `hillclimb` or `hardest-tasks` exception can use a profile
+outside the mode pool (the Balanced pool without a mode). The request must cite its evidence and explain the
 difficult assignment. A provisional or failed record never authorizes dispatch.
 A parent fallback is ordinary execution, not a replacement for independent review.
-Normal hard work inherits the actual parent within mode limits. Rank qualified
+Normal hard work takes the Hardest row. Rank alternate
 routine candidates by account-credit estimates, duration, then raw tokens; historical
 worker-only usage is a proxy and excludes full coordination/retry/review costs.
 Pass `implementation: true` for code-producing assignments and `consequential: true`
@@ -58,7 +60,7 @@ cannot qualify implementation without the matching executable coding checks.
 See [validation-v6.md](references/validation-v6.md) for the historical GPT-6 comparison,
 fresh qualification and limitations. Return the qualification's actual scope:
 a readiness answer is not runtime evidence, and a SQLite pass is not a UI test.
-Alternate implementation and exact exceptions require the matching
+Fixture-bound qualifications and exact exceptions require the matching
 `evidence_contract`; the dispatcher derives this from the actual work and proof.
 
 Parent routing returns a proposal only. A saved mode cannot change the running

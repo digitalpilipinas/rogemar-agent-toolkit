@@ -3,6 +3,18 @@
 All notable changes to the toolkit are documented here. Versions follow
 Semantic Versioning.
 
+## 1.5.1 — Model tables by difficulty (2027-01-02)
+
+- Codex Forge: new version 3 table by difficulty level (lead, hardest, core, routine, chores) for Peak, Balanced, Lean and Economy, using only the current models GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna. Older or unknown models are never assigned, in any mode, Default or setup.
+- Codex Forge helpers no longer copy the lead or stay under it, and no longer need two measured passes; research-based defaults are marked provisional. The six judging roles use at least the Hardest row, and a recorded failure moves a job up one row (reported, and kept with the lead, when every row has failed). The four chores with measured Luna passes stay on Luna Low.
+- Codex Forge with no mode now uses the Balanced table for every named role. Coding or judging work with no mode must name its role. In the four presets a different lead is mentioned once and never holds work; Default still asks and stays exact.
+- Antigravity Forge: new default table (Neon and Helium by difficulty level; chores on Helium Low). Carbon is no longer in any default cell and may be chosen only for Peak hardest-tasks or acceptance. Claude, Carbon and the Orchestrator model are never a fallback.
+- Claude Forge setup: documents the owner-approved recommended starting table by difficulty level, with how its levels map to groups and roles. Claude Forge's rules are unchanged.
+- `forge-reflect`: a short "where does this lesson belong" test sends each lesson to one place: project note, plan, skill file or to-do.
+- Guard the context window: before starting a helper, budget the whole job including retries, give full context up front and cap its scope. Both ideas are credited to poteto's brainmaxxing (MIT) and written in our own words.
+- Correction to 1.5.0: `product-design` is in the design pack, not the engineering pack (the catalog was right; the 1.5.0 note was wrong).
+- Review: built by Claude and reviewed by another family, Codex GPT-6.2 Sol at XHigh (effort confirmed in each log): seven rounds on the Codex table, a focused review of the no-mode change, and one final review of the whole 1.5.1 change. That final review found four routing bugs (a helper fallback that copied the lead, two reason checks and a shared skill applying Codex rules to other harnesses) plus smaller doc and test gaps; all were fixed and the routing fixes re-reviewed clean.
+
 ## 1.5.0 — One way in, owner decisions, three-family build (2026-12-29)
 
 - One clear way in: `create-plan` now ends every approved plan with a ready-to-copy start prompt for `integrated-workflow`: the plan, the harness, and a `Delivery to main` line listing every option in brackets (`LOCAL ONLY`, `DIRECT COMMIT AUTHORIZED`, `BRANCH + PR, STOP BEFORE MERGE`, `BRANCH + PR + MERGE AUTHORIZED`). The owner keeps one before pasting; a line pasted with more than one option makes the agent ask first. Skills are never listed: `integrated-workflow` picks the Forge and skills per step.

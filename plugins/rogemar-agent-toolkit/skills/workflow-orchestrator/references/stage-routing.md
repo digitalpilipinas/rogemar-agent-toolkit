@@ -110,5 +110,5 @@ The orchestrator selects one matched native or portable engineering method for s
 remediation, then resolves the task profile at package activation and before
 dispatch. Forge's panels, playbooks, and native agents return bounded hints to
 this same owner. Follow the router dispatch contract: named Forge modes govern
-worker profiles; the no-mode path retains parent defaults and ceilings. Saved
+worker profiles; without a mode, named roles use the Balanced table. Saved
 preferences and parent suggestions do not change the running parent.

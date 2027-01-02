@@ -68,9 +68,9 @@ qualification and reconciliation.
 A role profile is a desired routing input, not a fixed override. The
 orchestrator selects a surfaced agent type, then the active harness profile policy
 computes an effective profile (Codex uses `plan-model-router`). In Codex, no-mode
-routes retain parent model and effort ceilings. Named Forge modes qualify against
-their pool, live backend and both mode/accepted-parent ceilings; only verified exact
-hard-role exceptions may exceed a normal ceiling. Explicit user and host limits
+routes use the Balanced table for named roles. Named Forge modes use the role's
+difficulty-table row within their pool and live backend, whatever parent was
+launched; only verified exact hard-role exceptions may leave the pool. Explicit user and host limits
 always apply. Record requested and observed profiles; report constraints
 without silently clamping or dropping overrides. If a permitted profile cannot meet
 the evidence burden, the work returns to the main agent.
@@ -104,5 +104,5 @@ comparison panels and autonomous programme recipes. A named step suggests a
 specialist or bounded Worker; it never dispatches independently. Resolve the
 profile through the active harness controls at execution time. Codex uses
 `plan-model-router/references/dispatch-contract.md`: named Forge modes govern
-workers; the no-mode route retains parent ceilings. Inspect native role pins
+workers; without a mode, named roles use the Balanced table. Inspect native role pins
 and pass the resolver's qualified settings into the actual dispatch call.

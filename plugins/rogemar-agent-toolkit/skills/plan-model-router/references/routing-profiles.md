@@ -31,16 +31,16 @@ matching evidence and supported controls, not a presumed quality advantage.
 Light maps to `low`, Extra High to `xhigh`. Neither reasoning effort nor generation
 establishes superiority or lower total delivered-task cost.
 
-Normal presets stop at their explicit effort ceiling. Default may use any exact
-supported selection; higher preset effort requires a verified, practically needed
-hard-role exception. Never infer native effort support from a remembered label.
+Named presets stop at their pool's efforts, not at the launched lead's. Default
+may use any exact supported current selection; a profile outside the pool requires
+a verified, practically needed hard-role exception. Never infer native effort support from a remembered label.
 
 ## Adaptation and evidence
 
-1. Begin with the mode/group/role candidate and saved preferences.
+1. Begin with the role's difficulty-table row and saved preferences.
 2. Explain why it is sufficient for this actual package and its evidence needs.
-3. If unavailable or insufficient, propose a qualified alternate within the
-   same mode and explicit user limits. Do not silently fall back or weaken tests.
+3. If unavailable or insufficient, propose an alternate within the
+   same mode pool and explicit user limits. Do not silently fall back or weaken tests.
 4. Escalate within the pool when unresolved ambiguity, repeated reasoning
    failure, or a failed counterexample makes that necessary. If no eligible
    profile suffices, report the constraint and recommend a mode change.

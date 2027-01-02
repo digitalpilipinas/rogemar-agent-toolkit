@@ -19,13 +19,22 @@ audit=module('forge_audit',SKILLS/'codex-forge/scripts/worktree_audit.py')
 
 class RoutingTests(unittest.TestCase):
     def request(self):
-        return {'parent':{'model':'gpt-6-astra','effort':'high'},'catalog':[{'model':m,'efforts':['low','medium','high','xhigh','max']} for m in router.MODEL_RANK]}
-    def test_defaults_and_independent_ceilings(self):
+        return {'parent':{'model':'gpt-6.3-astra','effort':'high'},'catalog':[{'model':m,'efforts':['low','medium','high','xhigh','max']} for m in router.MODEL_RANK]}
+
+    def test_no_mode_has_no_parent_ceiling(self):
+        # Owner decision: without a mode there are no parent ceilings; explicit profiles use the Balanced pool.
         r=self.request();self.assertEqual(router.resolve(r)['requested'],{})
-        r['candidates']=[{'model':'gpt-5.6-sol','effort':'high','reason':'bounded implementation'}]
+        r['candidates']=[{'model':'gpt-6.2-sol','effort':'xhigh','reason':'bounded assessment'}]
         self.assertEqual(router.resolve(r)['status'],'ready')
-        r['candidates'][0]['effort']='xhigh';self.assertEqual(router.resolve(r)['status'],'blocked')
-        r['parent']={'model':'gpt-5.6-terra','effort':'high'};r['candidates'][0]['effort']='low';self.assertEqual(router.resolve(r)['status'],'blocked')
+        r['parent']={'model':'gpt-6.1-terra','effort':'low'};self.assertEqual(router.resolve(r)['status'],'ready')
+        for flag in ('implementation','consequential'):  # flagged work must name a role
+            self.assertEqual(router.resolve({**r,flag:True,'candidates':[{'model':'gpt-6-luna','effort':'low','reason':'x'}]})['status'],'blocked')
+            bare={k:v for k,v in r.items() if k!='candidates'}
+            self.assertEqual(router.resolve({**bare,flag:True})['status'],'blocked')
+            self.assertEqual(router.resolve({flag:True})['status'],'blocked')  # even without lead metadata
+        r['candidates'][0]={'model':'gpt-6.3-astra','effort':'xhigh','reason':'outside Balanced'}
+        self.assertEqual(router.resolve(r)['status'],'blocked')
+
     def test_unknown_metadata_requires_unpinned_inheritance(self):
         for r in [{}, {'parent':{'model':'gpt-5.6-sol','effort':'high'}}]:
             self.assertEqual(router.resolve(r)['status'],'inherit-unverified')
@@ -33,17 +42,18 @@ class RoutingTests(unittest.TestCase):
             self.assertEqual(router.resolve(r)['status'],'blocked')
     def test_unknown_family_is_not_ranked(self):
         r={'parent':{'model':'future','effort':'high'},'catalog':[{'model':'future','efforts':['high']},{'model':'gpt-5.6-luna','efforts':['low']}]}
-        self.assertEqual(router.resolve(r)['status'],'ready')
+        self.assertEqual(router.resolve(r)['status'],'blocked')  # owner rule: only the four current models
         r['candidates']=[{'model':'gpt-5.6-luna','effort':'low','reason':'small'}]
         self.assertEqual(router.resolve(r)['status'],'blocked')
     def test_role_pins_cannot_mask_invalid_or_unqualified_request(self):
-        r=self.request();r['role_config']={'model':'gpt-5.6-sol','effort':'high'}
-        for m,e in [('missing','ultra'),('gpt-6-astra','high'),('gpt-5.6-luna','low')]:
+        r=self.request();r['role_config']={'model':'gpt-6.2-sol','effort':'high'}
+        for m,e in [('missing','ultra'),('gpt-6.3-astra','high'),('gpt-6-luna','low')]:
             r['candidates']=[{'model':m,'effort':e,'reason':'qualified request'}]
             self.assertEqual(router.resolve(r)['status'],'blocked')
-        r['candidates']=[{'model':'gpt-5.6-sol','effort':'high','reason':'qualified exact effective profile'}]
+        r['candidates']=[{'model':'gpt-6.2-sol','effort':'high','reason':'qualified exact effective profile'}]
         self.assertEqual(router.resolve(r)['status'],'ready')
         self.assertIsNone(router.resolve(r)['observed_effective'])
+
     def test_preferences_are_schema_checked_without_claiming_availability(self):
         v={'schema_version':1,'policy':'adaptive','parent_policy':'suggest-at-phase-boundaries','roles':{}}
         self.assertEqual(router.validate_preferences(v),v)

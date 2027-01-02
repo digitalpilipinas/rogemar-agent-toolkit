@@ -27,8 +27,8 @@ profiles rather than treating mode selection as a model switch.
 Read [the runtime contract](references/codex-runtime.md) before runtime work.
 `workflow-orchestrator` owns capability selection and every subagent dispatch.
 `plan-model-router` owns model policy. `integrated-workflow` retains
-approved programme and publication authority. The selected mode sets parent targets and normal worker ceilings. Default uses one
-exact user-selected profile. Without a named mode, retain parent inheritance and ceilings.
+approved programme and publication authority. The selected mode sets the lead to launch and each worker's difficulty-table row; the launched lead does not cap workers. Default uses one
+exact user-selected profile. Without a named mode, named roles use the Balanced table.
 
 The portable sibling is `universal-forge`; this entry retains tested Codex
 bindings and its full native companions. Do not invoke both as execution owners.
@@ -118,10 +118,10 @@ no new external-action authority. Keep an unavailable service or required
 runtime check visibly blocked and continue independent authorized work.
 
 For each materially different package, the orchestrator requests a fresh model
-fit assessment. Normal workers obey both model and reasoning ceilings, including an accepted
-fallback parent. Only the router’s verified, exact role exceptions may exceed
-either ceiling for hillclimb/hardest-tasks when concretely needed and compliant with explicit user limits. Default has no automatic exceptions.
-Without a mode, use parent inheritance and ceilings. Setup is optional;
+fit assessment. In a named mode, workers follow the router's difficulty table whatever parent
+was launched; consequential judgment uses at least the Hardest row. Only the router’s verified, exact role exceptions may leave
+the mode pool for hillclimb/hardest-tasks when concretely needed and compliant with explicit user limits. Default has no automatic exceptions.
+Without a mode, named roles use the Balanced table. Setup is optional;
 `forge-setup` stores mode preferences; a real parent switch is a separate
 runtime action whose outcome must be verified.
 Reconcile the actual diff, executable evidence, and independently useful review

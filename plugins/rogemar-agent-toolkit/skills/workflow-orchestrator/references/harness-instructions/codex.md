@@ -6,18 +6,19 @@ Use installed skills through the actual Codex invocation route. A pasted role or
 
 ## Model routing
 
-Without a named Codex Forge mode, the manually selected parent model and reasoning
-are independent ceilings for native Codex workers. Choose the lowest sufficient
-available profile within those limits; report ceiling constraints or unavailable
-identity honestly and keep unresolved work with the main agent when necessary.
+Without a named Codex Forge mode, named roles use the Balanced table exactly as in
+Balanced mode; the parent's model and reasoning do not cap workers. Implementation
+or consequential work must name a role. Report unavailable profiles or identity
+honestly and keep unresolved work with the main agent when necessary.
 
 For Codex work with an explicitly selected Forge mode (`default`, `peak`, `balanced`,
-`lean`, `economy`; legacy aliases `supreme`, `optimize`, `budget`, `sprint`), the mode's permitted
-profiles remain subject to the actual accepted parent's model and reasoning
-ceilings and the mode's limits. Only qualified hard-role exceptions in the router
-may exceed normal ceilings. Reconcile a different desired parent through the
-router's accepted-fallback or verified-switch procedure before dispatch; report
-unsupported profiles instead of bypassing qualification. Explicit user limits
+`lean`, `economy`; legacy aliases `supreme`, `optimize`, `budget`, `sprint`), each
+worker follows its row of the mode's difficulty table in the router, whatever
+parent was launched: the parent's model and reasoning do not cap it, and a
+research-based default needs no paired evidence. Only verified hard-role
+exceptions in the router may leave the mode pool. Default still reconciles a
+different parent before dispatch; report unsupported profiles instead of
+bypassing the router. Explicit user limits
 and actual runtime availability still apply. `workflow-orchestrator` owns dispatch and
 `plan-model-router` qualifies every justified Forge worker assignment. Keep the
 model catalog, role mappings and resolver details in the router skill.

@@ -26,6 +26,13 @@ Apply the [shared review contract](references/review-contract.md) with the relev
 
 Use `references/synthesizer.md` to produce Accepted, Rejected, and Backlog findings, including evidence and destination. Here Accepted means a review recommendation, not learning acceptance or edit authority. The parent may synthesize directly. Prefer an existing owner skill. If a lint rule, metadata flag, script or runtime check can enforce the lesson more reliably than prose, route it to structural work. Do not convert one-off preferences into permanent policy or force a finding from an already-covered session. Route project lesson candidates to `project-learning`; do not write project lesson files directly from here.
 
+Where does this lesson belong? Send each accepted lesson to exactly one place:
+- **Project note**: a fact or rule about this project (through `project-learning`).
+- **Plan**: it changes the current or next piece of work.
+- **Skill file**: it would help on other projects too; propose the edit to the owning skill.
+- **To-do**: it needs work that is not being done now; record it as a backlog item.
+If it fits none, drop it. (Idea credited to poteto's brainmaxxing, MIT; written in our own words.)
+
 ## 4. Apply authorized changes
 
 Present the concrete changes before requesting any permission that is actually missing. Honor approval already supplied for the exact scope; do not ask again. Global skill edits and memory writes need explicit user authority. Never edit a skill under `plugins/cache/`; a reinstall overwrites it. Edit an authorized source or personal copy instead. Backlog issues and messages also require authority; otherwise retain local proposals. Use the installed skill-authoring method for substantive skill creation or revision, validate the result, and preserve unrelated edits. Never assume a reflection request also authorizes publication.

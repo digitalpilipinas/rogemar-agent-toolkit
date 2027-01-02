@@ -23,72 +23,107 @@ class GenerationTests(unittest.TestCase):
             json.loads(path.read_text(), object_hook=check)
 
     def test_named_pools_and_targets_are_exact(self):
-        pools = {'peak': ['gpt-6-astra', 'gpt-6.1-sol', 'gpt-5.6-sol', 'gpt-6-luna'],
-                 'balanced': ['gpt-6.1-sol', 'gpt-5.6-sol', 'gpt-6-luna'],
-                 'lean': ['gpt-5.6-sol', 'gpt-6-luna'], 'economy': ['gpt-6-luna']}
-        for mode, models in pools.items():
-            self.assertEqual(set(r.MODE_PROFILES[mode]), set(models))
-            level = 'medium' if mode == 'economy' else 'xhigh'
-            self.assertEqual(r.ROUTING_CATALOG['parent_targets'][mode],
-                             {'model': models[0], 'effort': level})
-            for allowed in r.MODE_PROFILES[mode].values():
-                self.assertEqual(set(allowed), set(list(r.EFFORT_RANK)[:r.EFFORT_RANK[level]+1]))
-        self.assertLess(r.MODEL_RANK['gpt-6-luna'], r.MODEL_RANK['gpt-5.6-sol'])
-        self.assertLess(r.MODEL_RANK['gpt-5.6-sol'], r.MODEL_RANK['gpt-6.1-sol'])
-        self.assertLess(r.MODEL_RANK['gpt-6.1-sol'], r.MODEL_RANK['gpt-6-astra'])
+        A, S, T, L = 'gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna'
+        table = {  # Version 3 table: lead, hardest, core, routine, chores.
+            'peak': [(A, 'xhigh'), (A, 'xhigh'), (A, 'high'), (A, 'medium'), (T, 'medium')],
+            'balanced': [(A, 'high'), (A, 'high'), (A, 'medium'), (S, 'high'), (T, 'medium')],
+            'lean': [(A, 'medium'), (A, 'high'), (S, 'high'), (S, 'medium'), (T, 'low')],
+            'economy': [(S, 'high'), (S, 'xhigh'), (S, 'medium'), (T, 'high'), (T, 'low')]}
+        names = ('lead', 'hardest', 'core', 'routine', 'chores')
+        for mode, rows in table.items():
+            levels = r.ROUTING_CATALOG['difficulty_levels'][mode]
+            self.assertEqual(levels, {n: {'model': m, 'effort': e} for n, (m, e) in zip(names, rows)})
+            self.assertEqual(r.ROUTING_CATALOG['parent_targets'][mode], levels['lead'])
+            for row in levels.values():
+                self.assertIn(row['effort'], r.MODE_PROFILES[mode][row['model']])
+        self.assertEqual(set(r.MODE_PROFILES['economy']), {S, T, L})
+        self.assertEqual(set(r.MODE_PROFILES['peak']), {A, S, T, L})
+        # No retired model may be assigned anywhere in a named mode.
+        assigned = [p for mode in table for p in r.ROLE_PROFILES[mode].values()]
+        assigned += [g[m] for g in r.ROUTING_CATALOG['groups'].values() for m in table]
+        assigned += list(r.ROUTING_CATALOG['parent_targets'].values())
+        self.assertFalse({p['model'] for p in assigned} & r.RETIRED)
+        self.assertFalse(set().union(*map(set, r.MODE_PROFILES.values())) & r.RETIRED)
+        self.assertEqual(r.RETIRED, {'gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-6-sol', 'gpt-6.1-sol', 'gpt-6-astra'})
+        measured = {'reflect-tooling', 'status-monitor', 'findings-consolidator', 'learning-curator'}
+        for mode in table:
+            for role in measured:
+                self.assertEqual(r.ROLE_PROFILES[mode][role], {'model': L, 'effort': 'low'})
+            for role, level in r.ROLE_LEVELS.items():
+                if role not in measured:
+                    self.assertEqual(r.ROLE_PROFILES[mode][role], r.ROUTING_CATALOG['difficulty_levels'][mode][level], (mode, role))
+        for role in r.ROUTING_CATALOG['consequential_roles']:
+            self.assertEqual(r.ROLE_LEVELS[role], 'hardest')
+        self.assertLess(r.MODEL_RANK['gpt-6-luna'], r.MODEL_RANK['gpt-6.1-terra'])
+        self.assertLess(r.MODEL_RANK['gpt-6.1-terra'], r.MODEL_RANK['gpt-6.2-sol'])
+        self.assertLess(r.MODEL_RANK['gpt-6.2-sol'], r.MODEL_RANK['gpt-6.3-astra'])
 
     def test_exact_default_preserves_generations_and_legacy_profiles(self):
         for model, config in r.ROUTING_CATALOG['models'].items():
             for level in config['supported_efforts']:
                 q = self.request(model, level)
+                if config['preset_retired']:
+                    self.assertEqual(r.resolve(q)['status'], 'blocked')
+                    continue
                 self.assertEqual(r.resolve(q)['expected_from_config'], q['parent'])
-                other = 'gpt-6.1-sol' if model != 'gpt-6.1-sol' else 'gpt-5.6-sol'
+                other = 'gpt-6.2-sol' if model != 'gpt-6.2-sol' else 'gpt-6.3-astra'
                 q['candidates'] = [{'model': other, 'effort': level, 'reason': 'successor'}]
                 self.assertEqual(r.resolve(q)['status'], 'blocked')
+        # A model outside the four current ones is never assigned, even as an exact Default.
         q = self.request('gpt-5.5')
         q['catalog'].append({'model': 'gpt-5.5', 'efforts': ['low', 'medium', 'high', 'xhigh']})
-        self.assertEqual(r.resolve(q)['expected_from_config'], q['parent'])
-        q['candidates'] = [{'model': 'gpt-5.5', 'effort': 'high', 'reason': 'Lower usage'}]
         self.assertEqual(r.resolve(q)['status'], 'blocked')
+        q.update(role='parent-coordinator', target='parent')
+        self.assertEqual(r.resolve(q)['status'], 'blocked')
+        q = self.request('gpt-6.2-sol'); q['default_profile'] = {'model': 'gpt-5.6-sol', 'effort': 'high'}
+        self.assertEqual(r.resolve(q)['status'], 'blocked')  # checked before any parent question
 
     def test_sol_successor_uses_provisional_parent_without_relabeling_evidence(self):
+        # Research-based defaults are provisional; no old record relabels the new generation.
         for mode in ('peak', 'balanced'):
             parent = r.ROUTING_CATALOG['parent_targets'][mode]
             for role in ('bug-fix', 'perf-issue', 'ui-designer', 'validation-runner'):
-                q = self.request(parent['model'], parent['effort'], mode, role)
-                result = r.resolve(q)
+                result = r.resolve(self.request(parent['model'], parent['effort'], mode, role))
                 self.assertEqual(result['status'], 'ready', result)
-                self.assertEqual(result['expected_from_config'], parent)
-                if mode == 'balanced':
-                    self.assertIsNone(result['qualification_id'])
-                    self.assertEqual(result['quality_status'], 'parent-profile-provisional')
+                self.assertEqual(result['expected_from_config'], r.ROLE_PROFILES[mode][role])
+                self.assertIsNone(result['qualification_id'])
+                self.assertEqual(result['quality_status'], 'research-default-provisional')
+        new_generations = {'gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.1-terra'}
         for records in r.ROUTING_CATALOG['qualified_profiles'].values():
-            self.assertFalse(any(p['model'] == 'gpt-6.1-sol' for p in records))
-        q = self.request('gpt-6.1-sol', mode='balanced', role='bug-fix')
-        q['candidates'] = [{'model': 'gpt-6.1-sol', 'effort': 'high', 'reason': 'new generation'}]
-        self.assertEqual(r.resolve(q)['status'], 'blocked')
+            self.assertFalse(any(p['model'] in new_generations for p in records))
+        q = self.request('gpt-6.3-astra', 'high', mode='balanced', role='bug-fix')
+        q['candidates'] = [{'model': 'gpt-6.2-sol', 'effort': 'high', 'reason': 'new generation'}]
+        result = r.resolve(q)
+        self.assertEqual(result['status'], 'ready')
+        self.assertEqual(result['quality_status'], 'alternate-profile-provisional')
 
     def test_retired_sol_is_exact_default_only_not_an_active_consultant(self):
-        self.assertTrue(r.ROUTING_CATALOG['models']['gpt-6-sol']['preset_retired'])
-        q = self.request('gpt-6-sol')
-        self.assertEqual(r.resolve(q)['expected_from_config'], q['parent'])
-        q = self.request('gpt-6.1-sol', mode='balanced', role='hardest-tasks')
+        for retired in ('gpt-6-sol', 'gpt-6.1-sol', 'gpt-5.6-sol', 'gpt-6-astra'):
+            self.assertTrue(r.ROUTING_CATALOG['models'][retired]['preset_retired'])
+        self.assertEqual(r.resolve(self.request('gpt-6-sol'))['status'], 'blocked')
+        q = self.request('gpt-6.2-sol', mode='balanced', role='hardest-tasks')
         q.update(candidates=[{'model': 'gpt-6-sol', 'effort': 'max', 'reason': 'old consultant'}],
                  implementation=True, difficult_task=True, evidence_contract='notes-store',
                  exception_evidence_id='v6-routine-hardest-tasks-gpt-6-sol-max',
                  exception_reason='Old evidence must not retain a retired preset route')
         self.assertEqual(r.resolve(q)['status'], 'blocked')
-        q['candidates'][0]['model'] = 'gpt-6.1-sol'
+        q['candidates'][0]['model'] = 'gpt-6.2-sol'
         self.assertEqual(r.resolve(q)['status'], 'blocked')
 
     def test_missing_successor_does_not_silently_substitute_old_sol(self):
-        q = self.request('gpt-6.1-sol', mode='balanced')
-        q['catalog'] = [p for p in q['catalog'] if p['model'] != 'gpt-6.1-sol']
+        q = self.request('gpt-6.2-sol', mode='balanced')  # a missing lead does not block a named-mode helper
+        q['catalog'] = [p for p in q['catalog'] if p['model'] != 'gpt-6.2-sol']
+        self.assertEqual(r.resolve(q)['status'], 'ready')
+        self.assertEqual(r.resolve({**q, 'mode': 'default'})['status'], 'blocked')
+        q = self.request('gpt-6.3-astra', 'high', mode='balanced')  # how-explorer is Core: Astra / medium
+        q['catalog'] = [p for p in q['catalog'] if p['model'] != 'gpt-6.3-astra']
         self.assertEqual(r.resolve(q)['status'], 'blocked')
-        q = self.request('gpt-6-sol', mode='balanced')
-        result = r.resolve(q)
-        self.assertEqual(result['status'], 'parent-choice-required')
-        self.assertEqual(result['parent_adaptation']['desired']['model'], 'gpt-6.1-sol')
+        for old in ('gpt-6-sol', 'gpt-6.1-sol'):
+            result = r.resolve(self.request(old, mode='balanced'))
+            self.assertEqual(result['status'], 'ready')
+            self.assertEqual(result['expected_from_config'], r.ROLE_PROFILES['balanced']['how-explorer'])
+            self.assertEqual(result['parent_adaptation']['desired']['model'], 'gpt-6.3-astra')
+            self.assertTrue(result['parent_adaptation']['change_needed'])
 
     def test_luna_ultra_rejected_even_with_overbroad_runtime_fixture(self):
         q = self.request('gpt-6-luna', 'ultra')
@@ -103,7 +138,7 @@ class GenerationTests(unittest.TestCase):
                  'active_mode': 'balanced', 'default_profile': {'model': 'gpt-5.6-terra', 'effort': 'max'},
                  'roles': {'how-explorer': {'preferred_models': ['gpt-5.6-luna'], 'effort_hint': 'low'}}}
         self.assertEqual(r.migrate_preferences(prefs), prefs)
-        result = r.resolve({**self.request('gpt-6.1-sol', mode='balanced'), 'preferences': prefs})
+        result = r.resolve({**self.request('gpt-6.2-sol', mode='balanced'), 'preferences': prefs})
         self.assertEqual(result['status'], 'blocked')
         self.assertEqual(result['rejected'][0]['candidate']['model'], 'gpt-5.6-luna')
         self.assertTrue(any('normal pool' in reason for reason in result['rejected'][0]['reasons']))
@@ -111,7 +146,7 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(r.normalize_mode('budget'), 'lean')
 
     def test_explicit_legacy_limit_is_not_upgraded(self):
-        q = self.request('gpt-6.1-sol', mode='balanced', role='architect-runners')
+        q = self.request('gpt-6.2-sol', mode='balanced', role='architect-runners')
         q['limits'] = {'model': 'gpt-5.6-sol'}
         result = r.resolve(q)
         self.assertEqual(result['status'], 'blocked')
@@ -125,20 +160,38 @@ class GenerationTests(unittest.TestCase):
                                   'profile': p, 'profile_verified': True, 'passed': True} for i in (1, 2)]}
         record['coding_validation'] = copy.deepcopy(record['validation'])
         with patch.dict(r.ROUTING_CATALOG['qualified_profiles'], {'ui-designer': [record]}):
-            self.assertIsNone(r.qualification('ui-designer', {'model': 'gpt-6.1-sol', 'effort': 'high'}, True))
-            q = self.request('gpt-6.1-sol', mode='balanced', role='ui-designer')
+            self.assertIsNone(r.qualification('ui-designer', {'model': 'gpt-6.2-sol', 'effort': 'high'}, True))
+            q = self.request('gpt-6.2-sol', mode='balanced', role='ui-designer')
             q.update(implementation=True, evidence_contract='note-editor-ui',
                      candidates=[{**p, 'reason': 'fixture'}])
             self.assertEqual(r.resolve(q)['status'], 'blocked')
-            record['model'] = 'gpt-6.1-sol'
+            record['model'] = 'gpt-6.2-sol'
             self.assertFalse(r.paired(record))
+        # Contract guard on an in-pool profile: database evidence cannot label UI work as qualified.
+        s = {'model': 'gpt-6.2-sol', 'effort': 'high'}
+        in_pool = {**copy.deepcopy(record), **s}
+        for key in ('validation', 'coding_validation'):
+            for trial in in_pool[key]:
+                trial['profile'] = dict(s)
+        self.assertTrue(r.paired(in_pool))
+        q = self.request('gpt-6.2-sol', mode='balanced', role='ui-designer')
+        q.update(implementation=True, evidence_contract='note-editor-ui',
+                 candidates=[{**s, 'reason': 'fixture'}])
+        with patch.dict(r.ROUTING_CATALOG['qualified_profiles'], {'ui-designer': [in_pool]}):
+            result = r.resolve(q)
+            self.assertEqual(result['status'], 'ready')
+            self.assertIsNone(result['qualification_id'])
+            in_pool['evidence_contract'] = 'note-editor-ui'
+            result = r.resolve(q)
+            self.assertEqual(result['qualification_id'], 'fixture-only')
+            self.assertEqual(result['quality_status'], 'qualified-for-tested-contract')
 
     def test_review_support_uses_catalogue_owned_profile(self):
         p = {'model': 'gpt-6-luna', 'effort': 'low'}
         record = {**p, 'status': 'verified', 'evidence_id': 'support-fixture-only',
                   'validation': [{'assignment_id': str(i), 'repetition': i, 'packet_sha256': 'support',
                                   'profile': p, 'profile_verified': True, 'passed': True} for i in (1, 2)]}
-        q = self.request('gpt-6.1-sol', mode='balanced', role='status-monitor')
+        q = self.request('gpt-6.2-sol', mode='balanced', role='status-monitor')
         q['candidates'] = [{**p, 'reason': 'Clerical status only'}]
         with patch.dict(r.ROUTING_CATALOG['qualified_profiles'], {'status-monitor': [record]}):
             self.assertEqual(r.resolve(q)['status'], 'ready')
@@ -164,6 +217,9 @@ class GenerationTests(unittest.TestCase):
                                  exception_evidence_id=ex['evidence_id'], evidence_contract=ex['evidence_contract'],
                                  implementation=not read_only)
                         result = r.resolve(q)
+                        if profile['model'] in r.RETIRED:  # history only; never assigned
+                            self.assertEqual(result['status'], 'blocked')
+                            continue
                         self.assertEqual(result['status'], 'ready', result)
                         self.assertTrue(result['exception_applied'])
                         if read_only:
@@ -171,7 +227,7 @@ class GenerationTests(unittest.TestCase):
                             self.assertEqual(denied['status'], 'blocked')
 
     def test_failed_legacy_hard_task_exception_is_retired(self):
-        q = self.request('gpt-6-luna', 'medium', 'economy', 'hardest-tasks')
+        q = self.request('gpt-6.2-sol', 'medium', 'economy', 'hardest-tasks')
         q.update(candidates=[{'model': 'gpt-5.6-sol', 'effort': 'xhigh', 'reason': 'Legacy consultant'}],
                  implementation=True, difficult_task=True, evidence_contract='notes-store',
                  exception_evidence_id='v4-hardest-tasks-gpt-5.6-sol-xhigh',
@@ -179,14 +235,15 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(r.resolve(q)['status'], 'blocked')
 
     def test_new_parent_generation_invalidates_old_fallback_choice(self):
+        # Named modes ignore a stale parent choice: helpers follow the table.
         q = self.request('gpt-6-astra', mode='balanced', role='architect-runners')
         q['parent_fallback'] = {'mode': 'balanced', 'actual': q['parent'],
                                 'desired': {'model': 'gpt-5.6-sol', 'effort': 'xhigh'}, 'accepted': True}
         result = r.resolve(q)
-        self.assertEqual(result['status'], 'parent-choice-required')
-        self.assertEqual(result['parent_adaptation']['desired']['model'], 'gpt-6.1-sol')
+        self.assertEqual(result['status'], 'ready')
+        self.assertEqual(result['expected_from_config'], r.ROUTING_CATALOG['difficulty_levels']['balanced']['hardest'])
+        self.assertEqual(result['parent_adaptation']['desired']['model'], 'gpt-6.3-astra')
         self.assertFalse(result['parent_adaptation']['runtime_switch_performed'])
-
 
 if __name__ == '__main__':
     unittest.main()

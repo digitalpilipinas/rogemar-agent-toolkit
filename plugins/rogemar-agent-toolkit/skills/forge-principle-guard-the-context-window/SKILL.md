@@ -15,4 +15,7 @@ coordination cost. Keep small common rules inline and substantial conditional
 detail in references. Native compaction may free space while losing detail;
 preserve durable task state and verify critical evidence after uncertain recovery.
 
+Before starting a helper, budget the whole job including retries, give it
+full context up front, and cap its scope (files, question, done, stop).
+
 Full text: [principle](../engineering-playbooks/references/principles/guard-the-context-window.md).
