@@ -65,7 +65,7 @@ Before mode-dependent execution, follow the installed `workflow-orchestrator`
 shared Forge mode/status contract's parent clarification. In the four presets it
 is advice only: mention a mismatch once and dispatch from the table. In Default,
 obtain a task-local fallback or manual-switch choice for a mismatch, and preserve
-an already accepted choice while those profiles match.
+an already accepted choice until the mode, desired profile or actual profile changes.
 
 When the owner chooses to switch, the desired parent profile must be applied through an actually surfaced current-task
 model control. If unavailable, state that the requested parent change is unapplied;

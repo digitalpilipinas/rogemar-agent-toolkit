@@ -77,8 +77,8 @@ assignment after resolving again. Do not claim an existing worker changed.
 Before mode-dependent execution, follow the installed `workflow-orchestrator`
 shared Forge mode/status contract's parent clarification. In the four presets it
 is advisory and never holds worker dispatch; in Default, obtain a task-local
-fallback or manual-switch choice for a mismatch and preserve it while the
-profiles match.
+fallback or manual-switch choice for a mismatch and preserve it until the
+mode, desired profile or actual profile changes.
 
 `parent-coordinator`, `workflow-coordinator`, and `integration-owner` are
 main-owned. Resolve them with `target: parent` for a desired profile only.

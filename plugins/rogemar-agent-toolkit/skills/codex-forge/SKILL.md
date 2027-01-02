@@ -118,7 +118,7 @@ no new external-action authority. Keep an unavailable service or required
 runtime check visibly blocked and continue independent authorized work.
 
 For each materially different package, the orchestrator requests a fresh model
-fit assessment. In a named mode, workers follow the router's difficulty table whatever parent
+fit assessment. In the four presets (not Default), workers follow the router's difficulty table whatever parent
 was launched; consequential judgment uses at least the Hardest row. Only the router’s verified, exact role exceptions may leave
 the mode pool for hillclimb/hardest-tasks when concretely needed and compliant with explicit user limits. Default has no automatic exceptions.
 Without a mode, named roles use the Balanced table. Setup is optional;

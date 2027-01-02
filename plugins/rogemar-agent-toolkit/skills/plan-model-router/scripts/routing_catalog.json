@@ -2470,7 +2470,7 @@
     ],
     "reflect-divergent": [
       "Separate current implementation behavior from required behavior and proposed changes.",
-      "The tested short idea response is not a full adversarial transcript review. Select the actual scope and preserve unknowns; consequential conclusions use the parent family."
+      "The tested short idea response is not a full adversarial transcript review. Select the actual scope and preserve unknowns; consequential conclusions use at least the Hardest row in a preset or no-mode Balanced routing (Default stays exact)."
     ],
     "arena-cross-judge-pool": [
       "Verify factual claims against supplied source before comparing proposals; retain minimal scope and required invariants."
@@ -2509,7 +2509,7 @@
       "Evaluate durable lessons and existing ownership from actual evidence. The cheap process-gap summary is not qualification for changing policy or judging a complex transcript; keep unsupported judgment with the main agent."
     ],
     "how-explainer": [
-      "A short explanation pass supports bounded explanation only. Reconcile architectural contradictions by inspecting current source; use the parent family for consequential architectural judgment."
+      "A short explanation pass supports bounded explanation only. Reconcile architectural contradictions by inspecting current source; consequential architectural judgment uses at least the Hardest row in a preset or no-mode Balanced routing (Default stays exact)."
     ],
     "design-system-reviewer": [
       "Supplied consistency-check prose is not a theme/token/component-system audit. Inspect the actual design system and use a task-qualified assignment; no implementation qualification follows from SQLite evidence."

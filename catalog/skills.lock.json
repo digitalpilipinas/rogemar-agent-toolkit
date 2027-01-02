@@ -5869,7 +5869,7 @@
     },
     "codex-forge": {
       "file_count": 69,
-      "sha256": "8adeea4b591ed0e27f5494d7100a08654866e31335a9499d62a450d221c54d2e"
+      "sha256": "606679b9bbb31c78bcf20a64b6df686f4a873eeba867c3de32cf677f1f6bc017"
     },
     "create-plan": {
       "file_count": 6,
@@ -6205,7 +6205,7 @@
     },
     "plan-model-router": {
       "file_count": 14,
-      "sha256": "639e93c5966b12701a99c77288927ab711897278a34cbd59e2d8f489eeabe63c"
+      "sha256": "f7fa0727f490c118652dc23f6b4f84f68dfc9d58a327165f01257748d6fd53a7"
     },
     "playwright": {
       "file_count": 9,
@@ -6345,7 +6345,7 @@
     },
     "workflow-orchestrator": {
       "file_count": 32,
-      "sha256": "83e6436b84eeee873187aa882340a6eec0dfdd3fb8b9c5b27db93423e7aa5c79"
+      "sha256": "36f0f38e530bd11e732ea7f58714973bc451b0e67ed59986948ae129390674fa"
     },
     "xcode-build-benchmark": {
       "file_count": 6,
