@@ -68,12 +68,12 @@ configure the external provider's own model or start another review cycle.
 | Assess minimum viable correction | `scope-reviewer`; Ponytail when useful | Recommend the smallest sufficient batch; reject unsupported complexity with evidence |
 | Build or fix | Existing qualified implementation role/owner | Apply accepted fixes and rerun affected checks |
 
-In Codex presets, monitoring and consolidation use the router's qualified Luna
-profiles. Decision and implementation work must be qualified separately; Peak,
+In Codex presets, monitoring and consolidation use the router's Luna or Terra
+support profiles. Decision and implementation work must be qualified separately; Peak,
 Balanced and Lean use permitted non-Luna decision profiles. Keep exact model tables
 in `plan-model-router`. Default preserves the exact user-selected profile. Economy
-keeps its existing ceiling unless the owner explicitly changes it; never silently
-promote outside the mode pool or disguise a missing qualification. Other harnesses apply the same
+keeps its pool unless the owner explicitly changes it; never silently promote
+outside the mode pool or present a provisional default as measured. Other harnesses apply the same
 role boundary with their own available models, without importing Codex IDs.
 
 Consolidation is preparation, not validation or disposition. Tag apparent duplicates

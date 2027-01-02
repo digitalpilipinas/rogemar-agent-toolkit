@@ -28,18 +28,18 @@ installation, or a file on disk does not prove runtime activation.
 ## Profiles and dispatch
 
 `plan-model-router` owns the five-mode policy and preference schema. Follow its
-`references/dispatch-contract.md`. Normal workers obey independent model and
-reasoning ceilings from the mode target and accepted actual parent. Default
-uses the exact user-selected profile. Only verified hillclimb/hardest-tasks
-exceptions may exceed model-family and reasoning ceilings; explicit limits remain
-hard limits. Parent selection is proposal-only until actually applied and verified.
+`references/dispatch-contract.md`. In a named mode, each worker follows its row
+of the difficulty table whatever parent was launched; the parent's model and
+reasoning do not cap it. Default uses the exact user-selected profile. Only
+verified hillclimb/hardest-tasks exceptions may leave the mode pool; explicit
+limits remain hard limits. Without a mode, named roles use the Balanced table. Parent selection is proposal-only until actually applied and verified.
 
 Any `role-profile` label in a comparison template means the profile resolved
 for that assignment; never submit that label as a model ID. Preset preferences are candidates subject to task fit; Default is exact.
 The live catalogue, role contracts and explicit user limits always apply.
 A named mode never overrides an explicit user or host hard ceiling. Generic
-playbook references to parent ceilings include normal mode and accepted-parent
-limits; apply this runtime policy consistently before every dispatch.
+playbook references to parent ceilings do not apply in Codex: read them as the
+mode pool and table (Balanced without a mode). Apply this runtime policy before every dispatch.
 Panels prefer independently useful views; use distinct available Codex
 profiles when feasible, and disclose when model diversity is unavailable.
 Panel size is bounded by useful independent questions and concurrency policy,
@@ -62,11 +62,12 @@ reasoning belong in the name; mode stays in status and receipts. Preserve native
 agent types and existing names; use only the naming controls actually surfaced.
 
 Before mode-dependent execution, follow the installed `workflow-orchestrator`
-shared Forge mode/status contract's parent clarification: compare desired and
-observed profiles, obtain a task-local fallback or manual-switch choice for a
-mismatch, and preserve an already accepted choice while those profiles match.
+shared Forge mode/status contract's parent clarification. In the four presets it
+is advice only: mention a mismatch once and dispatch from the table. In Default,
+obtain a task-local fallback or manual-switch choice for a mismatch, and preserve
+an already accepted choice until the mode, desired profile or actual profile changes.
 
-A desired parent profile must be applied through an actually surfaced current-task
+When the owner chooses to switch, the desired parent profile must be applied through an actually surfaced current-task
 model control. If unavailable, state that the requested parent change is unapplied;
 worker dispatch and preference configuration do not prove a parent switch.
 

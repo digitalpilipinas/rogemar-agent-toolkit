@@ -14,8 +14,8 @@ or requires an execution-mode choice. A saved mode does not switch the parent.
 1. Inspect the actual supported models/reasoning and read the existing `forge.json`
    in the Codex home. Preserve malformed files and explain the error.
 2. Use the router’s `--list-modes` and `--role-map` for the single policy catalogue.
-   Explain the parent target, actual parent, normal ceilings and any verified
-   exceptions. Default is the exact user-selected model AND effort; ask only if
+   Explain the lead to launch, the actual parent, the difficulty table (the lead
+   does not cap workers) and any verified exceptions. Default is the exact user-selected model AND effort; ask only if
    that profile cannot be established from the explicit choice/current metadata.
 3. For an explicit save, run `resolve_profile.py --set-mode MODE --preferences FILE`.
    Default accepts `--default-model MODEL --default-effort EFFORT`; reuse a saved
@@ -29,15 +29,16 @@ or requires an execution-mode choice. A saved mode does not switch the parent.
    `sprint → economy`, `supreme → peak`, `optimize → balanced`, `budget → lean`.
    Never infer mode from parent identity. The accepted new policy changes preset
    meanings; show that once on migration without claiming a runtime switch.
-5. Before subsequent execution, resolve any desired/current parent mismatch using
-   the existing shared task-level choice. A fallback retains both actual-parent
-   and mode ceilings. Default must stay exact: choosing a different current parent
+5. In a Codex preset (not Default), a different running parent does not block workers: they follow
+   the mode table, and the parent target is advice. Default must stay exact: choosing a different current parent
    requires an explicit task Default profile matching that parent.
 
 Read the router’s [runtime routing contract](../plan-model-router/references/runtime-routing.md)
 for fields, examples and validation. Setup does not change global Codex defaults,
 permissions or integrations. Configuration checks and live
-worker verification are separate; promotion requires the recorded focused trials.
+worker verification are separate. Table defaults are provisional selections, not
+measured qualifications; a measured qualification still requires the recorded
+focused trials.
 
 Routine assignments, including implementation, may use qualified lower profiles.
 Keep consequential judgment and coding-evidence checks with `plan-model-router`;
@@ -47,7 +48,7 @@ Explain the qualification scope and any known failure alongside the profile.
 Swarm/Arena select each participant by its actual assignment; no fixed worker
 model or automatic worker count is implied by the setup table.
 
-The current preset catalogue uses GPT-6.1 Sol in place of GPT-6 Sol. Read the
-router’s `references/runtime-routing.md` for generation and qualification limits.
+Presets use only the router's current models. Read the router’s
+`references/runtime-routing.md` for generation and qualification limits.
 Keep the saved mode and explicit Default/role choices; updating presets does not
 rewrite user pins or switch the running parent.

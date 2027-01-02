@@ -34,6 +34,28 @@ are actually available.
 No mode establishes a cross-provider ranking or a price. Owner-specified pools
 and limits remain binding. Mode intent does not weaken acceptance.
 
+### Recommended starting table
+
+Setup may offer this owner-approved table (1.5.1) as a starting point. It is a
+recommendation, not a saved mapping: confirm each family's exact native ID and
+effort in the live worker catalogue before saving, and keep any owner choice.
+
+| Level | Peak | Balanced | Lean | Sprint |
+| --- | --- | --- | --- | --- |
+| Lead (`parent_profiles`) | Opus · High | Opus · Medium | Sonnet · High | Sonnet · Medium |
+| Hardest | Opus · XHigh | Opus · High | Opus · Low | Sonnet · High |
+| Core | Opus · High | Sonnet · High | Sonnet · Medium | Sonnet · Medium |
+| Routine | Opus · Low | Sonnet · Medium | Sonnet · Low | Sonnet · Low |
+| Chores | Sonnet · Low | Sonnet · Low | Haiku · Low | Haiku · Low |
+
+Map levels to `groups` and `roles` as follows. Lead is the `coordination` group.
+Hardest is the `review` group plus role entries for `architect-runners`,
+`hardest-tasks`, `hillclimb`, `perf-issue` and `why-investigators`. Core is the
+`engineering` and `design` groups plus `why-synthesizer` and `scope-reviewer`.
+Routine is the `verification` group plus `accessibility-reviewer`,
+`how-explainer`, `reflect-divergent` and `reflect-synthesizer`. Chores is the
+`operations-learning` group plus `findings-consolidator` and `reflect-tooling`.
+
 ## Resolve before dispatch
 
 1. Read the whole configuration. Apply explicit request, then the established

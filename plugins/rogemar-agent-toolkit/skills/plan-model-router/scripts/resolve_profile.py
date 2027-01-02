@@ -35,6 +35,48 @@ ROLE_PROFILES = {
 }
 ROLES = set(ROLE_CONTRACTS)
 MAIN_ROLES = {name for name, contract in ROLE_CONTRACTS.items() if contract["assignment"] == "main-owned"}
+LEVELS = ROUTING_CATALOG["difficulty_levels"]
+LEVEL_ORDER = ROUTING_CATALOG["level_order"]
+ROLE_LEVELS = ROUTING_CATALOG["role_levels"]
+RETIRED = {model for model, settings in ROUTING_CATALOG["models"].items() if settings.get("preset_retired")}
+# Owner rule: only these catalogue models are ever assigned (an allowlist, not a denylist).
+CURRENT = {model for model in ROUTING_CATALOG["models"] if model not in RETIRED}
+NOT_CURRENT = "not a current model; assign only " + ", ".join(sorted(CURRENT))
+
+
+UI_ROLES = ("ui-designer", "ux-flow-designer", "interaction-designer")
+
+
+def known_failures(role, profile, implementation=False, contract=None):
+    """Recorded failures for this job and profile. On the shared UI fixture every
+    UI role also sees ui-designer's failures, since it is the same tested work."""
+    roles = [role] + (["ui-designer"] if contract == "note-editor-ui" and role in UI_ROLES[1:] else [])
+    return [f for r in roles for f in ROUTING_CATALOG.get("known_failures", {}).get(r, [])
+            if f["profile"] == profile and (implementation or r != role or not f.get("coding_only"))]
+
+
+def table_profile(mode, role, implementation=False, consequential=False, contract=None):
+    """Mode-table default for a helper. The lead's profile does not cap it.
+
+    Consequential work uses at least the Hardest row. A recorded failure of the
+    default moves the job up one row, and again if that row also failed.
+    """
+    level = ROLE_LEVELS[role]
+    if level == "lead":
+        return dict(ROLE_PROFILES[mode][role]), level, []
+    if consequential and LEVEL_ORDER.index(level) < LEVEL_ORDER.index("hardest"):
+        level = "hardest"
+    start = ROLE_PROFILES[mode][role] if level == ROLE_LEVELS[role] else LEVELS[mode][level]
+    ladder = [dict(start)]
+    for row in LEVEL_ORDER[LEVEL_ORDER.index(level):]:
+        if LEVELS[mode][row] not in ladder:
+            ladder.append(dict(LEVELS[mode][row]))
+    stepped = []
+    for profile in ladder:
+        if not known_failures(role, profile, implementation, contract):
+            return profile, level, stepped
+        stepped.append(profile)
+    return stepped[-1], level, stepped  # every row failed: stepped includes the returned profile
 
 
 def normalize_mode(value):
@@ -127,6 +169,11 @@ def set_mode(path, mode, default_profile=None):
     value = migrate_preferences(value)
     if default_profile is not None:
         value["default_profile"] = {"model": default_profile["model"], "effort": effort(default_profile["effort"])}
+    chosen = value.get("default_profile") if mode == "default" else default_profile
+    if chosen:  # the effective Default must be current and supported; old files stay readable
+        supported = ROUTING_CATALOG["models"].get(chosen["model"], {}).get("supported_efforts", [])
+        if chosen["model"] not in CURRENT or effort(chosen["effort"]) not in supported:
+            raise ValueError("Default profile must be a supported profile of a current model: " + ", ".join(sorted(CURRENT)))
     value["active_mode"] = mode
     value["parent_policy"] = "mode-adaptive"
     validate_preferences(value)
@@ -158,19 +205,23 @@ def set_mode(path, mode, default_profile=None):
             "parent_changed": False, "worker_dispatch": "not-tested"}
 
 
-def role_candidates(name, mode, preferences, task_reason):
+def role_candidates(name, mode, preferences, task_reason, implementation=False, consequential=False, contract=None):
     if name not in ROLES:
         raise ValueError("unknown role: " + str(name))
     if mode not in ROLE_PROFILES:
         raise ValueError("role defaults require a named Forge mode")
     if not isinstance(task_reason, str) or not task_reason.strip():
         raise ValueError("role selection requires task_reason confirming this default is sufficient")
-    profile = ROLE_PROFILES[mode][name]
     settings = preferences.get("roles", {}).get(name, {}) if preferences else {}
+    if settings:
+        profile, level, stepped = ROLE_PROFILES[mode][name], None, []
+    else:
+        profile, level, stepped = table_profile(mode, name, implementation, consequential, contract)
     models = settings.get("preferred_models", [profile["model"]])
     selected_effort = settings.get("effort_hint", profile["effort"])
-    return [{"model": model, "effort": selected_effort,
-             "reason": task_reason, "source": "role-preference" if settings else "mode-role-default"}
+    return [{"model": model, "effort": selected_effort, "reason": task_reason,
+             "source": "role-preference" if settings else "mode-role-default",
+             "level": level, "stepped_up_from": stepped}
             for model in models]
 
 
@@ -233,13 +284,18 @@ def resolve(request):
         raise ValueError('target must be parent or worker')
     preferences = migrate_preferences(request['preferences']) if request.get('preferences') is not None else None
     mode = normalize_mode(request['mode'] if 'mode' in request else preferences.get('active_mode') if preferences else None)
+    # Owner decision (2 Jan 2027): with no mode selected, named roles use the Balanced table.
+    mode_source = 'selected' if mode else None
+    if mode is None and request.get('role') is not None:
+        mode, mode_source = 'balanced', 'no-mode-uses-balanced'
     raw_parent = request.get('parent', {})
     if not isinstance(raw_parent, dict):
         raise ValueError('parent must be an object')
     parent = {'model': raw_parent.get('model'), 'effort': effort(raw_parent.get('effort'))}
     result = dict(status='blocked' if mode else 'inherit-unverified', requested=None,
                   observed_effective=None, parent=parent, target=target, mode=mode,
-                  profile_policy='exact-profile' if mode == 'default' else 'mode-ceiling' if mode else 'parent-ceiling', rejected=[])
+                  profile_policy='exact-profile' if mode == 'default' else 'mode-table' if mode else 'direct-inherit',
+                  mode_source=mode_source, rejected=[])
     pins = request.get('role_config', {})
     if not isinstance(pins, dict) or set(pins) - {'model','effort'} or any(not isinstance(v,str) or not v for v in pins.values()):
         raise ValueError('role_config accepts only observed nonempty model and effort settings')
@@ -253,7 +309,12 @@ def resolve(request):
         observed = {effort(e) for e in item['efforts'] if isinstance(e,str)}
         supported = ROUTING_CATALOG['models'].get(item['model'], {}).get('supported_efforts', observed)
         catalog[item['model']] = observed.intersection(supported)
-    if not isinstance(parent['model'],str) or parent['effort'] not in EFFORT_RANK or parent['effort'] not in catalog.get(parent['model'],set()):
+    lead_complete = isinstance(parent['model'],str) and parent['effort'] in EFFORT_RANK
+    lead_listed = lead_complete and parent['effort'] in catalog.get(parent['model'],set())
+    if mode is None and target == 'worker' and request.get('role') is None and (request.get('implementation') or request.get('consequential')):
+        result.update(status='blocked', reason='implementation or consequential work needs a named role so the Balanced table and its safeguards apply')
+        return result
+    if mode in (None,'default') and not lead_listed:
         if pins: result['status'] = 'blocked'
         result['reason'] = 'active parent metadata/catalog unavailable; retain direct work without a routing claim'
         return result
@@ -269,6 +330,9 @@ def resolve(request):
         if not isinstance(desired,dict) or set(desired) != {'model','effort'} or not isinstance(desired.get('model'),str) or not desired['model'] or effort(desired.get('effort')) not in EFFORT_RANK:
             raise ValueError('default_profile requires model and effort')
         desired = {'model':desired['model'], 'effort':effort(desired['effort'])}
+        if desired['model'] not in CURRENT or desired['effort'] not in ROUTING_CATALOG['models'][desired['model']]['supported_efforts']:
+            result.update(status='blocked', reason='Default profile must be a supported profile of a current model: ' + ', '.join(sorted(CURRENT)))
+            return result
     else:
         desired = ROUTING_CATALOG['parent_targets'].get(mode, parent)
     result.update(role=role_name, role_contract=ROLE_CONTRACTS.get(role_name),
@@ -287,6 +351,8 @@ def resolve(request):
         return reasons
     if target == 'parent':
         problems = limit_reasons(desired)
+        if desired['model'] not in CURRENT:
+            problems.append(NOT_CURRENT)
         if desired['effort'] not in catalog.get(desired['model'],set()):
             problems.append('desired parent profile is unavailable in the observed catalogue')
         if problems:
@@ -295,14 +361,17 @@ def resolve(request):
             result.update(status='ready', requested={'model':desired['model'],'reasoning_effort':desired['effort']},
                           expected_from_config=desired, reason='parent proposal only; no switch performed')
         return result
-    if mode and parent != desired:
+    # Named modes: the lead is whatever the owner launched; helpers follow the table.
+    if mode == 'default' and desired['effort'] not in catalog.get(desired['model'], set()):
+        result.update(status='blocked', reason='Default profile is unavailable in the observed catalogue')
+        return result
+    if mode == 'default' and parent != desired:
         expected = {'mode':mode,'desired':desired,'actual':parent,'accepted':True}
         if request.get('parent_fallback') != expected or request.get('parent_fallback',{}).get('accepted') is not True:
             result.update(status='parent-choice-required', reason='clarify desired versus actual parent once before mode-dependent dispatch')
             return result
-        if mode == 'default':
-            result.update(status='blocked', reason='Default must remain exact; explicitly select the actual parent as the task default_profile')
-            return result
+        result.update(status='blocked', reason='Default must remain exact; explicitly select the actual parent as the task default_profile')
+        return result
     consequential = request.get('consequential',False) or role_name in ROUTING_CATALOG.get('consequential_roles',[]) or role_name == 'how-critics'
     implementation = request.get('implementation',False) or role_name in ROUTING_CATALOG.get('coding_roles',[])
     if implementation and role_name in ('ui-designer', 'ux-flow-designer', 'interaction-designer'):
@@ -319,20 +388,22 @@ def resolve(request):
         return result
     if 'candidates' in request:
         candidates = request['candidates']
+        if isinstance(candidates, list):  # escalation history is derived here, never supplied by callers
+            candidates = [{k: v for k, v in c.items() if k not in ('level', 'stepped_up_from', 'source')} if isinstance(c, dict) else c
+                          for c in candidates]
     elif mode == 'default':
         settings = (preferences or {}).get('roles',{}).get(role_name,{})
         models = settings.get('preferred_models',[desired['model']])
         candidates = [{'model':m,'effort':settings.get('effort_hint',desired['effort']),'reason':'exact user-selected Default profile'} for m in models]
-    elif mode and consequential and not (preferences or {}).get('roles',{}).get(role_name):
-        default = ROLE_PROFILES[mode].get(role_name)
-        if default and default['model'] == parent['model'] and qualification(role_name, default, implementation):
-            candidates = role_candidates(role_name, mode, preferences, request.get('task_reason'))
-        else:
-            candidates = [{'model':'inherit-parent','reason':'task requires consequential parent-family judgment; no matching qualified default'}]
-    elif mode and role_name in ('hillclimb','hardest-tasks') and not (preferences or {}).get('roles',{}).get(role_name):
-        candidates = [{'model':'inherit-parent','reason':'hard work normally inherits the actual parent within normal limits'}]
+    elif mode and (consequential or role_name in ('hillclimb','hardest-tasks')) and not (preferences or {}).get('roles',{}).get(role_name):
+        task_reason = request.get('task_reason')
+        if not isinstance(task_reason, str) or not task_reason.strip():
+            raise ValueError("role selection requires task_reason confirming this default is sufficient")
+        profile, level, stepped = table_profile(mode, role_name, implementation, consequential, evidence_contract)
+        candidates = [{**profile, 'reason': task_reason.strip() + ' (mode table: ' + level + ' row' + ('; a recorded failure moved it up' if stepped else '') + ')',
+                       'source': 'mode-role-default', 'level': level, 'stepped_up_from': stepped}]
     elif role_name and mode:
-        candidates = role_candidates(role_name,mode,preferences,request.get('task_reason'))
+        candidates = role_candidates(role_name,mode,preferences,request.get('task_reason'),implementation,consequential,evidence_contract)
     else:
         candidates = [{'model':'inherit-parent'}]
     if not isinstance(candidates,list):
@@ -341,10 +412,18 @@ def resolve(request):
         if not isinstance(candidate,dict) or not isinstance(candidate.get('model'),str):
             raise ValueError('each candidate requires model')
         inherit = candidate['model'] in ALIASES
+        if inherit and role_name and mode not in (None, 'default'):
+            result['rejected'].append({'candidate':candidate,'reasons':['named roles follow the mode table and never copy the lead; requalify a table profile or keep the work with the lead and report it']})
+            continue
+        if inherit and not lead_listed:
+            result['rejected'].append({'candidate':candidate,'reasons':['inheritance needs complete, dispatchable lead metadata']})
+            continue
         requested = parent if inherit else {'model':candidate['model'],'effort':effort(candidate.get('effort'))}
         actual = {'model':pins.get('model',requested['model']), 'effort':effort(pins.get('effort',requested['effort']))}
         reasons = []
         if actual != requested: reasons.append('role pins change the qualified candidate')
+        if actual['model'] not in CURRENT:
+            reasons.append(NOT_CURRENT)
         if requested['effort'] not in catalog.get(requested['model'],set()) or actual['effort'] not in catalog.get(actual['model'],set()):
             reasons.append('requested or effective profile not supported by observed dispatch catalog')
         records = ROUTING_CATALOG.get('exceptions',{}).get(mode,{}).get(role_name,[])
@@ -364,43 +443,57 @@ def resolve(request):
         qualified = qualification(role_name,actual,implementation)
         if implementation and (not evidence_contract or evidence_contract != (qualified or {}).get('evidence_contract')):
             qualified = None
+        if (qualified or {}).get('evidence_contract') not in (None, evidence_contract):
+            qualified = None  # evidence from another fixture does not qualify this one
         if mode == 'default':
             if actual != desired: reasons.append('Default requires exact model and reasoning for every ordinary role')
         elif mode:
             if role_name in ROUTING_CATALOG.get('review_support_roles',[]) and actual['model'] not in ROUTING_CATALOG['review_support_models']:
-                reasons.append('review monitoring/consolidation uses qualified Luna support; keep unavailable support direct with a disclosed fallback')
+                reasons.append('review monitoring/consolidation uses Luna or Terra support; keep unavailable support direct with a disclosed fallback')
             if mode in ROUTING_CATALOG.get('review_separation_modes',[]) and (implementation or role_name in ROUTING_CATALOG.get('review_decision_roles',[])) and MODEL_RANK.get(actual['model'],-1)<MODEL_RANK[ROUTING_CATALOG['review_decision_minimum_model']]:
                 reasons.append('finding validation, minimum-scope judgment and implementation require a non-Luna permitted profile')
             if actual['effort'] not in MODE_PROFILES[mode].get(actual['model'],[]) and not exception:
                 reasons.append('effective profile is outside the selected mode normal pool; no verified exception')
-        if mode != 'default' and (mode or role_name or implementation or consequential):
-            if consequential and actual['model'] != parent['model'] and not exception:
-                reasons.append('consequential judgment retains the actual parent family')
-            if actual != parent and not qualified and not exception:
-                reasons.append('lower or alternate profile lacks paired role qualification for this work')
-        ceilings = [parent] + ([desired] if mode else [])
-        for ceiling in ceilings:
-            if actual['model'] != ceiling['model'] and (actual['model'] not in MODEL_RANK or ceiling['model'] not in MODEL_RANK or MODEL_RANK[actual['model']] > MODEL_RANK[ceiling['model']]) and not exception:
-                reasons.append('model exceeds parent ceiling or model order is unknown')
-            if EFFORT_RANK.get(actual['effort'],99) > EFFORT_RANK.get(ceiling['effort'],-1) and not exception:
-                reasons.append('reasoning exceeds parent ceiling; no verified exception')
+            floor = LEVELS.get(mode, {}).get('hardest')
+            if consequential and floor and (
+                    MODEL_RANK.get(actual['model'], -1) < MODEL_RANK[floor['model']]
+                    or EFFORT_RANK.get(actual['effort'], -1) < EFFORT_RANK[floor['effort']]):
+                reasons.append('consequential judgment uses at least the Hardest row')
+            failures = known_failures(role_name, actual, implementation, evidence_contract)
+            if failures:  # applies to consultant exceptions too
+                exhausted = actual in (candidate.get('stepped_up_from') or [])
+                reasons.append('every harder row also has a recorded failure; report the failures and keep the work with the lead'
+                               if exhausted else 'recorded failure for this job and profile; use the next harder row')
+        if mode is None and not inherit and actual['effort'] not in MODE_PROFILES['balanced'].get(actual['model'], []) and not exception:
+            # Role-less work has no table row; an explicit profile stays within the Balanced pool.
+            reasons.append('without a mode, an explicit profile uses the Balanced pool')
         reasons.extend(limit_reasons(actual))
-        if actual != parent and not str(candidate.get('reason','')).strip():
+        reason = candidate.get('reason')
+        valid_reason = isinstance(reason, str) and bool(reason.strip())
+        if 'reason' in candidate and not valid_reason:
+            reasons.append('a supplied reason must be a nonblank string')
+        elif (actual != parent or mode not in (None, 'default')) and not valid_reason:
             reasons.append('departure from parent inheritance needs a task-fit reason')
         if reasons:
-            result['rejected'].append({'candidate':candidate,'role_applied':actual,'reasons':reasons})
+            attempted = [p for p in (candidate.get('stepped_up_from') or []) if p != actual] + [actual]
+            result['rejected'].append({'candidate':candidate,'role_applied':actual,'reasons':reasons,
+                                       'known_failures':[f for p in attempted for f in known_failures(role_name, p, implementation, evidence_contract)] if role_name else []})
             continue
         result.update(status='ready', requested={} if inherit else {'model':requested['model'],'reasoning_effort':requested['effort']},
                       expected_from_config=actual, reason=candidate.get('reason') or 'inherit parent',
                       exception_applied=exception, evidence_status='unverified-runtime',
                       qualification_id=(ex if exception else qualified or {}).get('evidence_id'),
-                      known_quality_failures=[f for f in ROUTING_CATALOG.get('known_failures',{}).get(role_name,[]) if f['profile']==actual and (implementation or not f.get('coding_only'))],
-                      quality_status='qualified-for-tested-contract' if exception or qualified else 'parent-profile-provisional' if actual == parent else 'alternate-profile-provisional')
+                      known_quality_failures=[f for p in (candidate.get('stepped_up_from') or []) + [actual]
+                                              for f in (known_failures(role_name, p, implementation, evidence_contract) if role_name else [])],
+                      difficulty_level=candidate.get('level'), stepped_up_from=candidate.get('stepped_up_from') or [],
+                      quality_status='qualified-for-tested-contract' if exception or qualified
+                      else 'research-default-provisional' if mode not in (None, 'default') and candidate.get('source') == 'mode-role-default'
+                      else 'parent-profile-provisional' if actual == parent else 'alternate-profile-provisional')
         result['qualification_scope'] = (ex if exception else qualified or {}).get('scope', 'supplied benchmark contract only; not general role competence')
         if 'not general role competence' not in result['qualification_scope']:
             result['qualification_scope'] += '; not general role competence'
         result['task_fit_required'] = True
-        if evidence_contract == 'note-editor-ui' and role_name not in ('ui-designer','ux-flow-designer','interaction-designer'):
+        if evidence_contract == 'note-editor-ui' and role_name not in UI_ROLES:
             result['known_quality_failures'] += [f for f in ROUTING_CATALOG.get('known_failures',{}).get('ui-designer',[]) if f['profile']==actual]
         result['arrangement'] = arrangement
         return result

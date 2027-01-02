@@ -5825,7 +5825,7 @@
     },
     "agy-forge": {
       "file_count": 4,
-      "sha256": "34466c24245b1d7cb8d44ae4e49fc182f11ee497b60beaa5b4a14c72d86bc283"
+      "sha256": "ae7544975ee63019912355dc1bda7a3384e78f800d29a00769ae570b84592e6e"
     },
     "article-creator-2": {
       "file_count": 3,
@@ -5845,7 +5845,7 @@
     },
     "claude-forge-setup": {
       "file_count": 6,
-      "sha256": "f3cdd924f29df4efbcbc3d34234a350717d342aefc90f0026c38458776079980"
+      "sha256": "a8f5aaf84d65ceb8606253abc4937dc5e65c2b6f7f1f590159870181e1ae2fb2"
     },
     "cloudflare-deploy": {
       "file_count": 312,
@@ -5869,7 +5869,7 @@
     },
     "codex-forge": {
       "file_count": 69,
-      "sha256": "45515ee2a93edeeb3c99b5428e2d0e590a947b90f9e07bb2dc6388f6dee5d93b"
+      "sha256": "606679b9bbb31c78bcf20a64b6df686f4a873eeba867c3de32cf677f1f6bc017"
     },
     "create-plan": {
       "file_count": 6,
@@ -5929,7 +5929,7 @@
     },
     "engineering-playbooks": {
       "file_count": 63,
-      "sha256": "2ec2adcc9b8352bce8156b426b4846b3954c145443f8ecd05624c3218defbf89"
+      "sha256": "52ff2e0e14982657ad9ef864b35e0b9aabaf74d70be86a084cf31a9ebbe58b57"
     },
     "figma": {
       "file_count": 8,
@@ -5941,11 +5941,11 @@
     },
     "forge-architect": {
       "file_count": 10,
-      "sha256": "8400f157165f2c5910e310710fa8c0d32baaf48312982397614fab1e340577e6"
+      "sha256": "a39ab02c345a89e0bde9ff42b6971a360f16d7a89c0e22a2091930596b1ab3b0"
     },
     "forge-arena": {
       "file_count": 3,
-      "sha256": "ed3d0fa6eb498b0eaf2ba36b1588978676feb0f90805580d44ee41677ee9b806"
+      "sha256": "f226f17cc96993802302b35fcc3e709c3fad50fedcb269d1ff9d37d903c25957"
     },
     "forge-automate-me": {
       "file_count": 3,
@@ -5973,7 +5973,7 @@
     },
     "forge-interrogate": {
       "file_count": 7,
-      "sha256": "eaaf211023ba45b0319143c4ee56454a56f456431a5dda4458174c444dbdf14c"
+      "sha256": "40de16983d5dba3e106beadae85118f470c41e858bcc590ac2d1345f4ebb691d"
     },
     "forge-ketchup": {
       "file_count": 3,
@@ -6025,7 +6025,7 @@
     },
     "forge-principle-guard-the-context-window": {
       "file_count": 3,
-      "sha256": "b019bad6a529366ef3976152d981b099cec1ee69c15195961ff7389ac4accdcd"
+      "sha256": "9c6e0dc8a4a04115717d8fa0cf52a1df019f58fcdf9d5cbea165f8cd982fdebc"
     },
     "forge-principle-laziness-protocol": {
       "file_count": 3,
@@ -6089,7 +6089,7 @@
     },
     "forge-reflect": {
       "file_count": 8,
-      "sha256": "b6501273b43c2c04c44a47b6297069a94e22a518344eece08af1f7bf079e2c75"
+      "sha256": "671c452a013758c74d5fe0837b656e770e8ba31f757bf3f03f01e48243a8ae49"
     },
     "forge-reframe": {
       "file_count": 3,
@@ -6097,7 +6097,7 @@
     },
     "forge-setup": {
       "file_count": 3,
-      "sha256": "a2ce88c37a8e15f9037793ead7830242f823d2fbec2c5450f9909292690b0189"
+      "sha256": "9f20f9d8670235f356aa4d3d25fa808d8c56c8969e3f032965b4c62528420022"
     },
     "forge-show-me-your-work": {
       "file_count": 5,
@@ -6105,7 +6105,7 @@
     },
     "forge-swarm": {
       "file_count": 3,
-      "sha256": "1b32aba8957a361e4c858501d4888326ffd12f00766df0198b7d0d946a72fcec"
+      "sha256": "ccc288fda6933e201bb5166b6a133931b3b36db922ff0bf4e855de54b0504e9e"
     },
     "forge-tdd": {
       "file_count": 3,
@@ -6157,7 +6157,7 @@
     },
     "integrated-workflow": {
       "file_count": 15,
-      "sha256": "8f5ef34538f0480aff006d7a3a1895ce3fe87ee0140287314b34bf8507711fef"
+      "sha256": "19f6ffdfb7f674ef2c3d3c836650e5cb80bd4eb2f53f59d8485d561b426ed0cc"
     },
     "interaction-polish": {
       "file_count": 10,
@@ -6205,7 +6205,7 @@
     },
     "plan-model-router": {
       "file_count": 14,
-      "sha256": "707e24afaaf3bb32696551dc5a296b636a8fb8b17a77f4f95be0049019341f6b"
+      "sha256": "f7fa0727f490c118652dc23f6b4f84f68dfc9d58a327165f01257748d6fd53a7"
     },
     "playwright": {
       "file_count": 9,
@@ -6345,7 +6345,7 @@
     },
     "workflow-orchestrator": {
       "file_count": 32,
-      "sha256": "98b5440ea524aee97039c9dcbc9d5c8de5a0fde59802554c28b22b63fef2659f"
+      "sha256": "36f0f38e530bd11e732ea7f58714973bc451b0e67ed59986948ae129390674fa"
     },
     "xcode-build-benchmark": {
       "file_count": 6,
@@ -6368,5 +6368,5 @@
       "sha256": "efa65ece7082e3b3a34396fd55b2516279afab71a72edbbae665c4bd8eb5381e"
     }
   },
-  "version": "1.5.0"
+  "version": "1.5.1"
 }

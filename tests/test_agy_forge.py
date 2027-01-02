@@ -17,7 +17,7 @@ PROFILES = {
     "gemini-4-hydrogen": ("Low", "Medium", "XHigh"),
     "gemini-4-carbon": ("High",),
 }
-APPROVED_TSV_SHA256 = "b4bd3a204d8a500d9527ce9be1cd35d267d804bbecf8b03eb530e6840f257a3e"
+APPROVED_TSV_SHA256 = "d6a13a91051b842646cfcb44ce2abc8febd84a15a663066e03ad76bbb9024fe5"  # owner-approved 1.5.1 table
 
 
 @unittest.skipIf(not AGY.exists() and "distribution_selection" in
@@ -36,7 +36,7 @@ class AntigravityForgeTests(unittest.TestCase):
                 label = f"{family} · {effort}"
                 models[label] = f"{prefix}-{effort.lower()}"
                 expected.append(f"| {label} | `{models[label]}` | `Gemini {family} ({effort})` |")
-        lines = legend[legend.index("|"):].rstrip().splitlines()
+        lines = legend[legend.index("| Cell |"):].rstrip().splitlines()
         self.assertEqual(lines[:2], ["| Cell | CLI model ID | `invoke_subagent` `Model` |", "| --- | --- | --- |"])
         self.assertCountEqual(lines[2:], expected)
         tsv, _ = data.split("```", 1)
@@ -63,7 +63,7 @@ class AntigravityForgeTests(unittest.TestCase):
                     if models[cell] == "gemini-4-carbon-high":
                         carbon.add((role, mode))
         self.assertCountEqual(assignments, shared)
-        self.assertEqual(carbon, {("hardest-tasks", "peak"), ("acceptance-auditor", "peak")})
+        self.assertEqual(carbon, set())  # 1.5.1: Carbon is owner-chosen only, for Peak hardest/acceptance
 
     def test_helper_fallback(self):
         skill = (AGY / "SKILL.md").read_text()

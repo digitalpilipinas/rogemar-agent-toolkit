@@ -17,11 +17,11 @@ State the artifact and shared grounding. Define 3–6 observable rubric criteria
 
 ## B. Produce independent candidates
 
-The orchestrator schedules within actual concurrency limits and the router-qualified active mode, or parent ceilings when no mode is selected; explicit user and host limits always apply. Candidates return an artifact and rationale naming rejected alternatives. Writing candidates need isolated worktrees and explicit reconciliation; separate branches in one worktree are not isolation. Read-only design candidates may return text. Do useful local work while independent candidates run. A failed candidate is a reported gap, not an implicit pass.
+The orchestrator schedules within actual concurrency limits and the router-qualified active mode, or, outside Codex, parent ceilings when no mode is selected (Codex uses its Balanced table); explicit user and host limits always apply. Candidates return an artifact and rationale naming rejected alternatives. Writing candidates need isolated worktrees and explicit reconciliation; separate branches in one worktree are not isolation. Read-only design candidates may return text. Do useful local work while independent candidates run. A failed candidate is a reported gap, not an implicit pass.
 
 ## C. Cross-judge
 
-After candidate outputs are complete, request one read-only judge from `arena-cross-judge-pool` when useful. Prefer an independently framed critique; another model from the active router is optional and must be available below the ceiling. Prefer a judge from another vendor than the parent's; if none is available or allowed, or the parent's model is unknown, say the vendor check did not run. Blind labels rather than claiming model-family diversity that the runtime cannot provide. The judge evaluates the declared criteria and recommends a base with evidence while the parent reads all candidates.
+After candidate outputs are complete, request one read-only judge from `arena-cross-judge-pool` when useful. Prefer an independently framed critique; another model from the active router is optional and must be available in the active mode pool (outside Codex without a mode, below the parent ceiling). Prefer a judge from another vendor than the parent's; if none is available or allowed, or the parent's model is unknown, say the vendor check did not run. Blind labels rather than claiming model-family diversity that the runtime cannot provide. The judge evaluates the declared criteria and recommends a base with evidence while the parent reads all candidates.
 
 ## D. Pick a base
 

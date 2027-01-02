@@ -66,9 +66,10 @@ spawn arguments. Do not stop at a mapping table or recommendation. Re-resolve fo
 after mode changes; a changed profile requires a fresh compatible assignment.
 
 Codex Default, Peak, Balanced, Lean and Economy share one executable catalogue
-owned by the router. Normal workers obey both mode and accepted actual-parent
-ceilings; only verified exact hard-role exceptions may exceed either ceiling. Default
-uses the exact selected profile. The no-mode route retains parent ceilings.
+owned by the router. Named-mode workers follow the mode's difficulty table,
+whatever parent was launched; only verified exact hard-role exceptions may leave the
+mode pool. Default
+uses the exact selected profile. Without a mode, named roles use the Balanced table.
 Main-owned coordination and integration remain with the current main agent.
 A desired parent profile is advisory unless a supported live control applies it.
 Never recursively activate Forge or start a second coordinator when one is active.
@@ -76,13 +77,13 @@ Never recursively activate Forge or start a second coordinator when one is activ
 This orchestrator alone dispatches specialists and workers. For Codex, classify
 each assignment before resolving: set `implementation: true` for code-producing
 work and `consequential: true` for security or architectural judgment. Protected
-roles cannot opt out. Routine work may use paired-qualified lower profiles; a
-parent fallback cannot replace required independence or hide a quality failure.
+roles cannot opt out and, in the four presets, use at least the Hardest row. Research-based table defaults
+are provisional, not measured; a parent fallback cannot replace required independence or hide a quality failure.
 For Codex, preserve exact-generation IDs in dispatch and receipts. Read support
 profiles from the router catalogue; do not rewrite saved pins or transfer old
 qualifications when a new generation becomes available.
 
-Each playbook supplies methods and bounded hints. For Codex workers, use installed `plan-model-router` at materially different packages or dispatch boundaries, preserving its runtime contract: Codex modes enforce both normal ceilings, verified role exceptions and exact Default profiles; the no-mode route retains parent ceilings. Other harnesses use their actual model controls and inherit the parent when controls or identity are unavailable. Never import Codex or Cursor model names into another harness or invent a selector. Record requested and observed profiles only when delegation is material; unavailable identity remains Unverified.
+Each playbook supplies methods and bounded hints. For Codex workers, use installed `plan-model-router` at materially different packages or dispatch boundaries, preserving its runtime contract: Codex modes enforce the difficulty table, mode pools, verified role exceptions and exact Default profiles; without a mode, named roles use the Balanced table. Other harnesses use their actual model controls and inherit the parent when controls or identity are unavailable. Never import Codex or Cursor model names into another harness or invent a selector. Record requested and observed profiles only when delegation is material; unavailable identity remains Unverified.
 
 Economy optimizes estimated account usage after required checks: keep sufficient
 serial work with the parent, supply compact bounded handoffs, reuse valid evidence
@@ -179,13 +180,15 @@ the orchestrator decides whether and when to activate it.
 
 ## Profile limits
 
-- Capture the parent model and reasoning effort before spawning. In a Codex
-  mode, enforce both normal ceilings or its verified exact hard-role exception.
-  Other harnesses retain their native policy. Without a mode, enforce both ceilings.
+- Capture the parent model and reasoning effort before spawning when known. In a
+  Codex preset they are advisory; inheritance, Default and role-less no-mode routing need
+  both. In a Codex mode, enforce the mode pool and table or its verified exact
+  hard-role exception.
+  Without a mode, Codex uses the Balanced table. Other harnesses retain their native policy.
 - Treat a role's stated model or effort as a desired profile, never a bypass of
-  mode membership, either normal ceiling, or an explicit limit. Record requested and observed profiles. Requalify a sufficient permitted
+  mode membership or an explicit limit. Record requested and observed profiles. Requalify a sufficient permitted
   profile or report the constraint; never silently clamp or drop overrides.
-- Without a named mode, if a worker needs more capability than the parent ceiling permits, mark the
+- In harnesses whose no-mode route keeps parent ceilings (not Codex), if a worker needs more capability than the ceiling permits, mark the
   handoff `ceiling-constrained` and return the unresolved work to the main
   agent or Rogemar.
 - If worker model or effort cannot be verified, report it as Unverified and do

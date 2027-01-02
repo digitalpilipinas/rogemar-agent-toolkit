@@ -660,10 +660,11 @@ save your choice. At entry and useful dispatch, a short label shows role, model,
 effort and mode; requested profiles stay distinct from runtime-verified identity.
 
 In Codex, use `$forge-setup Use Balanced` to save a preference, or specify a mode in
-the current Forge request. Codex presets include GPT-6.1 Sol and GPT-6 Luna;
-existing explicit model choices are never silently renamed. Exact profiles are
-qualified against the task, runtime, explicit limits and both mode/accepted-parent
-ceilings. Only exact, evidence-qualified hillclimb and hardest-task exceptions can
+the current Forge request. Codex presets use a table by difficulty level with only
+GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna; helpers follow the table,
+not the parent, and without a mode named roles use the Balanced table. Existing
+explicit model choices are never silently renamed. Exact profiles are qualified
+against the task, runtime, explicit limits and the mode pool. Only exact, evidence-qualified hillclimb and hardest-task exceptions can
 exceed the normal model or reasoning limit, for a practical unmet requirement or
 justified bounded consultation. A saved preference does
 not change an already running parent or worker. Parent switching is applied only

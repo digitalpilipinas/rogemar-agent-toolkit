@@ -9,25 +9,25 @@
   "modes": {
     "default": {},
     "peak": {
+      "gpt-6.3-astra": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "gpt-6.2-sol": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "gpt-6.1-terra": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
       "gpt-6-luna": [
-        "low",
-        "medium",
-        "high",
-        "xhigh"
-      ],
-      "gpt-5.6-sol": [
-        "low",
-        "medium",
-        "high",
-        "xhigh"
-      ],
-      "gpt-6-astra": [
-        "low",
-        "medium",
-        "high",
-        "xhigh"
-      ],
-      "gpt-6.1-sol": [
         "low",
         "medium",
         "high",
@@ -35,40 +35,60 @@
       ]
     },
     "balanced": {
+      "gpt-6.3-astra": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "gpt-6.2-sol": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "gpt-6.1-terra": [
+        "low",
+        "medium",
+        "high"
+      ],
       "gpt-6-luna": [
         "low",
         "medium",
-        "high",
-        "xhigh"
-      ],
-      "gpt-5.6-sol": [
-        "low",
-        "medium",
-        "high",
-        "xhigh"
-      ],
-      "gpt-6.1-sol": [
-        "low",
-        "medium",
-        "high",
-        "xhigh"
+        "high"
       ]
     },
     "lean": {
+      "gpt-6.3-astra": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "gpt-6.2-sol": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "gpt-6.1-terra": [
+        "low",
+        "medium"
+      ],
       "gpt-6-luna": [
+        "low",
+        "medium"
+      ]
+    },
+    "economy": {
+      "gpt-6.2-sol": [
         "low",
         "medium",
         "high",
         "xhigh"
       ],
-      "gpt-5.6-sol": [
+      "gpt-6.1-terra": [
         "low",
         "medium",
-        "high",
-        "xhigh"
-      ]
-    },
-    "economy": {
+        "high"
+      ],
       "gpt-6-luna": [
         "low",
         "medium"
@@ -82,20 +102,20 @@
         "effort": "inherit-parent"
       },
       "peak": {
-        "model": "gpt-6-astra",
+        "model": "gpt-6.3-astra",
         "effort": "xhigh"
       },
       "balanced": {
-        "model": "gpt-6.1-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.3-astra",
+        "effort": "high"
       },
       "lean": {
-        "model": "gpt-5.6-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.3-astra",
+        "effort": "medium"
       },
       "economy": {
-        "model": "gpt-6-luna",
-        "effort": "medium"
+        "model": "gpt-6.2-sol",
+        "effort": "high"
       }
     },
     "engineering": {
@@ -104,19 +124,19 @@
         "effort": "inherit-parent"
       },
       "peak": {
-        "model": "gpt-6-astra",
-        "effort": "xhigh"
+        "model": "gpt-6.3-astra",
+        "effort": "high"
       },
       "balanced": {
-        "model": "gpt-6.1-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.3-astra",
+        "effort": "medium"
       },
       "lean": {
-        "model": "gpt-5.6-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.2-sol",
+        "effort": "high"
       },
       "economy": {
-        "model": "gpt-6-luna",
+        "model": "gpt-6.2-sol",
         "effort": "medium"
       }
     },
@@ -126,19 +146,19 @@
         "effort": "inherit-parent"
       },
       "peak": {
-        "model": "gpt-6-astra",
-        "effort": "xhigh"
+        "model": "gpt-6.3-astra",
+        "effort": "high"
       },
       "balanced": {
-        "model": "gpt-6.1-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.3-astra",
+        "effort": "medium"
       },
       "lean": {
-        "model": "gpt-5.6-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.2-sol",
+        "effort": "high"
       },
       "economy": {
-        "model": "gpt-6-luna",
+        "model": "gpt-6.2-sol",
         "effort": "medium"
       }
     },
@@ -148,20 +168,20 @@
         "effort": "inherit-parent"
       },
       "peak": {
-        "model": "gpt-6-astra",
-        "effort": "xhigh"
+        "model": "gpt-6.3-astra",
+        "effort": "medium"
       },
       "balanced": {
-        "model": "gpt-6.1-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.2-sol",
+        "effort": "high"
       },
       "lean": {
-        "model": "gpt-5.6-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.2-sol",
+        "effort": "medium"
       },
       "economy": {
-        "model": "gpt-6-luna",
-        "effort": "medium"
+        "model": "gpt-6.1-terra",
+        "effort": "high"
       }
     },
     "review": {
@@ -170,20 +190,20 @@
         "effort": "inherit-parent"
       },
       "peak": {
-        "model": "gpt-6-astra",
+        "model": "gpt-6.3-astra",
         "effort": "xhigh"
       },
       "balanced": {
-        "model": "gpt-6.1-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.3-astra",
+        "effort": "high"
       },
       "lean": {
-        "model": "gpt-5.6-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.3-astra",
+        "effort": "high"
       },
       "economy": {
-        "model": "gpt-6-luna",
-        "effort": "medium"
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
       }
     },
     "operations-learning": {
@@ -192,20 +212,20 @@
         "effort": "inherit-parent"
       },
       "peak": {
-        "model": "gpt-6-astra",
-        "effort": "xhigh"
+        "model": "gpt-6.1-terra",
+        "effort": "medium"
       },
       "balanced": {
-        "model": "gpt-6.1-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.1-terra",
+        "effort": "medium"
       },
       "lean": {
-        "model": "gpt-5.6-sol",
-        "effort": "xhigh"
+        "model": "gpt-6.1-terra",
+        "effort": "low"
       },
       "economy": {
-        "model": "gpt-6-luna",
-        "effort": "medium"
+        "model": "gpt-6.1-terra",
+        "effort": "low"
       }
     }
   },
@@ -216,20 +236,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -245,20 +265,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -274,20 +294,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -328,19 +348,19 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -355,20 +375,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -382,19 +402,19 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
+          "model": "gpt-6.2-sol",
           "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -409,19 +429,19 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -436,19 +456,19 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -463,20 +483,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -490,20 +510,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -517,20 +537,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -544,19 +564,19 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -571,20 +591,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -598,20 +618,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -652,20 +672,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "default": {
           "model": "inherit-parent",
@@ -681,19 +701,19 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -708,19 +728,19 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -735,20 +755,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -762,20 +782,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "inherit-parent",
-          "effort": "inherit-parent"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "default": {
           "model": "inherit-parent",
@@ -789,20 +809,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "medium"
-        },
-        "balanced": {
-          "model": "gpt-6.1-sol",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
+        "balanced": {
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        },
         "lean": {
-          "model": "gpt-5.6-sol",
+          "model": "gpt-6.3-astra",
           "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -819,19 +839,19 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -849,20 +869,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "default": {
           "model": "inherit-parent",
@@ -878,19 +898,19 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -908,20 +928,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
-        },
-        "lean": {
-          "model": "gpt-5.6-sol",
+          "model": "gpt-6.3-astra",
           "effort": "medium"
         },
+        "lean": {
+          "model": "gpt-6.2-sol",
+          "effort": "high"
+        },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "default": {
           "model": "inherit-parent",
@@ -937,20 +957,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -966,20 +986,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -995,20 +1015,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -1025,20 +1045,20 @@
       "evidence_surface": "browser-qa",
       "overrides": {
         "peak": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -1056,20 +1076,20 @@
       "evidence_surface": "simulator-qa",
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -1087,20 +1107,20 @@
       "evidence_surface": "emulator-qa",
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -1118,20 +1138,20 @@
       "evidence_surface": "physical-device-qa",
       "overrides": {
         "peak": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -1148,20 +1168,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.2-sol",
+          "effort": "medium"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.1-terra",
+          "effort": "high"
         },
         "default": {
           "model": "inherit-parent",
@@ -1175,20 +1195,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "low"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -1202,20 +1222,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "medium"
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -1229,20 +1249,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "medium"
+          "model": "gpt-6.3-astra",
+          "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -1256,20 +1276,20 @@
       "skill_hints": [],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "medium"
-        },
-        "balanced": {
-          "model": "gpt-6.1-sol",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
+        "balanced": {
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        },
         "lean": {
-          "model": "gpt-5.6-sol",
+          "model": "gpt-6.3-astra",
           "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -1285,20 +1305,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
+          "model": "gpt-6.3-astra",
           "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "medium"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -1315,19 +1335,19 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "balanced": {
-          "model": "gpt-6.1-sol",
-          "effort": "xhigh"
+          "model": "gpt-6.3-astra",
+          "effort": "medium"
         },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
+          "model": "gpt-6.2-sol",
           "effort": "medium"
         },
         "default": {
@@ -1345,20 +1365,20 @@
       ],
       "overrides": {
         "peak": {
-          "model": "gpt-6-astra",
-          "effort": "medium"
-        },
-        "balanced": {
-          "model": "gpt-6.1-sol",
+          "model": "gpt-6.3-astra",
           "effort": "xhigh"
         },
+        "balanced": {
+          "model": "gpt-6.3-astra",
+          "effort": "high"
+        },
         "lean": {
-          "model": "gpt-5.6-sol",
-          "effort": "low"
+          "model": "gpt-6.3-astra",
+          "effort": "high"
         },
         "economy": {
-          "model": "gpt-6-luna",
-          "effort": "low"
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh"
         },
         "default": {
           "model": "inherit-parent",
@@ -1427,21 +1447,162 @@
   },
   "parent_targets": {
     "peak": {
-      "model": "gpt-6-astra",
+      "model": "gpt-6.3-astra",
       "effort": "xhigh"
     },
     "balanced": {
-      "model": "gpt-6.1-sol",
-      "effort": "xhigh"
+      "model": "gpt-6.3-astra",
+      "effort": "high"
     },
     "lean": {
-      "model": "gpt-5.6-sol",
-      "effort": "xhigh"
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
     },
     "economy": {
-      "model": "gpt-6-luna",
-      "effort": "medium"
+      "model": "gpt-6.2-sol",
+      "effort": "high"
     }
+  },
+  "level_order": [
+    "chores",
+    "routine",
+    "core",
+    "hardest"
+  ],
+  "difficulty_levels": {
+    "peak": {
+      "lead": {
+        "model": "gpt-6.3-astra",
+        "effort": "xhigh"
+      },
+      "hardest": {
+        "model": "gpt-6.3-astra",
+        "effort": "xhigh"
+      },
+      "core": {
+        "model": "gpt-6.3-astra",
+        "effort": "high"
+      },
+      "routine": {
+        "model": "gpt-6.3-astra",
+        "effort": "medium"
+      },
+      "chores": {
+        "model": "gpt-6.1-terra",
+        "effort": "medium"
+      }
+    },
+    "balanced": {
+      "lead": {
+        "model": "gpt-6.3-astra",
+        "effort": "high"
+      },
+      "hardest": {
+        "model": "gpt-6.3-astra",
+        "effort": "high"
+      },
+      "core": {
+        "model": "gpt-6.3-astra",
+        "effort": "medium"
+      },
+      "routine": {
+        "model": "gpt-6.2-sol",
+        "effort": "high"
+      },
+      "chores": {
+        "model": "gpt-6.1-terra",
+        "effort": "medium"
+      }
+    },
+    "lean": {
+      "lead": {
+        "model": "gpt-6.3-astra",
+        "effort": "medium"
+      },
+      "hardest": {
+        "model": "gpt-6.3-astra",
+        "effort": "high"
+      },
+      "core": {
+        "model": "gpt-6.2-sol",
+        "effort": "high"
+      },
+      "routine": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium"
+      },
+      "chores": {
+        "model": "gpt-6.1-terra",
+        "effort": "low"
+      }
+    },
+    "economy": {
+      "lead": {
+        "model": "gpt-6.2-sol",
+        "effort": "high"
+      },
+      "hardest": {
+        "model": "gpt-6.2-sol",
+        "effort": "xhigh"
+      },
+      "core": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium"
+      },
+      "routine": {
+        "model": "gpt-6.1-terra",
+        "effort": "high"
+      },
+      "chores": {
+        "model": "gpt-6.1-terra",
+        "effort": "low"
+      }
+    }
+  },
+  "role_levels": {
+    "parent-coordinator": "lead",
+    "workflow-coordinator": "lead",
+    "integration-owner": "lead",
+    "findings-consolidator": "chores",
+    "why-synthesizer": "core",
+    "reflect-synthesizer": "routine",
+    "feature": "core",
+    "refactoring": "core",
+    "bug-fix": "core",
+    "perf-issue": "hardest",
+    "hillclimb": "hardest",
+    "hardest-tasks": "hardest",
+    "how-explorer": "core",
+    "how-explainer": "routine",
+    "why-investigators": "hardest",
+    "reflect-tooling": "chores",
+    "swarm-workers": "core",
+    "bug-triager": "core",
+    "judgment-and-prose": "core",
+    "reflect-divergent": "routine",
+    "arena-runners": "core",
+    "architect-runners": "hardest",
+    "ux-flow-designer": "core",
+    "ui-designer": "core",
+    "design-system-reviewer": "core",
+    "interaction-designer": "core",
+    "accessibility-reviewer": "routine",
+    "validation-runner": "routine",
+    "visual-reviewer": "routine",
+    "browser-qa": "routine",
+    "simulator-qa": "routine",
+    "emulator-qa": "routine",
+    "physical-device-qa": "routine",
+    "qa-runner": "routine",
+    "how-critics": "hardest",
+    "reflect-judgment": "hardest",
+    "arena-cross-judge-pool": "hardest",
+    "interrogate-reviewers": "hardest",
+    "correctness-reviewer": "hardest",
+    "scope-reviewer": "core",
+    "acceptance-auditor": "hardest",
+    "status-monitor": "chores",
+    "learning-curator": "chores"
   },
   "exceptions": {
     "balanced": {
@@ -2309,7 +2470,7 @@
     ],
     "reflect-divergent": [
       "Separate current implementation behavior from required behavior and proposed changes.",
-      "The tested short idea response is not a full adversarial transcript review. Select the actual scope and preserve unknowns; consequential conclusions use the parent family."
+      "The tested short idea response is not a full adversarial transcript review. Select the actual scope and preserve unknowns; consequential conclusions use at least the Hardest row in a preset or no-mode Balanced routing (Default stays exact)."
     ],
     "arena-cross-judge-pool": [
       "Verify factual claims against supplied source before comparing proposals; retain minimal scope and required invariants."
@@ -2348,7 +2509,7 @@
       "Evaluate durable lessons and existing ownership from actual evidence. The cheap process-gap summary is not qualification for changing policy or judging a complex transcript; keep unsupported judgment with the main agent."
     ],
     "how-explainer": [
-      "A short explanation pass supports bounded explanation only. Reconcile architectural contradictions by inspecting current source; use the parent family for consequential architectural judgment."
+      "A short explanation pass supports bounded explanation only. Reconcile architectural contradictions by inspecting current source; consequential architectural judgment uses at least the Hardest row in a preset or no-mode Balanced routing (Default stays exact)."
     ],
     "design-system-reviewer": [
       "Supplied consistency-check prose is not a theme/token/component-system audit. Inspect the actual design system and use a task-qualified assignment; no implementation qualification follows from SQLite evidence."
@@ -29343,7 +29504,7 @@
     "scope-reviewer",
     "validation-runner"
   ],
-  "review_decision_minimum_model": "gpt-5.6-sol",
+  "review_decision_minimum_model": "gpt-6.1-terra",
   "review_separation_modes": [
     "peak",
     "balanced",
@@ -29384,7 +29545,7 @@
       ],
       "preset_retired": true
     },
-    "gpt-5.6-sol": {
+    "gpt-6.1-terra": {
       "tier": 3,
       "supported_efforts": [
         "low",
@@ -29396,7 +29557,7 @@
       ],
       "preset_retired": false
     },
-    "gpt-6-sol": {
+    "gpt-5.6-sol": {
       "tier": 4,
       "supported_efforts": [
         "low",
@@ -29408,8 +29569,32 @@
       ],
       "preset_retired": true
     },
-    "gpt-6-astra": {
+    "gpt-6-sol": {
+      "tier": 5,
+      "supported_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "preset_retired": true
+    },
+    "gpt-6.1-sol": {
       "tier": 6,
+      "supported_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "preset_retired": true
+    },
+    "gpt-6.2-sol": {
+      "tier": 7,
       "supported_efforts": [
         "low",
         "medium",
@@ -29420,8 +29605,20 @@
       ],
       "preset_retired": false
     },
-    "gpt-6.1-sol": {
-      "tier": 5,
+    "gpt-6-astra": {
+      "tier": 8,
+      "supported_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "preset_retired": true
+    },
+    "gpt-6.3-astra": {
+      "tier": 9,
       "supported_efforts": [
         "low",
         "medium",
@@ -29434,6 +29631,7 @@
     }
   },
   "review_support_models": [
-    "gpt-6-luna"
+    "gpt-6-luna",
+    "gpt-6.1-terra"
   ]
 }

@@ -13,7 +13,7 @@ The router computes a profile; the orchestrator performs the native tool call.
    so saved preferences cannot override it on later assignments. When mode is
    pending, continue direct work and do not dispatch mode-dependent workers.
    For an explicit no-mode choice, pass `mode: null`; it overrides saved
-   preferences without writing them. Never let a saved mode reappear on resume.
+   preferences without writing them, and named roles then use the Balanced table. Never let a saved mode reappear on resume.
    Read `${CODEX_HOME:-$HOME/.codex}/forge.json` if present. Pass its complete
    validated object as `preferences`; do not reconstruct it from a remembered
    mode. A task-only `mode` overrides the saved mode without writing it. Re-read
@@ -21,18 +21,18 @@ The router computes a profile; the orchestrator performs the native tool call.
    optimize → balanced, budget → lean, sprint → economy readable; authorized writes canonicalize.
 3. Observe the active parent model/effort and current native dispatch catalogue.
    Pass `parent: {model, effort}`, `catalog: [{model, efforts}]`, `role`, and a
-   concrete `task_reason`. Inspect the selected native agent's fixed settings
+   concrete `task_reason`. In the four presets the parent is advisory metadata and
+   may be incomplete; inheritance, Default and role-less no-mode routing need both fields. Inspect the selected native agent's fixed settings
    and pass them as `role_config: {model, effort}` when present. Do not use a
    different backend's catalogue or infer runtime identity from global defaults.
 4. Run `python3 <router-skill>/scripts/resolve_profile.py REQUEST.json` (or JSON
    through stdin). The request contains the saved preferences above. With a
-   named mode, omit `candidates` to use group → role override → saved role
-   preferences. Explicit candidates require task-fit reasons and undergo the
+   named mode, omit `candidates` to use the role's difficulty-table row (a
+   recorded failure moves it up one row) or saved role preferences. Explicit candidates require task-fit reasons and undergo the
    same checks. Apply separately requested user limits before proposing them.
-   Without a named mode, declared roles and implementation/consequential work still
-   require qualified candidates or exact parent inheritance.
-   Legacy role-less, unflagged assessments may
-   propose an alternate within both ceilings, labeled `alternate-profile-provisional`;
+   Without a named mode, declared roles use the Balanced table and its checks.
+   Role-less assessments may
+   propose an alternate within the Balanced pool, labeled `alternate-profile-provisional`;
    they do not qualify that profile for a Forge role or implementation contract.
 5. Dispatch only authorized independent assignments with `status: ready`,
    `target: worker`. A ready resolver result does not waive explicit user or host
@@ -55,8 +55,11 @@ The router computes a profile; the orchestrator performs the native tool call.
    out of the name and retain exact model IDs in arguments and receipts.
 6. If the requested worker model is unavailable or refused, follow the
    [helper fallback](../../workflow-orchestrator/references/forge-mode-status.md#helper-fallback).
-   Resolve the same assignment with only
+   For a role-less or Default assignment, resolve the same assignment with only
    `candidates: [{model: "inherit-parent", reason: "requested model unavailable"}]`.
+   A named role in a preset (or no-mode Balanced routing) never copies the lead:
+   the router rejects `inherit-parent` there, so requalify another table profile
+   or keep the work with the main agent.
    Keep all limits and pins. For a ready worker with `requested: {}`, omit
    both `model` and `reasoning_effort` from the native call. For other blocks,
    requalify within policy or keep direct work with the main agent. Preserve
@@ -72,9 +75,10 @@ its verified profile and contract still fit; otherwise create a fresh bounded
 assignment after resolving again. Do not claim an existing worker changed.
 
 Before mode-dependent execution, follow the installed `workflow-orchestrator`
-shared Forge mode/status contract's parent clarification: compare desired and
-observed profiles, obtain a task-local fallback or manual-switch choice for a
-mismatch, and preserve an already accepted choice while those profiles match.
+shared Forge mode/status contract's parent clarification. In the four presets it
+is advisory and never holds worker dispatch; in Default, obtain a task-local
+fallback or manual-switch choice for a mismatch and preserve it until the
+mode, desired profile or actual profile changes.
 
 `parent-coordinator`, `workflow-coordinator`, and `integration-owner` are
 main-owned. Resolve them with `target: parent` for a desired profile only.
@@ -105,21 +109,23 @@ Role preferences use `preferred_models` and optional normalized `effort_hint`.
 ## Five-mode qualification fields
 
 Use the current request schema in [runtime-routing.md](runtime-routing.md).
-Pass the actual parent, observed catalogue, mode, role and task-fit reason.
-If the resolver returns `parent-choice-required`, carry the existing bound choice
+Pass the actual parent (advisory in presets; required for inheritance, Default
+and role-less no-mode), observed catalogue, mode, role and task-fit reason.
+If the resolver returns `parent-choice-required` (Default only), carry the existing bound choice
 or obtain it once; never fabricate acceptance. Only `ready` worker results dispatch.
 
 For Default, supply the exact task/saved `default_profile`.
 
 An exception needs `difficult_task: true`, `exception_evidence_id`, the matching
 `evidence_contract` and a concrete `exception_reason`, all matching the catalogue’s
-verified role/profile record and the actual task. Alternate code-producing work
-also requires matching contract evidence. The dispatcher supplies this field;
+verified role/profile record and the actual task. A qualified label for code-producing
+work also requires matching contract evidence. The dispatcher supplies this field;
 never ask the user to memorize fixture IDs or substitute database proof for UI work.
 Explicit limits apply even to an exception. Naming a difficult role alone is not
 qualification. Include `task_requirements` returned by the router in its handoff.
 
-Normal ceilings may be exceeded only for a practical need: the parent cannot
+A consultant profile outside the mode pool may be used only for a practical need
+(without a mode, the Balanced pool and its exceptions apply): the parent cannot
 adequately perform the bounded work, or a higher-profile consultation has a
 concrete expected advantage for that work. Identify the unresolved requirement,
 capability gap or decision, the consultant's deliverable, and why its expected
@@ -146,9 +152,9 @@ inside other roles and `implementation` for code-producing work. The catalogue
 protects consequential and coding defaults even when these flags are omitted.
 Check that the actual task matches the qualification packet and executable
 contract; another task needs its own evidence. Carry `qualification_id` and
-`quality_status` in the receipt. Parent-profile-provisional is a fallback, not
-a measured optimum. Cross-family exceptions are permitted only for the two
-hard roles with exact paired proof and concrete need; user hard limits still win.
+`quality_status` in the receipt. Research-default-provisional and
+parent-profile-provisional are unmeasured, not measured optima. Consultant exceptions
+are permitted only for the two hard roles with exact paired proof and concrete need; user hard limits still win.
 
 For external-review follow-through, use the orchestrator's
 [review support/decision roles](../../workflow-orchestrator/references/provider-routing.md#review-support-and-decision-roles).
