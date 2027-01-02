@@ -19,6 +19,7 @@ with the plan; a plan within authorized execution hands off to the next action.
 **Assumption or open decision:** <only a material unknown; omit if none>
 **Risk or recovery:** <only when normal reversal is insufficient>
 **Next action:** <first action and any prerequisite still needed>
+**Start prompt:** <the block from create-plan's "End with the start prompt">
 ```
 
 Keep one acceptance list. Add a table only when several requirements are easier

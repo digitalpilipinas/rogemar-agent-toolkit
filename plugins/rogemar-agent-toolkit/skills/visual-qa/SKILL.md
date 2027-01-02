@@ -15,6 +15,17 @@ description: Use for visual QA of web or mobile interfaces, screenshot review, s
 6. When there is an approved drawing, compare part by part, not by eye alone: same colour space, sampled colour values, the code line and token or opacity behind each difference, every component state, and every theme the product has. A picture that looks alike is not a match.
 7. Also check what was approved but is not on the screen. Report each part as match, differs, or not checked.
 
+## Required checks by situation
+
+When a row applies, read its file in full and complete each applicable step:
+
+| The change | Read and do |
+| --- | --- |
+| Shows names, numbers, lists, images, statuses or translated text | [stress-data.md](references/stress-data.md) |
+| Loads content late, changes labels or numbers in place, adds errors, banners or dialogs, or is reported to jump | [layout-stability.md](references/layout-stability.md) |
+
+Skip a row only when it does not apply, and say so in the existing record.
+
 ## Review Heuristics
 
 - No text overlap, tiny controls, awkward truncation, accidental horizontal scroll, or decorative clutter.

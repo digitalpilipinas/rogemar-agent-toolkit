@@ -44,6 +44,10 @@ contracts, and stop condition. Add these to the existing task records when used.
 
 <First authorized increment, required evidence or unresolved prerequisite, and
 the selected execution owner. Add a capability requirement only if material.>
+
+## Start prompt
+
+<The block from create-plan's "End with the start prompt".>
 ```
 
 Validate dependency order, missing references, contradictory interfaces, and

@@ -22,6 +22,14 @@ and use the existing task owner and evidence record.
 For motion purpose, staging or interrupted transitions, read
 [motion-craft.md](references/motion-craft.md) when relevant.
 
+These two are required reading when they apply. Read the file in full before
+writing or reviewing the code, then complete each applicable step:
+
+- Anything dragged, swiped, flung, held, reordered or dismissed by finger or pointer:
+  [gestures.md](references/gestures.md).
+- Two or more things moving because of one event:
+  [choreography.md](references/choreography.md).
+
 ## Workflow
 
 1. Identify the motion job: orient, confirm, reveal, dismiss, reorder, navigate,

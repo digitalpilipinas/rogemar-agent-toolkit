@@ -3323,6 +3323,21 @@
       "required_skills": [],
       "targets": []
     },
+    "interaction-polish/mobile-web": {
+      "trigger": "Use when a website or web app is built, changed or reported wrong on a phone: sticky hover, keyboard, viewport height, zoom, safe areas, tap and scroll behavior.",
+      "outcome": "Each applicable phone symptom checked, with real-device gaps stated",
+      "boundary": "Preserve the project design system, platform conventions and existing authority; source inspection does not prove runtime behavior",
+      "activation": "conditional",
+      "source": "interaction-polish/references/mobile-web.md",
+      "kind": "vendored-reference",
+      "required_resources": [
+        "LICENSE.emilkowalski.txt"
+      ],
+      "required_skills": [
+        "interaction-polish"
+      ],
+      "targets": []
+    },
     "interrogate": {
       "source": "interrogate/SKILL.md",
       "kind": "external",
@@ -3434,6 +3449,36 @@
       "kind": "vendored",
       "required_resources": [],
       "required_skills": [],
+      "targets": []
+    },
+    "motion-animation-engineer/choreography": {
+      "trigger": "Use when two or more elements move because of one event: lists, view swaps, multi-step flows, or a panel with moving content.",
+      "outcome": "One lead, a stated relationship per pair and interruption results",
+      "boundary": "Preserve the project design system, platform conventions and existing authority; source inspection does not prove runtime behavior",
+      "activation": "conditional",
+      "source": "motion-animation-engineer/references/choreography.md",
+      "kind": "vendored-reference",
+      "required_resources": [
+        "LICENSE.emilkowalski.txt"
+      ],
+      "required_skills": [
+        "motion-animation-engineer"
+      ],
+      "targets": []
+    },
+    "motion-animation-engineer/gestures": {
+      "trigger": "Use when building, changing or fixing a drag, swipe, fling, hold, reorder or sheet on web or native.",
+      "outcome": "Tracking, release, cancel, interruption and alternative input checked",
+      "boundary": "Preserve the project design system, platform conventions and existing authority; source inspection does not prove runtime behavior",
+      "activation": "conditional",
+      "source": "motion-animation-engineer/references/gestures.md",
+      "kind": "vendored-reference",
+      "required_resources": [
+        "LICENSE.emilkowalski.txt"
+      ],
+      "required_skills": [
+        "motion-animation-engineer"
+      ],
       "targets": []
     },
     "netlify-deploy": {
@@ -5068,6 +5113,36 @@
       "kind": "vendored",
       "required_resources": [],
       "required_skills": [],
+      "targets": []
+    },
+    "visual-qa/layout-stability": {
+      "trigger": "Use when content loads late, labels or numbers change in place, errors, banners or dialogs appear, or a screen is reported to jump or shift.",
+      "outcome": "The cause of each jump, a fix at its source and a repeated check",
+      "boundary": "Preserve the project design system, platform conventions and existing authority; source inspection does not prove runtime behavior",
+      "activation": "conditional",
+      "source": "visual-qa/references/layout-stability.md",
+      "kind": "vendored-reference",
+      "required_resources": [
+        "LICENSE.emilkowalski.txt"
+      ],
+      "required_skills": [
+        "visual-qa"
+      ],
+      "targets": []
+    },
+    "visual-qa/stress-data": {
+      "trigger": "Use when a changed screen or component shows real data such as names, numbers, lists, images, statuses or translations; tests believable extremes, empty, single and large data.",
+      "outcome": "Every break with its value, cause and fix, plus what held up",
+      "boundary": "Preserve the project design system, platform conventions and existing authority; source inspection does not prove runtime behavior",
+      "activation": "conditional",
+      "source": "visual-qa/references/stress-data.md",
+      "kind": "vendored-reference",
+      "required_resources": [
+        "LICENSE.emilkowalski.txt"
+      ],
+      "required_skills": [
+        "visual-qa"
+      ],
       "targets": []
     },
     "why": {

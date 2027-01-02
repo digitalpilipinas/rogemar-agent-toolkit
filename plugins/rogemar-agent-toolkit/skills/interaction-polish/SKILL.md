@@ -26,6 +26,10 @@ exception. Without stated tokens, skip the count; it is not a universal ban.
 For web control feedback, tooltip continuity or pointer behavior, read
 [web-control-craft.md](references/web-control-craft.md) when relevant.
 
+For a web page or web app used on a phone, read
+[mobile-web.md](references/mobile-web.md) in full and check every row the changed
+screen can trigger.
+
 ## Workflow
 
 1. Identify the exact moment being polished: start, choose, submit, sync, recover, share, celebrate, return, or cancel.

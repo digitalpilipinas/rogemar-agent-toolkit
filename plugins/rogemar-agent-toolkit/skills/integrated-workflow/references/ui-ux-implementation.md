@@ -23,6 +23,28 @@ useful skill set and any justified workers. No extra coordinator or agent panel.
 | Polished explanatory diagram or semantic redraw | vector-asset-pipeline with its optional upstream Diagram Design integration; check source fidelity and rendering, retaining simpler alternatives |
 | Actual OpenDesign project, scenario, resources or export workflow | opendesign only when its native application services are needed |
 
+### Required craft checks
+
+Apply these without waiting for the owner to name them. When a row matches the
+change, naming the skill is not enough: whoever does the work opens the owning
+skill and the listed file, reads the file in full, completes every applicable
+step, and records the result. Put matching file paths in a worker's brief.
+
+| The change | Owner | Read in full and do |
+| --- | --- | --- |
+| Shows real data, lists, counts, images or translated text | visual-qa | `visual-qa/references/stress-data.md` |
+| Loads late, changes text or numbers in place, or adds errors, banners or dialogs | visual-qa | `visual-qa/references/layout-stability.md` |
+| Web interface used on phones | interaction-polish | `interaction-polish/references/mobile-web.md` |
+| Drag, swipe, fling, hold or sheet | motion-animation-engineer | `motion-animation-engineer/references/gestures.md` |
+| Two or more things move from one event | motion-animation-engineer | `motion-animation-engineer/references/choreography.md` |
+
+Match rows before building, so the result shapes the code, and check them again
+at step 5 of the implementation sequence below. In the existing receipt give each matching row one line: file read,
+steps done, evidence, and passed, failed, blocked or deferred. A row with no
+result is unfinished work, not a pass. A standalone small correction checks only
+the rows its edit can break. If an owning skill is not installed, do the check by
+hand and report the missing method.
+
 Select only methods relevant to the change; keep specialists separate and read
 their installed instructions. Skill IDs are discovery hints, not mandatory
 package dependencies or proof of tool access. Ordinary codebase design work

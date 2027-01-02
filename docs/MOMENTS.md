@@ -19,7 +19,7 @@ not which skill a model will pick. Paths are under
 | One-session fan-out of workers on one bounded task | `forge-swarm` | drain them, and return one report | `run-agent-lanes/SKILL.md:37` |
 | Launching an external agent CLI and validating its run | `agent-collaboration-terminal` | CLI sessions from a terminal<br>supervisor validation | `run-agent-lanes/SKILL.md:22` |
 | Designing or changing visible UI, up to approval | `product-design` | approved picture<br>designed, changed, drawn, mocked up<br>make it look better | `integrated-workflow/references/ui-ux-implementation.md:13`<br>`frontend-design/SKILL.md:16`<br>`design-brief/SKILL.md:14` |
-| Checking the built page against the drawing | `product-design` | built from a drawing<br>checked against one | `integrated-workflow/references/ui-ux-implementation.md:41` |
+| Checking the built page against the drawing | `product-design` | built from a drawing<br>checked against one | `integrated-workflow/references/ui-ux-implementation.md:63` |
 | Implementing web UI once direction is settled | `frontend-design` | working web interfaces | `product-design/references/record.md:17` |
 | Expanding open visual dimensions, or a brief outside a product screen | `design-brief` | visual dimensions<br>desired direction is ambiguous | `product-design/references/record.md:16` |
 | Harvesting reusable engineering lessons | `project-learning` | review captured lesson candidates | `decision-follow-through/SKILL.md:32` |

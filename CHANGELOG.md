@@ -3,6 +3,13 @@
 All notable changes to the toolkit are documented here. Versions follow
 Semantic Versioning.
 
+## 1.5.2 — Design craft checks and the start prompt (2027-01-02)
+
+- Five new craft checks inside existing skills, adapted in our own words from Emil Kowalski's MIT-licensed skills: real-world data (`stress-data`) and content that jumps (`layout-stability`) in `visual-qa`, phone web behavior (`mobile-web`) in `interaction-polish`, and `gestures` and `choreography` in `motion-animation-engineer`. No new skills.
+- `integrated-workflow` picks the matching checks for visible changes by itself. The agent doing the work must read each file in full, complete it and record the result; a matching check with no result counts as unfinished.
+- Emil Kowalski's repository is now a credited, watched upstream source, so the update check lists his new and changed skills.
+- Fix the missing start prompt: `create-plan` now shows it with every plan, before asking for approval, and keeps it as the last section of a plan file. Before, it appeared only after approval and was lost when work continued in the same conversation.
+
 ## 1.5.1 — Model tables by difficulty (2027-01-02)
 
 - Codex Forge: new version 3 table by difficulty level (lead, hardest, core, routine, chores) for Peak, Balanced, Lean and Economy, using only the current models GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna. Older or unknown models are never assigned, in any mode, Default or setup.
