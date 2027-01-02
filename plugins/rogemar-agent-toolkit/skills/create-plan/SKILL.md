@@ -71,7 +71,20 @@ source and authority; briefly communicate what continuity record was loaded.
 
 ## End with the start prompt
 
-Once the owner approves a plan, give a ready-to-copy prompt as a separate part of the reply (never append it to an approved plan file):
+Every plan you present for approval ends with a ready-to-copy start prompt, before
+you ask for approval. Do not wait for approval to show it: work often continues in the same
+conversation and the prompt is then never seen.
+
+- In the reply, show it last, just above the approval question, under the line
+  "Start prompt: paste this to start the work here or in another assistant.
+  Pasting it approves the plan."
+- When you write a plan file, also make it the file's last section. Never edit an
+  already approved plan file to add it; give it in the reply instead.
+- When you revise a plan, show the prompt again with the current path.
+- If the owner approves here and asks you to continue here, do not ask them to
+  paste it. Mention once that the prompt also resumes the plan elsewhere.
+- A plan written inside already authorized work asks for no new approval. Include
+  the prompt there only as a way to resume, without the "approves the plan" line.
 
 ```text
 Use $integrated-workflow to implement the approved plan at <path, or the approved plan in this conversation>.

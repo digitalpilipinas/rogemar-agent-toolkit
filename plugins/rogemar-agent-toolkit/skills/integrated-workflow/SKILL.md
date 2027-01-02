@@ -21,7 +21,7 @@ Run steps 1-3 once at start or resume.
 | Information-only question, research or review-only | Only for an information-only question, research or review-only request (not a new feature or change request), do steps 1-3, 6 and 7, then answer with evidence. No plan, no edits. Stop. |
 | Approved plan | Even for one line or a new idea, follow steps 4-12. After checks pass, even without a reviewer, read [code-review-and-quality](../code-review-and-quality/SKILL.md). Check correctness, readability, architecture, security and performance. Get an independent full review per step 11. If required independent review has not completed and the owner hasn't waived it, say "Not accepted yet: independent review pending." Report open fixes or rechecks without accepting. Record an explicit owner waiver as a waiver. If a decision blocks part, leave it alone and follow row 1 ([forge-ketchup](../forge-ketchup/SKILL.md)). Recommend one option. End with one question naming all options for that decision. Use "?". |
 | Small correction outside an approved slice | Use the short path below. No plan or `forge-ketchup`. Stop. |
-| New idea or no approved plan | Only without an approved plan, after steps 1-3, open [forge-reframe](../forge-reframe/SKILL.md) if in everyday words or an unfamiliar domain ("I'd like to…" counts). For these, start the plan with two or three possible meanings, a sign for each and your pick. Then open [create-plan](../create-plan/SKILL.md), show the concrete plan, ask "Do you approve this plan?" and STOP. Never ask where the code is before proposing a plan. Never build. |
+| New idea or no approved plan | Only without an approved plan, after steps 1-3, open [forge-reframe](../forge-reframe/SKILL.md) if in everyday words or an unfamiliar domain ("I'd like to…" counts). For these, start the plan with two or three possible meanings, a sign for each and your pick. Then open [create-plan](../create-plan/SKILL.md), show the concrete plan with its start prompt, ask "Do you approve this plan?" and STOP. Never ask where the code is before proposing a plan. Never build. |
 
 Work one approved vertical slice at a time.
 A slice is one user-visible behavior or verifiable outcome.
@@ -57,7 +57,7 @@ Leave the rest of the catalog closed and do not open every file linked from this
 | Pause, owner return, status request, batch end or pending owner decision | [forge-ketchup](../forge-ketchup/SKILL.md), read-only |
 | New feature or plan in everyday words, or unfamiliar domain | [forge-reframe](../forge-reframe/SKILL.md) once per feature |
 | Substantive work on a named harness | [Harness table](#harness-and-engineering-methods), then that harness's Forge entry |
-| Visible or interactive UI | [UI/UX implementation](references/ui-ux-implementation.md) |
+| Visible or interactive UI | [UI/UX implementation](references/ui-ux-implementation.md), including every matching [required craft check](references/ui-ux-implementation.md#required-craft-checks) |
 | Unlazy, Ponytail, navigation or project learning | [Supporting methods](references/supporting-methods.md) |
 | Gate evidence, commit or merge | [Execution loop](references/execution-loop.md) |
 | CodeRabbit or a ready-PR review | [CodeRabbit review](references/coderabbit-review.md) |

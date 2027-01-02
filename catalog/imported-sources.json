@@ -72,6 +72,10 @@
     {
       "repository": "DannyMac180/skills",
       "commit": "c664d65d44b9a222ff0e928cd814f8627957166e"
+    },
+    {
+      "repository": "emilkowalski/skills",
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94"
     }
   ],
   "skills": [
@@ -1090,6 +1094,32 @@
       "changes": "Reads criteria from this toolkit's design-principles and project-goals records; escalation goes through ask-the-owner; added non-goals and a shorter example.",
       "notices": [
         "plugins/rogemar-agent-toolkit/skills/empirical-research/upstream-notices/LICENSE"
+      ]
+    },
+    {
+      "repository": "emilkowalski/skills",
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94",
+      "methods": [
+        "worst-case data testing",
+        "layout-shift causes and proof",
+        "phone web fixes",
+        "gesture tracking, release and interruption",
+        "choreography of several movements"
+      ],
+      "paths": [
+        "skills"
+      ],
+      "owners": [
+        "visual-qa",
+        "interaction-polish",
+        "motion-animation-engineer"
+      ],
+      "changes": "Five skills (break-ui, fix-layout-shift, mobile-native, gestures, choreograph) rewritten in our own words as required reading inside existing owners. Earlier motion and control summaries from emil-design-eng and review-animations keep their own recorded pins. The whole skills folder is watched so new or changed skills appear in the update check.",
+      "divergence": "Not adopted: fixed timings and curves as rules, library picks, routers, Sonner help, the prompt collection (other authors' posts), and skills that overlap existing owners (write-swift, animate-expo, improve-animations, prototype, ui-research, learn-taste, apple-design, animation-vocabulary).",
+      "notices": [
+        "plugins/rogemar-agent-toolkit/skills/visual-qa/references/LICENSE.emilkowalski.txt",
+        "plugins/rogemar-agent-toolkit/skills/interaction-polish/references/LICENSE.emilkowalski.txt",
+        "plugins/rogemar-agent-toolkit/skills/motion-animation-engineer/references/LICENSE.emilkowalski.txt"
       ]
     }
   ]

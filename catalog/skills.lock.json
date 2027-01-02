@@ -1055,6 +1055,15 @@
         "repository": "https://github.com/DietrichGebert/ponytail",
         "represented_by": "external ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain and ponytail-help skills",
         "update_policy": "external; keep separately versioned"
+      },
+      {
+        "author": "Emil Kowalski",
+        "id": "emil-skills",
+        "install_latest": "npx skills add emilkowalski/skills",
+        "license_status": "MIT",
+        "repository": "https://github.com/emilkowalski/skills",
+        "represented_by": "Selected methods rewritten inside visual-qa, interaction-polish and motion-animation-engineer",
+        "update_policy": "watched for drift; review upstream changes, then adapt selected methods in our own words with credit"
       }
     ]
   },
@@ -5873,7 +5882,7 @@
     },
     "create-plan": {
       "file_count": 6,
-      "sha256": "938adcd408c8ac682612e13ff9a15f783b9dc7fa7672747dcea9d49e47aefd84"
+      "sha256": "611edf18b0abea75936209459341c1db035154122c7fee487074b1a728e0360f"
     },
     "csv-analytics-reporter": {
       "file_count": 2,
@@ -6157,11 +6166,11 @@
     },
     "integrated-workflow": {
       "file_count": 15,
-      "sha256": "19f6ffdfb7f674ef2c3d3c836650e5cb80bd4eb2f53f59d8485d561b426ed0cc"
+      "sha256": "e158b7fcc798b45334830f3f796ef0701e9fd971f308d43576621cdab8edd3d2"
     },
     "interaction-polish": {
-      "file_count": 10,
-      "sha256": "44e14dede1c0495fb2b9f46f1d4c4a93b1d0df8e578457b09a7f6e026f87f2ea"
+      "file_count": 11,
+      "sha256": "247c58ce7df39df5fb5f42d3b93a618c8c41be5e83d85a7ebc65d67c49a9a103"
     },
     "knowledge-base-answering": {
       "file_count": 2,
@@ -6180,8 +6189,8 @@
       "sha256": "c1d5aa276d45d5a5b0e6057973534b3004446bac2d924229f7181ce0cbb0fa82"
     },
     "motion-animation-engineer": {
-      "file_count": 9,
-      "sha256": "6bdfcc3dee870bf5328ef083d33559d253d4f8ea230dd390354e90415a39dcbb"
+      "file_count": 11,
+      "sha256": "1f27988881c616b84c6667ff3a17485e5e075d1a00bb4ba845fc3fe078314c99"
     },
     "netlify-deploy": {
       "file_count": 8,
@@ -6217,7 +6226,7 @@
     },
     "product-design": {
       "file_count": 10,
-      "sha256": "db341f378c133c0d1fd5135ba8c9ce3e07f399992f74f3e3f2eda6d29f9ebc03"
+      "sha256": "2155ab8e48bb9358f4b0003ecccbc5ce29cec17c76838eb24156e39c8fb86d26"
     },
     "programmatic-video": {
       "file_count": 2,
@@ -6340,12 +6349,12 @@
       "sha256": "ff3f543e9a995315930d602815948f97a6e7729ddc9d2f72f120dae506800af1"
     },
     "visual-qa": {
-      "file_count": 2,
-      "sha256": "86537d0fc0a2752120b954a65f26ee4f92f17750bd81a213801bf62f099e18b0"
+      "file_count": 6,
+      "sha256": "4cd78eedfd68bd3ad8705bf75c686ae57670d1e36eebc0b94d9a679b1d726a20"
     },
     "workflow-orchestrator": {
       "file_count": 32,
-      "sha256": "36f0f38e530bd11e732ea7f58714973bc451b0e67ed59986948ae129390674fa"
+      "sha256": "1de26fd763b9a69f611ae27125298e6b8a788248576520b294c373d810c17802"
     },
     "xcode-build-benchmark": {
       "file_count": 6,
@@ -6368,5 +6377,5 @@
       "sha256": "efa65ece7082e3b3a34396fd55b2516279afab71a72edbbae665c4bd8eb5381e"
     }
   },
-  "version": "1.5.1"
+  "version": "1.5.2"
 }

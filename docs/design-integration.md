@@ -134,3 +134,24 @@ flowchart LR
   UI -->|shadcn project or explicit setup; optional pack| S[shadcn adapter]
   D -->|affected details only| R[Craft supplement references]
 ```
+
+## Emil Kowalski method adaptation
+
+Five methods from [emilkowalski/skills](https://github.com/emilkowalski/skills) at
+`f5ea3bc7340940483154e298c5c30905bad43b94` (MIT) are rewritten inside existing owners:
+
+| Source skill | Owner and file |
+| --- | --- |
+| break-ui | `visual-qa/references/stress-data.md` |
+| fix-layout-shift | `visual-qa/references/layout-stability.md` |
+| mobile-native | `interaction-polish/references/mobile-web.md` |
+| gestures | `motion-animation-engineer/references/gestures.md` |
+| choreograph | `motion-animation-engineer/references/choreography.md` |
+
+`integrated-workflow` selects them through the
+[required craft checks](../plugins/rogemar-agent-toolkit/skills/integrated-workflow/references/ui-ux-implementation.md#required-craft-checks).
+A matching file is read in full, applied, and recorded; naming it is not enough.
+
+To check for updates, run `python3 scripts/upstream_compare.py --source emilkowalski/skills`. The weekly
+upstream drift check covers it too. Review changes first, adapt only what helps,
+then move the pin or record the reviewed commit in `catalog/imported-sources.json`.

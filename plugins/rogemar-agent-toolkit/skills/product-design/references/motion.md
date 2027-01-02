@@ -16,7 +16,7 @@ Check: frame count on a recording.
 
 **M4. Give one moment the stage; stagger the rest 40 to 80 ms, main action last.**
 Because: everything moving means nothing is seen.
-Check: name the one animated moment on the screen.
+Check: name the one animated moment on the screen. When several things move from one event and the toolkit's `motion-animation-engineer/references/choreography.md` is installed, it decides what moves together and what waits.
 
 **M5. Let a new input interrupt running motion.**
 Because: a queue makes the app feel stuck.
